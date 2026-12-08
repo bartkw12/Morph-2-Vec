@@ -44,3 +44,9 @@ outputs/final/*
 # small committed inputs (results/) and the paper's figures and notes (paper/)
 !results/**
 !paper/**
+# outputs/false_friends: commit only the small result tables (work/ and the slide stay local)
+!outputs/false_friends/
+outputs/false_friends/*
+!outputs/false_friends/regular_endings/
+outputs/false_friends/regular_endings/*
+!outputs/false_friends/regular_endings/*.csv

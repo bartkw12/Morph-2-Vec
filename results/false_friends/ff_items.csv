@@ -1,0 +1,122 @@
+ending,base,ff,keep,reason,zero_rank_word,zero_top1_word
+D,car,card,True,,0,True
+D,coal,cold,True,,0,True
+D,feel,field,True,,45,False
+D,fun,fund,True,,0,True
+D,goal,gold,True,,0,True
+D,men,mend,True,,7,False
+D,mile,mild,True,,0,True
+D,mole,mold,True,,0,True
+D,tray,trade,True,,0,True
+D,a,ud,False,'a' is under three letters or a fragment,275,False
+D,ah,odd,False,'ah' is under three letters or a fragment,282,False
+D,an,and,False,'an' is a function word or contraction,7,False
+D,b,bead,False,'b' is under three letters or a fragment,74,False
+D,c,seed,False,'c' is under three letters or a fragment,43,False
+D,co,code,False,'co' is under three letters or a fragment,115,False
+D,d,deed,False,'d' is under three letters or a fragment,2063,False
+D,des,dead,False,'des' is under three letters or a fragment,15067,False
+D,hair,haired,False,morphologically related,15,False
+D,he,he'd,False,'he' is under three letters or a fragment,0,True
+D,juan,wand,False,'juan' is a name,33,False
+D,lynne,lynde,False,'lynne' is a name,0,True
+D,ol,old,False,'ol' is under three letters or a fragment,0,True
+D,pa,pod,False,'pa' is under three letters or a fragment,95,False
+D,re,read,False,'re' is under three letters or a fragment,26,False
+D,richer,richard,False,'richer' is itself an inflected form,11,False
+D,san,sand,False,'san' is under three letters or a fragment,60,False
+D,she,she'd,False,'she' is a function word or contraction,1,False
+D,she'll,shield,False,'she'll' is a function word or contraction,711,False
+D,shew,shewed,False,morphologically related,64,False
+D,swore,sward,False,'swore' is itself an inflected form,167,False
+D,their,there'd,False,'their' is a function word or contraction,145,False
+D,they,they'd,False,'they' is a function word or contraction,0,True
+D,tore,toward,False,'tore' is itself an inflected form,56,False
+D,we,we'd,False,'we' is a function word or contraction,0,True
+D,we're,word,False,'we're' is a function word or contraction,495,False
+D,we're,weird,False,'we're' is a function word or contraction,8443,False
+D,why,wide,False,'why' is a function word or contraction,2,False
+IH D,live,livid,True,,625,False
+IH D,rap,rapid,True,,114,False
+IH D,ridge,rigid,True,,204,False
+IH D,stoop,stupid,True,,187,False
+IH D,flew,fluid,False,'flew' is itself an inflected form,618,False
+IH D,i'm,amid,False,'i'm' is a function word or contraction,13746,False
+IH D,ll,lid,False,'ll' is under three letters or a fragment,30671,False
+IH D,quit,quitted,False,morphologically related,3,False
+T,bough,bout,True,,722,False
+T,car,cart,True,,117,False
+T,day,date,True,,4,False
+T,fall,fault,True,,95,False
+T,fee,feat,True,,212,False
+T,flee,fleet,True,,29,False
+T,fray,freight,True,,0,True
+T,fry,fright,True,,44,False
+T,gay,gait,True,,582,False
+T,gill,gilt,True,,127,False
+T,gnaw,nought,True,,5087,False
+T,gray,great,True,,22,False
+T,inner,inert,True,,114,False
+T,knee,neat,True,,1610,False
+T,law,lot,True,,51,False
+T,mass,mast,True,,1,False
+T,patten,patent,True,,0,True
+T,pine,pint,True,,0,True
+T,play,plate,True,,7,False
+T,ray,rate,True,,826,False
+T,rue,root,True,,126,False
+T,sane,saint,True,,303,False
+T,shore,short,True,,162,False
+T,slay,slate,True,,910,False
+T,sly,slight,True,,0,True
+T,spy,spite,True,,34,False
+T,stray,straight,True,,3,False
+T,ten,tent,True,,49,False
+T,tie,tight,True,,106,False
+T,tin,tint,True,,24,False
+T,tray,trait,True,,44,False
+T,way,weight,True,,25,False
+T,wren,rent,True,,9069,False
+T,an,ant,False,'an' is a function word or contraction,567,False
+T,ardan,ardent,False,'ardan' is a name,16020,False
+T,are,art,False,'are' is a function word or contraction,16,False
+T,b,beat,False,'b' is under three letters or a fragment,287,False
+T,co,coat,False,'co' is under three letters or a fragment,132,False
+T,complain,complaint,False,morphologically related,99,False
+T,der,dirt,False,'der' is under three letters or a fragment,17949,False
+T,des,debt,False,'des' is under three letters or a fragment,33661,False
+T,din,didn't,False,'didn't' is a function word or contraction,691,False
+T,drew,drouet,False,'drew' is itself an inflected form,5087,False
+T,eh,et,False,'eh' is under three letters or a fragment,470,False
+T,ferris,fairest,False,'ferris' is a name,3,False
+T,fly,flight,False,morphologically related,358,False
+T,for,fort,False,'for' is a function word or contraction,1199,False
+T,go,goat,False,'go' is under three letters or a fragment,549,False
+T,gone,gaunt,False,'gone' is itself an inflected form,307,False
+T,ha,hot,False,'ha' is under three letters or a fragment,26,False
+T,hearse,hurst,False,'hearse' is a name,208,False
+T,her,hurt,False,'her' is a function word or contraction,1,False
+T,humorous,humorist,False,'humorous' is itself an inflected form,1,False
+T,join,joint,False,morphologically related,644,False
+T,k,kate,False,'k' is under three letters or a fragment,45,False
+T,la,lot,False,'la' is under three letters or a fragment,806,False
+T,lay,late,False,'lay' is itself an inflected form,148,False
+T,less,lest,False,'less' is a function word or contraction,1,False
+T,me,meat,False,'me' is under three letters or a fragment,219,False
+T,off,oft,False,'off' is a function word or contraction,0,True
+T,on,aunt,False,'on' is a function word or contraction,8,False
+T,pa,pot,False,'pa' is under three letters or a fragment,193,False
+T,pursue,pursuit,False,morphologically related,48,False
+T,restrain,restraint,False,morphologically related,15,False
+T,robber,robert,False,'robert' is a name,77,False
+T,safer,seyffert,False,'safer' is itself an inflected form,1543,False
+T,shall,shalt,False,morphologically related,1,False
+T,she,sheet,False,'she' is a function word or contraction,762,False
+T,thro,throat,False,'thro' is under three letters or a fragment,1455,False
+T,to,tut,False,'to' is a function word or contraction,3318,False
+T,we,wheat,False,'we' is a function word or contraction,1902,False
+T,we'll,wilt,False,'we'll' is a function word or contraction,34,False
+T,why,white,False,'why' is a function word or contraction,132,False
+T,wooden,wouldn't,False,'wouldn't' is a function word or contraction,191,False
+T,worse,worst,False,'worse' is itself an inflected form,0,True
+T,ye,yet,False,'ye' is under three letters or a fragment,1200,False
