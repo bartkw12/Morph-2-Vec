@@ -17,6 +17,8 @@ CIs are 95% percentile bootstraps over target base verbs (`base_to`, 2,000 resam
 notebook. "Lenient" top-1 also counts a guess that has the target's most common pronunciation (knew ~ new).
 
     python scripts/past_tense/03_summarize.py [--runs-root outputs/past_tense/runs]
+    # another run (seed probe, other pooling): its own data/ and tables/, logged in the final-paper run log
+    python scripts/past_tense/03_summarize.py --runs-root outputs/final/seeds/seed1/runs --out-dir outputs/final/seeds/seed1 --run-log outputs/final/run_log.md
 """
 
 from argparse import ArgumentParser
@@ -40,8 +42,9 @@ NN_EXPERIMENTS = ["reg_to_vowel_change", "reg_to_semi_regular", "reg_to_devoicin
 # --------------------------------------------------------------------------- data
 
 def label_pron() -> pd.DataFrame:
-    """Most common pronunciation of every label (cached: it needs the state-space spec)."""
-    path = P.DATA / "label_pron.parquet"
+    """Most common pronunciation of every label (cached: it needs the state-space spec). It does not depend
+    on the model or the run, so the cache always lives in the midpoint data folder (P.MAIN_DATA)."""
+    path = P.MAIN_DATA / "label_pron.parquet"
     if path.exists():
         return pd.read_parquet(path)
     spec = C.load_spec()
@@ -50,7 +53,7 @@ def label_pron() -> pd.DataFrame:
     pron = vc.groupby(level=0).idxmax().map(lambda x: x[1])
     df = pd.DataFrame({"label": pron.index, "pron": pron.to_numpy()})
     df["n_tokens"] = df.label.map(spec.label_counts)
-    P.DATA.mkdir(parents=True, exist_ok=True)
+    P.MAIN_DATA.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path, index=False)
     return df
 
@@ -281,6 +284,7 @@ def sanity_checks(s: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
 
 def main(args):
     start = datetime.now()
+    P.configure(args.out_dir, args.run_log)
     runs_root = Path(args.runs_root)
     classes = pd.read_csv(P.CLASSES_CSV, keep_default_na=False,
                           dtype={"adds_stop": "string"}).assign(
@@ -318,4 +322,5 @@ def main(args):
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("--runs-root", default=str(P.RUNS))
+    P.add_output_args(p)
     main(p.parse_args())

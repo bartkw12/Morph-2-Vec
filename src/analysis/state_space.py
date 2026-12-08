@@ -589,6 +589,25 @@ def make_agg_fn_mean_first_k(k):
         ])
     return agg_fn
 
+def make_agg_fn_mean_last_frac(frac):
+    """
+    Mean over the last `frac` of one token's frames, at least one frame (k = ceil(frac * n)).
+    For the per-token call of `prepare_state_trajectory(..., agg_fn_spec=("mean_last_frac", frac),
+    agg_fn_dimension=1)`, which passes one token's frames as `xs` of shape (dim, num_frames).
+    (`mean_last_k` and `last_frame` expect padded 3-d trajectories, as passed by
+    `aggregate_state_trajectory`, and do not work in that call.) Added for the final paper's
+    final-frames pooling check (scripts/past_tense/10_final_frames_pooling.py).
+    """
+    if not 0 < frac <= 1:
+        raise ValueError(f"frac must be in (0, 1], got {frac}")
+
+    def agg_fn(xs, *args, **kwargs):
+        n = xs.shape[1]
+        k = max(1, int(np.ceil(frac * n - 1e-6)))
+        return np.nanmean(xs[:, n - k:], axis=1, keepdims=True)
+    return agg_fn
+
+
 class AggMeanWithinCut:
     def __init__(self, cut_level: str):
         self.cut_level = cut_level
@@ -641,6 +660,7 @@ TRAJECTORY_AGG_FNS = {k: make_simple_agg_fn(v) for k, v in TRAJECTORY_AGG_FNS.it
 TRAJECTORY_META_AGG_FNS: dict[str, Callable] = {
     "mean_last_k": make_agg_fn_mean_last_k,
     "mean_first_k": make_agg_fn_mean_first_k,
+    "mean_last_frac": make_agg_fn_mean_last_frac,
     "mean_within_cut": AggMeanWithinCut,
 }
 

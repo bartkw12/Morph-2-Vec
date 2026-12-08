@@ -27,9 +27,52 @@ OUT = C.ROOT / "outputs/past_tense"
 DATA, FIGURES, TABLES = (OUT / d for d in ("data", "figures", "tables"))
 RUNS = OUT / "runs"
 RUN_LOG = OUT / "run_log.md"
-CLASSES_CSV = TABLES / "vbd_classes.csv"
 NOTEBOOK = "notebooks/past_tense/run_past_tense.ipynb"
 RUN_DIRS = {"Word": "word", "Wav2Vec": "wav2vec"}
+
+# Inputs of every past-tense script. They always come from the midpoint folders, also when a script's
+# outputs are redirected with `configure` (seed probes, other pooling).
+CLASSES_CSV = TABLES / "vbd_classes.csv"
+MAIN_DATA = DATA
+MAIN_TABLES = TABLES
+
+# Final-paper runs log here (handoff section 1), not in the midpoint run log.
+FINAL_OUT = C.REPO_ROOT / "outputs/final"
+FINAL_RUN_LOG = FINAL_OUT / "run_log.md"
+
+
+def configure(out_dir=None, run_log=None):
+    """
+    Redirect this script's outputs: `out_dir` gets data/, figures/ and tables/ (default
+    outputs/past_tense, the midpoint run), and `run_log` gets the run-log row (default
+    outputs/past_tense/run_log.md). Call it before any output is written. Inputs such as
+    vbd_classes.csv are still read from the midpoint folders (CLASSES_CSV, MAIN_DATA, MAIN_TABLES).
+    """
+    global OUT, DATA, FIGURES, TABLES, RUN_LOG
+    if out_dir is not None:
+        OUT = Path(out_dir).resolve()
+        DATA, FIGURES, TABLES = (OUT / d for d in ("data", "figures", "tables"))
+    if run_log is not None:
+        RUN_LOG = Path(run_log).resolve()
+
+
+def parse_agg_fn(spec: str):
+    """Token pooling from the command line: 'mean' -> "mean" (the paper); 'mean_last_frac:0.333' ->
+    ("mean_last_frac", 0.333), a meta aggregator of src/analysis/state_space.py with one argument
+    (integer arguments such as 'mean_last_k:3' stay int)."""
+    if ":" not in spec:
+        return spec
+    name, arg = spec.split(":", 1)
+    return name, int(arg) if arg.isdigit() else float(arg)
+
+
+def add_output_args(parser):
+    """`--out-dir` and `--run-log` for `configure`; both default to the midpoint run's locations."""
+    parser.add_argument("--out-dir", default=None,
+                        help="write data/, figures/ and tables/ here instead of outputs/past_tense")
+    parser.add_argument("--run-log", default=None,
+                        help="append the run-log row here instead of outputs/past_tense/run_log.md "
+                             f"(final-paper runs: {FINAL_RUN_LOG.relative_to(C.REPO_ROOT).as_posix()})")
 
 # --------------------------------------------------------------------------- verb classes
 

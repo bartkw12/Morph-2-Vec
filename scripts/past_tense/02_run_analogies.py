@@ -14,6 +14,12 @@ and parameters come from `scripts/run_pipeline.py` (imported, not copied). Write
     # real run: probe first; close browsers before the wav2vec run, which reads the 52 GB hidden states
     python scripts/past_tense/02_run_analogies.py --model word
     python scripts/past_tense/02_run_analogies.py --model wav2vec --hot-dir F:/morph2vec_hot
+
+    # final paper: another probe (seed runs) or another pooling of the token frames, same trials (seed 42)
+    python scripts/past_tense/02_run_analogies.py --model word --embeddings <probe frame embeddings .npy> \
+        --out-root outputs/final/seeds/seed1/runs --run-log outputs/final/run_log.md
+    python scripts/past_tense/02_run_analogies.py --model word --agg-fn mean_last_frac:0.3333333333333333 \
+        --out-root outputs/final/pooling/last_third/runs --run-log outputs/final/run_log.md
 """
 
 from argparse import ArgumentParser
@@ -41,6 +47,7 @@ def main(args):
     os.environ["PYTHONPATH"] = os.pathsep.join(filter(None, [str(RP.REPO_ROOT), os.environ.get("PYTHONPATH")]))
     os.environ.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
     RP.set_tmp_dir(Path(args.tmp_dir).resolve())
+    P.configure(run_log=args.run_log)
 
     paths = RP.Paths("w2v2", Path(args.hot_dir) if args.hot_dir else None)
     outdir = Path(args.out_root) / args.model
@@ -49,12 +56,19 @@ def main(args):
 
     if args.model == "word":
         hidden_states = paths.hidden_states(SPLIT, LAYER)  # not read: the notebook uses the probe embeddings
-        embeddings = str(paths.embeddings(SPLIT, SPLIT, LAYER, PROBE))
+        embeddings = Path(args.embeddings) if args.embeddings else paths.embeddings(SPLIT, SPLIT, LAYER, PROBE)
+        if not embeddings.exists():
+            raise SystemExit(f"no probe embeddings at {embeddings}")
+        embeddings = str(embeddings)
     else:
+        if args.embeddings:
+            raise SystemExit("--embeddings applies to the word model only")
         hidden_states = paths.hot(paths.hidden_states(SPLIT, LAYER))
         embeddings = "ID"
     params = RP.analogy_parameters(paths, SPLIT, outdir, hidden_states, embeddings)
-    params |= {"classes_path": P.CLASSES_CSV.relative_to(P.REPO_ROOT).as_posix(), "num_samples": args.num_samples}
+    agg_fn = P.parse_agg_fn(args.agg_fn)
+    params |= {"classes_path": P.CLASSES_CSV.relative_to(P.REPO_ROOT).as_posix(), "num_samples": args.num_samples,
+               "agg_fn_spec": list(agg_fn) if isinstance(agg_fn, tuple) else agg_fn, "device": args.device}
 
     cmd = "python scripts/past_tense/02_run_analogies.py " + " ".join(sys.argv[1:])
     start = datetime.now()
@@ -80,4 +94,11 @@ if __name__ == "__main__":
     p.add_argument("--hot-dir", default=None, help="SSD directory holding a copy of the hidden states (wav2vec run)")
     p.add_argument("--tmp-dir", default=str(RP.REPO_ROOT / "outputs" / "tmp"))
     p.add_argument("--resume", action="store_true", help="continue a run in a non-empty output folder")
+    p.add_argument("--embeddings", default=None,
+                   help="frame embeddings of another probe (word model; default: the main probe's)")
+    p.add_argument("--agg-fn", default="mean",
+                   help="token pooling: 'mean' (paper) or e.g. 'mean_last_frac:0.3333333333333333' (pt_common.parse_agg_fn)")
+    p.add_argument("--device", default="cuda", help="where the analogy computations run (paper: cuda)")
+    p.add_argument("--run-log", default=None,
+                   help=f"append the run-log row here (final-paper runs: {P.FINAL_RUN_LOG.relative_to(P.REPO_ROOT).as_posix()})")
     main(p.parse_args())
