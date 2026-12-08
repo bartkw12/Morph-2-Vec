@@ -31,3 +31,16 @@ outputs/past_tense/runs*/
 
 # guides
 feasibility_demo_plan.md
+
+# ---- final paper (Milestone 9). Keep these lines last: they must override *.csv, *.png, *.parquet above.
+# The handoff package holds the peer reviews and the reviewed draft, and the repo is public.
+final_paper_handoff_package/
+# outputs/final: commit only the run log and the summary tables (seed probes, embeddings and runs stay local)
+!outputs/final/
+outputs/final/*
+!outputs/final/run_log.md
+!outputs/final/tables/
+!outputs/final/tables/**
+# small committed inputs (results/) and the paper's figures and notes (paper/)
+!results/**
+!paper/**
