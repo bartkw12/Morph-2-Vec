@@ -11,7 +11,7 @@ Everything that was changed, run and found is documented in [`CAS784/Project_Fea
 
 ## Setup
 
-You need a conda environment `morph2vec` (Python 3.11) built from `environment.yml` + `requirements.txt`, with a CUDA build of PyTorch. The exact steps and the environment variables to set are in [Project_Feasibility.md §5](CAS784/Project_Feasibility/Project_Feasibility.md#5-setup-environment-vs-code-machine). Run everything from the repo root.
+You need a conda environment `morph2vec` (Python 3.11), built with one command, `conda env create -f environment.yml`. It is pinned to the versions behind the final paper and includes the CUDA 12.8 build of PyTorch. `requirements-lock.txt` has every package version; `requirements-cpu.txt` is enough for the CPU-only notebook. The exact steps and the environment variables to set are in [Project_Feasibility.md §5](CAS784/Project_Feasibility/Project_Feasibility.md#5-setup-environment-vs-code-machine). Run everything from the repo root.
 
 ## Running the pipeline
 

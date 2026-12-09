@@ -1,4 +1,6 @@
-# Install torch/torchaudio from the CUDA wheel index first (see environment.yml).
+# Loose version ranges (the original setup). For the exact versions behind the paper use environment.yml or
+# requirements-lock.txt. Install torch/torchaudio from the CUDA wheel index first:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
 
 # modeling / data
 transformers>=4.46,<5

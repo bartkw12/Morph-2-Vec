@@ -1,0 +1,16 @@
+# Minimal CPU-only set for reproduce_paper.ipynb (route A: rebuild the paper's figures, tables and numbers from the
+# committed results; no GPU, no torch). Versions are those of the environment that produced the results.
+#   python -m venv .venv-cpu && .venv-cpu/Scripts/activate   (Linux/macOS: source .venv-cpu/bin/activate)
+#   pip install -r requirements-cpu.txt
+#   jupyter nbconvert --to notebook --execute reproduce_paper.ipynb
+# Will be re-checked in a fresh environment once the notebook exists (handoff Phase 5 / Phase 7).
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+pyarrow==26.0.0
+matplotlib==3.11.2
+seaborn==0.13.2
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+jupyter==1.1.1
