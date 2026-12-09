@@ -72,8 +72,17 @@ Pipeline paths do not change.
 - `make_paper_figs.py` regenerates the figures, and they are identical.
 - Each command goes into `outputs/final/run_log.md`.
 
-## Your decisions
+## Decisions (Bart, 2026-12-09)
 
-1. Approve moves A1-A9 (or strike any).
-2. The original paper's PDF: keep it at the root, or archive it?
-3. `CONTRIBUTIONS.md`: keep it at the root (proposed) or move it to `docs/`?
+1. Moves A1-A9: approved, and done in commit e8c779d (run log 52-55).
+2. The original paper's PDF stays at the root.
+3. `CONTRIBUTIONS.md` stays at the root.
+
+Done afterwards (run log 56-62):
+- D1, paths: the `MORPH2VEC_HOT_DIR` environment variable.
+- D2, environment: `environment.yml`, `requirements-lock.txt`, `requirements-cpu.txt`.
+- D3, results: `results/probes/` and `results/README.md`.
+- D4, placeholders: the READMEs for Tanya and Nigel.
+
+Still open:
+- Where the trial-level data files go (Phase 5).
