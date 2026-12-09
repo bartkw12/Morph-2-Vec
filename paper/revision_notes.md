@@ -128,13 +128,74 @@ Here *P* holds all ordered pairs of anchors in the batch with different word lab
 - Batch: 32 anchors per forward pass, so the negatives come from those 32, with gradient accumulation 2, which makes 64 anchors per update.
 - Evaluation every 200 steps on the held-out frames.
 - Early stopping with patience 3 on **eval loss**: the best checkpoint is step 3,200, and training stopped at step 3,800.
-- Trainer seed 42 (the default). The train/eval split was not seeded; seeds 1 and 2 for Reviewer 2's question are running now and will be reported in `t9_seed_variability.csv`.
+- Trainer seed 42 (the default). The train/eval split was not seeded. Seeds 1 and 2 (Reviewer 2's question) are in §6.1 below.
 
 **About "0.83 mAP".**
 - `eval_mAP` fits a logistic regression on the 10,000 held-out frames' embeddings and scores it on the same frames (macro average precision, `integrator.py:635-654`).
 - So it measures how linearly separable the words are in the probe's space, in-sample on held-out frames. It is not retrieval accuracy.
 - Suggested wording: "a linear classifier separates the words in the probe's space of 10,000 held-out frames with mean average precision 0.83".
 
-**For Tanya to confirm:** the margin, learning rate and weight decay have the precision of a hyperparameter search (`conf/config.yaml` has a Ray Tune ASHA search with 200 trials). This repository has no record of that search. If it was run, the paper should say so and name its objective.
+**Where the hyperparameters come from (resolved 2026-12-09, no need to ask Tanya).** `conf/model/ffff_32.yaml` holds the same margin, learning rate and weight decay in the original authors' "init" commit (cde214d, 2025-06-08), before any of our commits. They are the original authors' released values, presumably the output of their own search (the Ray Tune ASHA setup in `conf/config.yaml`). The draft's "we used published hyperparameters" is therefore correct. Suggested precision: "the hyperparameters released with the original code".
 
 **Suggested text:** "The word probe is a linear map from 768-dimensional layer-8 frames to 32 dimensions, trained on single frames labelled with their word (11,512 words in train-clean-100, up to 10 frames per phone). For each anchor frame, a positive is another frame of the same word, and the negatives are the other frames in the batch that belong to different words. The loss is a hinge on cosine similarity, $\max(0, m - [\cos(z_i, z_i^+) - \cos(z_i, z_j)])$ with $m = 0.376$, averaged over all such pairs. We trained it with AdamW (learning rate $1.08 \times 10^{-3}$, weight decay $6.1 \times 10^{-3}$, batches of 32 with two-step gradient accumulation), and stopped early on held-out loss (best at step 3,200)."
+
+## 5.5 Pooling over the last third of the word (Reviewer 2: "does averaging hide the ending?")
+
+**Source:**
+- Table: `outputs/final/tables/t10_final_frames_pooling.csv`.
+- Script: `scripts/past_tense/10_final_frames_pooling.py`.
+- Run-log rows 48-50.
+- The trials are the same 1,000 per condition (seed 42) as the paper. Only the token vectors change: the mean of the last ceil(n/3) frames of each token instead of all its frames. The no-step baseline is pooled the same way.
+
+**Word space, regular step applied to each class (top-1, 95% CI over target verbs):**
+
+| Target class | Mean pooling (paper) | No step | Gain | Last third | No step | Gain |
+|---|---|---|---|---|---|---|
+| regular (560 verbs) | 77.8% | 50.2% | +28.3 [24.3, 32.3] | 32.7% | 12.3% | +22.0 [18.3, 25.7] |
+| semi-regular (19) | 4.4% | 0.0% | +4.5 [0.7, 9.3] | 0.6% | 0.0% | +0.6 [0.1, 1.4] |
+| devoicing (5) | 43.1% | 40.0% | +2.9 [-31.8, 37.5] | 2.9% | 20.0% | -17.1 [-57.5, 4.5] |
+| vowel change (71) | 14.1% | 12.7% | +2.1 [-3.6, 7.6] | 4.5% | 5.6% | -1.1 [-6.4, 3.6] |
+| suppletive (2) | 0% | 0% | 0 | 0% | 0% | 0 |
+
+Random-pair floors with the last third: 0.6% to 3.0%.
+
+**Reading:**
+- Pooling over the end of the word makes every condition worse, the regular one included (median rank 0 → 3).
+- The regular step still adds 22 points over its baseline.
+- No irregular class gains.
+- So mean pooling is not hiding an ending that the regular step could otherwise reach. The final frames alone are a weaker word representation for this probe. It was trained on frames from every part of the word, so this tests the pooling, not a probe built for word endings.
+
+**Suggested text:** "Averaging over a word's frames could dilute a short final stop. Pooling only the last third of each token's frames instead lowered accuracy in every condition (regular targets 33%, no-step baseline 12%). The regular step still added 22 points [18, 26], and it added nothing for any irregular class."
+
+## 6.1 Probe seeds (Reviewer 2: "the probe was trained only once")
+
+**Source:**
+- Table: `outputs/final/tables/t9_seed_variability.csv`.
+- Script: `scripts/past_tense/09_seed_probes.py`.
+- Run-log rows 28-31 and 42-47.
+- Two new probes, trainer seeds 1 and 2, with the train/eval split also seeded. Everything else is the same as the paper's probe, including the analogy trials (seed 42).
+
+| | Paper's probe (seed 42) | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Best step (early stopping on eval loss) | 3,200 | 3,600 | 4,400 |
+| Validation mAP | 0.832 | 0.828 | 0.842 |
+| Regular → regular top-1 | 77.8% [74.5, 80.9] | 80.4% [77.5, 83.2] | 78.4% [75.4, 81.1] |
+| Regular step gain over no step, regular targets | +28.3 [24.3, 32.3] | +31.7 [27.8, 35.9] | +28.8 [25.0, 32.9] |
+| Gain, semi-regular (19 verbs) | +4.5 [0.7, 9.3] | -5.3 [-18.7, 5.3] | -5.9 [-18.3, 2.9] |
+| Gain, devoicing (5 verbs) | +2.9 | +19.5 [-25.4, 52.6] | +20.1 [-14.4, 50.1] |
+| Gain, vowel change (71 verbs) | +2.1 | +2.3 [-4.7, 9.1] | -1.8 [-9.1, 5.0] |
+| Vowel-change misses ending in [t]/[d] | 66.1% [58.4, 73.5] | 67.1% [59.2, 74.9] | 65.3% [57.1, 73.6] |
+| Vowel-change misses that are base + [t]/[d] | 6.1% | 8.1% | 7.5% |
+
+**Reading:**
+- The main results hold for all three probes:
+  - regular transfer of 78-80%;
+  - a regular gain of 28-32 points, every CI above zero;
+  - about two thirds of vowel-change misses ending in [t]/[d];
+  - 6-8% base + [t]/[d] misses.
+- **Two sentences in the draft depend on the probe:**
+  - "Added at most 4 points": with seeds 1 and 2, devoicing gains about 20 points. That class has 5 verbs, and the CIs run from -25 to +53, so the gain is one verb.
+  - The only irregular gain whose CI excludes zero, semi-regular +4.5 with the paper's probe, becomes -5 and -6 with the other two probes. In both, 2 of the 19 semi-regular pasts are already nearest without a step.
+
+**Suggested text:** "To check that the results do not depend on one training run, we retrained the probe with two further seeds. Regular-to-regular accuracy was 78-80%, and the regular step's gain over the no-step baseline was 28-32 points with every CI above zero. No irregular class showed a gain that held across probes: the semi-regular gain of 4 points with our main probe was -5 and -6 with the others, and devoicing (5 verbs) varied between +3 and +20 points with CIs spanning zero."
+Abstract and Discussion: replace "adds at most 4 points" with "adds no reliable gain (no irregular class gains consistently across three probe-training runs)".
