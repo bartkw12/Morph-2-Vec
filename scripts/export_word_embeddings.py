@@ -6,7 +6,7 @@ cells 7-9): the probe's frame outputs, mean-pooled over each word token's frames
 
 Run from the repo root in the morph2vec env:
     python scripts/export_word_embeddings.py
-Output: outputs/share/word_probe_token_embeddings.npz (~50 MB) and a README next to it.
+Output: outputs/share/word_probe_token_embeddings.npz (about 44 MB) and a README next to it; about 3 min.
 Memory: reads the hidden states' flat_idxs table (about 0.6 GB) and memory-maps the 2.2 GB frame embeddings.
 
 Load it (needs only numpy):

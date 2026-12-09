@@ -24,7 +24,10 @@ def main(args):
     out_path = args.work_dir / "word_token_means.npy"
     with open(emb_path, "rb") as f:
         version = np.lib.format.read_magic(f)
-        shape, fortran, dtype = np.lib.format._read_array_header(f, version)
+        # public header readers (the package's private _read_array_header is gone in newer numpy)
+        read_header = (np.lib.format.read_array_header_1_0 if version == (1, 0)
+                       else np.lib.format.read_array_header_2_0)
+        shape, fortran, dtype = read_header(f)
         offset = f.tell()
     assert not fortran and dtype == np.float32
     D = shape[1]
