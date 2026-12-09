@@ -50,3 +50,5 @@ outputs/false_friends/*
 !outputs/false_friends/regular_endings/
 outputs/false_friends/regular_endings/*
 !outputs/false_friends/regular_endings/*.csv
+# Bart's private checklist of paper edits (not part of the repo)
+/paper_reminders.md
