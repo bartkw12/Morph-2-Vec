@@ -20,7 +20,8 @@ sweep value lies inside our 95% CI (resampling target verbs) and the log10 ratio
 Input: a CSV in long format with one row per layer x space x condition, columns (rename with --col):
     layer       integer, as the sweep numbers it
     space       Word / Wav2Vec (also accepted: word, probe; wav2vec, w2v2, raw)
-    condition   regular / irregular (anything containing "irreg" is irregular)
+    condition   regular / irregular (anything containing "irreg" is irregular; rows without "reg", such as
+                random pairs, are ignored)
     mean_rank   mean rank (0 = nearest word)
     top1        optional, top-1 accuracy
 
@@ -69,7 +70,12 @@ def load_sweep(path: Path, col_map: dict) -> pd.DataFrame:
     if missing:
         raise SystemExit(f"{path}: missing columns {sorted(missing)}; map them with --col name=<column in the file>")
     s["space"] = s.space.astype(str).str.strip().map(lambda x: SPACE_ALIASES.get(x.lower(), x))
-    s["condition"] = np.where(s.condition.astype(str).str.lower().str.contains("irreg"), "irregular", "regular")
+    cond = s.condition.astype(str).str.lower()
+    keep = cond.str.contains("reg")  # regular / irregular; random pairs, -s etc. have no counterpart in table9's past rows
+    if (~keep).any():
+        print(f"ignoring {(~keep).sum()} rows with other conditions: {sorted(s.condition[~keep].astype(str).unique())}")
+    s, cond = s[keep].copy(), cond[keep]
+    s["condition"] = np.where(cond.str.contains("irreg"), "irregular", "regular")
     s["layer"] = s.layer.astype(int)
     bad = set(s.space) - {"Word", "Wav2Vec"}
     if bad:
