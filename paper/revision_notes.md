@@ -2,6 +2,23 @@
 
 For Bart and Tanya. Each section gives the numbers with their source and a suggested sentence or two. The paper's LaTeX is not edited here. Sections follow `final_paper_claude_code_handoff.md` §5. Added 2026-12-08.
 
+## To change in the LaTeX before submission (Bart, agreed 2026-12-09)
+
+Bart agreed to recommendations 1-7 on 2026-12-09. Tick each box when the change is in Overleaf.
+
+**The two sentences the seed runs break (§6.1, D3):**
+- [ ] **"adds at most 4 points".** It appears in three places: the Abstract ("the regular offset adds at most 4 points over a no-step baseline"), Results ("for irregular targets, it added at most 4 points: semi-regular 4% vs. 0% ...") and the Discussion ("the step added at most 4 points for any irregular class"). Replace with "no irregular class gains consistently across three probe-training runs". In Results, give the paper probe's numbers plus the seed range: semi-regular +4.5 / -5 / -6, devoicing +3 / +20 / +20 (5 verbs, CIs span zero).
+- [ ] **"one/single probe-training run".** It appears in the Methods ("We report a single training run"), the start of Results ("all past tense results come from one probe training run"), Diagnosis ("or on our single probe-training run") and Limitations ("Our results come from a single probe-training run"). Replace with the three-seed result (§6.1 suggested text).
+
+**Other agreed changes:**
+- [ ] 1. The 6%: give the breakdown (16 unrelated words, 24 accepted alternative pasts, 12 true overregularizations). Add the availability result (19 of 71 verbs; 21% [11, 33] vs 0%). Soften the Discussion's "Only 6% of errors were of this kind" (§5.1, D2).
+- [ ] 2. "0.83 mAP" becomes a linear-separability statement, with 0.83-0.84 across three runs (§5.4).
+- [ ] 3. Analogy test: add "both words of a pair needed at least 6 spoken tokens" (§5.3).
+- [ ] 4. "Published hyperparameters" becomes "the hyperparameters released with the original code" (§5.4).
+- [ ] 5. "Every single trail averages up to 250 token-level instances" becomes "Each trial averages over up to 250 pairings of spoken tokens; distances are averaged, not vectors" (typo "trail" too) (§5.3).
+- [ ] 6. Layer 8: take every layer-8 number from one run, or label Table 1 and Figure 1 as coming from the sweep. Keep only one of the two "Best layer" paragraphs (they contradict each other). Waits for Tanya's PR (§5.2, D1).
+- [ ] 7. Delete "Averaging all word frames may weaken short word-final stop consonants" from Diagnosis and use the pooling result instead (§5.5).
+
 ## 5.1 Can a regularization be retrieved at all? (Reviewer 1)
 
 **Source:**
