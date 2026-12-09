@@ -1,5 +1,7 @@
 # Project Feasibility: Reproducing *Emergent morpho-phonological representations in self-supervised speech models*
 
+> Note (2026-12-09): paths below are as of October 2026. Files the pipeline no longer uses (the Snakefiles, the root `config.yaml`, `summary_notebooks/`, `notebooks/geometry/`, the `_v3` analogy notebooks, `notebooks/word_discrimination.ipynb`, the root `word_recognition.py`) were moved to `archive/`; see `archive/README.md`.
+
 CAS 784 (Speech Recognition in Humans and Machines), course project, feasibility step.
 
 > Feasibility step brief: *"Load the data, run the model, reproduce a figure, compute a baseline, or pilot the experiment. This is where most projects change shape; what you learn here feeds the proposal."*

@@ -1,10 +1,10 @@
 """
 Cross-platform runner for the Morph-2-Vec analogy pipeline.
 
-Replaces the bash-based Snakemake rules (Snakefile, workflows/librispeech/Snakefile)
+Replaces the bash-based Snakemake rules (archive/Snakefile, archive/workflows/librispeech/Snakefile)
 so the pipeline runs natively on Windows. It calls the same scripts / notebooks with
-the same Hydra overrides and writes to the same output paths, so the summary
-notebooks (`summary_notebooks/analogy v4*.ipynb`) can read the results unchanged.
+the same Hydra overrides and writes to the same output paths, so the authors' summary
+notebooks (archived in `archive/summary_notebooks/analogy v4*.ipynb`) can read the results unchanged.
 
 Stages (run in this order by `--stage all`):
 

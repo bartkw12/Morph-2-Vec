@@ -60,6 +60,6 @@ python scripts/feasibility/build_notebook.py --execute     # rebuild + run the n
 - **`notebooks/`**:
   - `preprocessing/`, `analogy/`: pipeline stages run by the runner;
   - `feasibility/`: the Milestone 3 notebook.
-- **`summary_notebooks/`**: the authors' figure notebooks. They are not adapted to our setup; they need 12 layers and WorldLex frequencies.
+- **`archive/`**: files the pipeline no longer uses, kept for the record (see `archive/README.md`). Among them are the authors' Snakemake files and their figure notebooks (`archive/summary_notebooks/`), which are not adapted to our setup: they need 12 layers and WorldLex frequencies.
 - **`conf/`**: Hydra configs (`model/ffff_32.yaml` is the paper's probe).
 - **`CONTRIBUTIONS.md`**: the group's contribution log.
