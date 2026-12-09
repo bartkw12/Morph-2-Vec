@@ -1,0 +1,107 @@
+{
+  "num_samples": 1000,
+  "seed": 42,
+  "embeddings_path": "outputs\\model_embeddings\\librispeech-train-clean-100\\w2v2_8\\ffff_32\\word_broad_10frames_fixedlen25\\librispeech-train-clean-100.npy",
+  "experiments": {
+    "reg_to_reg": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'regular'",
+      "all_query": "not exclude_main"
+    },
+    "reg_to_semi_regular": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'semi_regular'",
+      "all_query": "not exclude_main"
+    },
+    "reg_to_devoicing": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'devoicing'",
+      "all_query": "not exclude_main"
+    },
+    "reg_to_vowel_change": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'vowel_change'",
+      "all_query": "not exclude_main"
+    },
+    "reg_to_suppletive": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'suppletive'",
+      "all_query": "not exclude_main"
+    },
+    "semi_regular_to_reg": {
+      "base_query": "inflection == 'VBD' and past_class == 'semi_regular'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'regular'",
+      "all_query": "not exclude_main"
+    },
+    "devoicing_to_reg": {
+      "base_query": "inflection == 'VBD' and past_class == 'devoicing'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'regular'",
+      "all_query": "not exclude_main"
+    },
+    "vowel_change_to_reg": {
+      "base_query": "inflection == 'VBD' and past_class == 'vowel_change'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'regular'",
+      "all_query": "not exclude_main"
+    },
+    "semi_regular_to_semi_regular": {
+      "base_query": "inflection == 'VBD' and past_class == 'semi_regular'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'semi_regular'",
+      "all_query": "not exclude_main"
+    },
+    "vowel_change_to_vowel_change": {
+      "base_query": "inflection == 'VBD' and past_class == 'vowel_change'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'vowel_change'",
+      "all_query": "not exclude_main"
+    },
+    "devoicing_to_devoicing": {
+      "base_query": "inflection == 'VBD' and past_class == 'devoicing'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'devoicing'",
+      "all_query": "not exclude_main"
+    },
+    "random_to_reg": {
+      "base_query": "inflection == 'random'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'regular'",
+      "all_query": "not exclude_main"
+    },
+    "random_to_semi_regular": {
+      "base_query": "inflection == 'random'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'semi_regular'",
+      "all_query": "not exclude_main"
+    },
+    "random_to_devoicing": {
+      "base_query": "inflection == 'random'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'devoicing'",
+      "all_query": "not exclude_main"
+    },
+    "random_to_vowel_change": {
+      "base_query": "inflection == 'random'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'vowel_change'",
+      "all_query": "not exclude_main"
+    },
+    "random_to_suppletive": {
+      "base_query": "inflection == 'random'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'suppletive'",
+      "all_query": "not exclude_main"
+    },
+    "reg_T_to_semi_regular": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular' and allomorph == 'T'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'semi_regular'",
+      "all_query": "not exclude_main"
+    },
+    "reg_D_to_semi_regular": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular' and allomorph == 'D'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'semi_regular'",
+      "all_query": "not exclude_main"
+    },
+    "reg_T_to_devoicing": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular' and allomorph == 'T'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'devoicing'",
+      "all_query": "not exclude_main"
+    },
+    "reg_D_to_devoicing": {
+      "base_query": "inflection == 'VBD' and past_class == 'regular' and allomorph == 'D'",
+      "inflected_query": "inflection == 'VBD' and past_class == 'devoicing'",
+      "all_query": "not exclude_main"
+    }
+  }
+}

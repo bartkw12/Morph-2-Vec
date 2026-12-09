@@ -50,5 +50,24 @@ outputs/false_friends/*
 !outputs/false_friends/regular_endings/
 outputs/false_friends/regular_endings/*
 !outputs/false_friends/regular_endings/*.csv
+# Trial-level data, committed in place (unchanged) so reproduce_paper.ipynb can recompute the paper's numbers
+# from a fresh clone. word_token_means.npy (41 MB) stays out: it goes in the results bundle.
+!outputs/feasibility/data/*.parquet
+!outputs/past_tense/data/trials.parquet
+!outputs/past_tense/data/label_pron.parquet
+!outputs/past_tense/runs/
+outputs/past_tense/runs/*
+!outputs/past_tense/runs/word/
+!outputs/past_tense/runs/wav2vec/
+outputs/past_tense/runs/word/*
+outputs/past_tense/runs/wav2vec/*
+!outputs/past_tense/runs/*/experiment_results.csv
+!outputs/past_tense/runs/*/experiments.json
+!outputs/past_tense/runs/*/experiment_timings.csv
+!outputs/false_friends/regular_endings/work/
+outputs/false_friends/regular_endings/work/*
+!outputs/false_friends/regular_endings/work/labels.json
+!outputs/false_friends/regular_endings/work/spans.npy
+!outputs/false_friends/regular_endings/work/token_label.npy
 # Bart's private checklist of paper edits (not part of the repo)
 /paper_reminders.md
