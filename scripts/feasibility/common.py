@@ -3,7 +3,8 @@ Shared paths, constants and helpers for the feasibility scripts and notebook
 (`scripts/feasibility/*.py`, `notebooks/feasibility/feasibility_demo.ipynb`).
 
 Paths resolve against `MORPH2VEC_ROOT` if set (e.g. an unpacked share bundle that mirrors the
-repo layout), otherwise against the repo root. Import from a script with
+repo layout), otherwise against the repo root. `MORPH2VEC_HOT_DIR`, if set, points to a fast-disk copy
+of the hidden states (see HIDDEN_STATES_SSD). Import from a script with
 
     sys.path.insert(0, str(Path(__file__).resolve().parent)); import common
 """
@@ -34,7 +35,10 @@ MODEL_DIR = ROOT / "outputs/models" / DATASET / BASE_MODEL / MODEL / EQUIVALENCE
 BEST_CHECKPOINT = "checkpoint-3200"  # lowest eval loss; checked against trainer_state.json in step 1
 EMBEDDINGS = ROOT / "outputs/model_embeddings" / DATASET / BASE_MODEL / MODEL / EQUIVALENCE / f"{DATASET}.npy"
 HIDDEN_STATES = ROOT / "outputs/hidden_states" / BASE_MODEL / f"{DATASET}.h5"
-HIDDEN_STATES_SSD = Path("F:/morph2vec_hot/outputs/hidden_states") / BASE_MODEL / f"{DATASET}.h5"
+# Optional fast-disk copy of the hidden states (the paper's runs used an SSD copy under F:/morph2vec_hot):
+# set MORPH2VEC_HOT_DIR to that folder; without it, scripts read HIDDEN_STATES directly.
+HIDDEN_STATES_SSD = (Path(os.environ["MORPH2VEC_HOT_DIR"]) / "outputs/hidden_states" / BASE_MODEL / f"{DATASET}.h5"
+                     if os.environ.get("MORPH2VEC_HOT_DIR") else HIDDEN_STATES)
 POS_COUNTS = ROOT / "outputs/pos_counts" / f"{DATASET}.pkl"
 PAPER_PDF = ROOT / "Project-Research-Paper_Morpho.pdf"
 FEASIBILITY_DOC = ROOT / "CAS784/Project_Feasibility/Project_Feasibility.md"

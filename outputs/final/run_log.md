@@ -66,3 +66,4 @@ Every command run for the final paper, with local start and end times (Eastern).
 | 53 | 12-09 14:58:02 | 12-09 14:58:03 | `python scripts/run_pipeline.py --help`; `import common` (scripts/feasibility) | both work after the moves; PAPER_PDF and FEASIBILITY_DOC found |
 | 54 | 12-09 14:58:10 | 12-09 14:58:10 | `python -I <scratchpad>/cmp_wordonly.py <repo>` (read-only), after row 51 | t1-t6 identical to the committed Word rows after the moves |
 | 55 | 12-09 14:58:10 | 12-09 14:58:14 | `python scripts/paper/make_paper_figs.py --out-dir <scratchpad>/figs_check` | all 4 PNGs byte-identical to the committed `paper/figures/` |
+| 56 | 12-09 15:03 | 12-09 15:03 | `python -c 'import common; print(C.HIDDEN_STATES_SSD)'` with and without `MORPH2VEC_HOT_DIR=F:/morph2vec_hot` (read-only) | unset: the main hidden states on I: (exists); set: the SSD copy on F: (exists) |
