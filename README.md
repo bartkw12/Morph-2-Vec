@@ -83,7 +83,7 @@ The notebook's source is `scripts/paper/build_reproduce_notebook.py`, and the st
 ```bash
 # optional: keep a fast-disk copy of the 52 GB hidden states (bash: export MORPH2VEC_HOT_DIR=/fast/disk)
 #   PowerShell: $env:MORPH2VEC_HOT_DIR = "F:/morph2vec_hot"
-python scripts/run_pipeline.py --split test-clean --layers 8 --smoke                # smoke test (probe trained on 1,000 frames)
+python scripts/run_pipeline.py --split test-clean --layers 8 --smoke                # smoke test (probe trained on 1,000 frames): 33 min after the downloads, about 10 GB of disk
 python scripts/run_pipeline.py --split train-clean-100 --layers 8 --hot-dir F:/morph2vec_hot   # 8-9 h; resumes after a failure
 
 # the October tables (Figure 2, the reproduction): checks, per-trial export, the verb-pair sheet, the notebook
