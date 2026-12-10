@@ -84,5 +84,5 @@ Done afterwards (run log 56-62):
 - D3, results: `results/probes/` and `results/README.md`.
 - D4, placeholders: the READMEs for Tanya and Nigel.
 
-Still open:
-- Where the trial-level data files go (Phase 5).
+Resolved in Phase 5 (2026-12-09):
+- The trial-level data files are committed in place, unchanged, through `.gitignore` negations (Bart approved). `word_token_means.npy` (41 MB) goes in the results bundle (`scripts/paper/make_results_bundle.py`).
