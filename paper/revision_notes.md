@@ -19,6 +19,9 @@ Bart agreed to recommendations 1-7 on 2026-12-09. Tick each box when the change 
 - [ ] 6. Layer 8: take every layer-8 number from one run, or label Table 1 and Figure 1 as coming from the sweep. Keep only one of the two "Best layer" paragraphs (they contradict each other). Waits for Tanya's PR (§5.2, D1).
 - [ ] 7. Delete "Averaging all word frames may weaken short word-final stop consonants" from Diagnosis and use the pooling result instead (§5.5).
 
+**Found by the numbers check (`reproduce_paper.ipynb`, 2026-12-09):**
+- [ ] Methods, Analogy test: homophones change results "by less than 0.8 percentage points" → "by at most 0.8 percentage points". The largest change is exactly 0.8 points (Word, devoicing → regular; `docs/discrepancies.md` D4). All 228 checkable numbers (the draft's and the new ones in these notes) match the rebuilt or committed tables within rounding; 43 wait for Tanya's and Nigel's results.
+
 ## 5.1 Can a regularization be retrieved at all? (Reviewer 1)
 
 **Source:**
