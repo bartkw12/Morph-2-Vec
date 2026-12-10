@@ -20,9 +20,9 @@ This repository is a fork of the code for Gauthier, Breiss, Leonard & Chang (202
 - **Tanya's layer sweep and 3CosMul comparison** (Figure 1, Table 1) and **Nigel's vowel-change false friends** (Figure 4). These were run outside this repository; their code and tables go in `scripts/layers/`, `scripts/scoring/`, `scripts/false_friends/ablaut/` and `results/` (see the READMEs there).
 - **A CPU notebook that rebuilds the paper**, [`reproduce_paper.ipynb`](reproduce_paper.ipynb), and a list of every number in the paper with its source, [`paper/numbers.csv`](paper/numbers.csv).
 
-## 2. Quick start: rebuild the paper on a CPU (route A, about 2 minutes)
+## 2. Quick start: rebuild the paper on a CPU (route A, about 5 minutes)
 
-No GPU and no speech data are needed. The trial-level results of the analogy runs are committed to this repository.
+No GPU and no speech data are needed. The trial-level results of the analogy runs are committed to this repository. In a fresh clone (Python 3.14, Windows), installing the packages took about 2.5 minutes and the notebook 25 seconds (75 seconds with the results bundle). The results themselves were made with Python 3.11.
 
 ```bash
 git clone https://github.com/bartkw12/Morph-2-Vec.git

@@ -69,6 +69,8 @@ outputs/false_friends/regular_endings/work/*
 !outputs/false_friends/regular_endings/work/labels.json
 !outputs/false_friends/regular_endings/work/spans.npy
 !outputs/false_friends/regular_endings/work/token_label.npy
+# executed copies of the reproduction notebook (README route A writes reproduce_paper_run.ipynb)
+/reproduce_paper_run*.ipynb
 # Bart's private checklist of paper edits (not part of the repo)
 /paper_reminders.md
 # response to the peer reviews: paraphrases the reviews; sent to the professor only, never committed

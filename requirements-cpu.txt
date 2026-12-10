@@ -2,8 +2,9 @@
 # committed results; no GPU, no torch). Versions are those of the environment that produced the results.
 #   python -m venv .venv-cpu && .venv-cpu/Scripts/activate   (Linux/macOS: source .venv-cpu/bin/activate)
 #   pip install -r requirements-cpu.txt
-#   jupyter nbconvert --to notebook --execute reproduce_paper.ipynb
-# Will be re-checked in a fresh environment once the notebook exists (handoff Phase 5 / Phase 7).
+#   jupyter nbconvert --to notebook --execute reproduce_paper.ipynb --output reproduce_paper_run.ipynb
+# Checked on 2026-12-09 in a fresh clone with a new venv on Python 3.14.4 (the results were made with Python 3.11):
+# pip install about 2.5 min; the notebook 25 s without the results bundle, 75 s with it; every check passes.
 numpy==2.4.6
 pandas==2.3.3
 scipy==1.17.1
