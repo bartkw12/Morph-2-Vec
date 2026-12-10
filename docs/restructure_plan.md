@@ -74,7 +74,7 @@ Pipeline paths do not change.
 
 ## Decisions (Bart, 2026-12-09)
 
-1. Moves A1-A9: approved, and done in commit e8c779d (run log 52-55).
+1. Moves A1-A9: approved, and done in commit 0bb6927 (run log 52-55).
 2. The original paper's PDF stays at the root.
 3. `CONTRIBUTIONS.md` stays at the root.
 
