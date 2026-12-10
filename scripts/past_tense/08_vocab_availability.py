@@ -28,7 +28,7 @@ Rates are trial-weighted with 95% CIs from resampling target base verbs (common.
 without an available form the regularization rate is 0 by construction (a miss can only land on a word that exists),
 so the summary also gives, for both groups, the share of misses that end in T/D (t4's share_ends_td, the paper's 66%).
 
-    python scripts/past_tense/08_vocab_availability.py
+    python scripts/past_tense/08_vocab_availability.py [--out-dir <folder>] [--run-log <run_log.md>]
 """
 
 from argparse import ArgumentParser
@@ -213,7 +213,7 @@ def main(args):
     s = summary(trials, avail, verbs)
     check_against_t4(s)
 
-    out = P.FINAL_OUT / "tables"
+    out = Path(args.out_dir) if args.out_dir else P.FINAL_OUT / "tables"
     out.mkdir(parents=True, exist_ok=True)
     verbs.to_csv(out / "t8_vocab_availability.csv", index=False)
     s.to_csv(out / "t8_vocab_availability_summary.csv", index=False)
@@ -227,15 +227,17 @@ def main(args):
     print(f"\n{len(reg)} of {len(avail)} irregular target pairs have a regularization by pronunciation or spelling:")
     print(C.md_table(reg[["target_class", "base", "past", "forms_pron_any_td", "forms_spelling",
                           "doublet_vbd_of_base"]], index=False))
-    P.log_run("python scripts/past_tense/08_vocab_availability.py" + (f" --run-log {args.run_log}" if args.run_log else ""),
+    P.log_run("python scripts/past_tense/08_vocab_availability.py" + "".join(f" {a}" for a in sys.argv[1:]),
               start, datetime.now(),
               f"t8_vocab_availability.csv ({len(verbs)} rows) and _summary.csv; base + t/d shares equal t4; "
               f"{int(avail.avail_pron_any_td.sum())} of {len(avail)} irregular targets have a pronunciation match")
-    print("wrote", (out / "t8_vocab_availability.csv").relative_to(P.REPO_ROOT).as_posix(), "and _summary.csv")
+    print("wrote", (out / "t8_vocab_availability.csv").as_posix(), "and _summary.csv")
 
 
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__, formatter_class=lambda prog: __import__("argparse").RawDescriptionHelpFormatter(prog))
     p.add_argument("--run-log", default=None,
                    help=f"append the run-log row here (default: {P.FINAL_RUN_LOG.relative_to(P.REPO_ROOT).as_posix()})")
+    p.add_argument("--out-dir", default=None,
+                   help="write the two tables here (default: outputs/final/tables; reproduce_paper.ipynb uses its own folder)")
     main(p.parse_args())

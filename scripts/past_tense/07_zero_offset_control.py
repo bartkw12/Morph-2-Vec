@@ -29,7 +29,6 @@ import sys
 
 import numpy as np
 import pandas as pd
-import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pt_common as P  # noqa: E402
@@ -58,6 +57,7 @@ def token_vectors(spec, model: str, embeddings=None, agg_fn_spec="mean"):
 
 
 def zero_offset(agg, src, spec, pairs: pd.DataFrame, device: str) -> pd.DataFrame:
+    import torch  # here, not at the top: reproduce_paper.ipynb imports class_summary in a CPU env without torch
     labels = spec.labels
     label_idx = {l: i for i, l in enumerate(labels)}
     A = torch.tensor(agg, device=device)
@@ -127,6 +127,7 @@ def main(args):
 
 
 if __name__ == "__main__":
+    import torch
     p = ArgumentParser(description=__doc__)
     p.add_argument("--model", choices=list(MODEL_NAMES), default="word")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")

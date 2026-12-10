@@ -13,6 +13,7 @@ Ported from the package's paper_figures/make_paper_figs.py, which wrote the same
 figR_; only the arguments and the file names changed.
 
     python scripts/paper/make_paper_figs.py [--root <repo or share bundle>] [--out-dir paper/figures]
+                                           [--pt-tables <folder>] [--fe-tables <folder>]
 """
 
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
@@ -34,11 +35,14 @@ import common as C  # noqa: E402
 p = ArgumentParser(description=__doc__, formatter_class=RawDescriptionHelpFormatter)
 p.add_argument("--root", type=Path, default=C.ROOT, help="repo root or share bundle with outputs/ (default %(default)s)")
 p.add_argument("--out-dir", type=Path, default=C.REPO_ROOT / "paper/figures", help="default %(default)s")
+p.add_argument("--pt-tables", type=Path, default=None,
+               help="past-tense tables (default <root>/outputs/past_tense/tables; reproduce_paper.ipynb passes its rebuilt ones)")
+p.add_argument("--fe-tables", type=Path, default=None, help="October-run tables (default <root>/outputs/feasibility/tables)")
 args = p.parse_args()
 D, OUT = args.root, args.out_dir
 OUT.mkdir(parents=True, exist_ok=True)
 
-PT = f"{D}/outputs/past_tense/tables"; FE = f"{D}/outputs/feasibility/tables"
+PT = args.pt_tables or f"{D}/outputs/past_tense/tables"; FE = args.fe_tables or f"{D}/outputs/feasibility/tables"
 COLORS = {"Word": "#0072B2", "Wav2Vec": "#E69F00"}; GREY = "#8c8c8c"
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["Liberation Serif", "Times New Roman", "Times"],
