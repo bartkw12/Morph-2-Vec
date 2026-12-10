@@ -71,5 +71,5 @@ outputs/false_friends/regular_endings/work/*
 !outputs/false_friends/regular_endings/work/token_label.npy
 # Bart's private checklist of paper edits (not part of the repo)
 /paper_reminders.md
-# response to the peer reviews: paraphrases the reviews, so kept out of the public repo until Bart decides
+# response to the peer reviews: paraphrases the reviews; sent to the professor only, never committed
 /paper/response_to_reviewers.md
