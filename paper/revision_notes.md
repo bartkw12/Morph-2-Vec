@@ -219,3 +219,51 @@ Random-pair floors with the last third: 0.6% to 3.0%.
 
 **Suggested text:** "To check that the results do not depend on one training run, we retrained the probe with two further seeds. Regular-to-regular accuracy was 78-80%, and the regular step's gain over the no-step baseline was 28-32 points with every CI above zero. No irregular class showed a gain that held across probes: the semi-regular gain of 4 points with our main probe was -5 and -6 with the others, and devoicing (5 verbs) varied between +3 and +20 points with CIs spanning zero."
 Abstract and Discussion: replace "adds at most 4 points" with "adds no reliable gain (no irregular class gains consistently across three probe-training runs)".
+
+## 6.2 False friends for the regular endings (new Results paragraph; Limitations)
+
+**Source:**
+- Tables: `outputs/false_friends/regular_endings/ff_cross_endings.csv` (gains), `ff_summary.csv` (pair counts), `ff_offset_alignment.csv`, `ff_homophones.csv`.
+- Scripts: `scripts/false_friends/regular_endings/00`–`05`. The reviewed items are in `results/false_friends/ff_items.csv`.
+- Write-up: Bart's results of 3 Dec. Every number below is in `paper/numbers.csv` (rows `ffre_*`) and checked by `reproduce_paper.ipynb`.
+- No new analogy run. The October runs already contain the false-friend experiments; the only new computation is the no-step baseline for the false-friend pairs.
+
+**Word space, gain of the step over the no-step baseline (top-1 points, 95% CI over target verbs):**
+
+| Target ending | Step from a real regular verb | Step from a false friend | False-friend pairs |
+|---|---|---|---|
+| [d] (*played*) | +24 [17, 29] | +15 [7, 23] | 9 (*coal → cold*) |
+| [t] (*walked*) | +28 [18, 39] | −26 [−35, −18] | 33 (*way → weight*) |
+| [ɪd] (*wanted*) | +31 [24, 38] | +8 [−1, 16] | 4, descriptive |
+
+**Reading:**
+- A false-friend step works where it sounds like a real past: [d] after a sonorant (*coal → cold*).
+- It fails where it does not. Almost every [t] false friend adds [t] after a vowel or sonorant, where a real past would add [d] (*play → plate* versus *play → played*).
+- The [t] false friends' offsets barely align with the real [t] offset (median cosine 0.12, against 0.88 for real [t] verbs).
+- Same sound, different word: in all 6 homophone pairs, the past (*missed*) aligns better with the regular offset than the non-past (*mist*). The sounds are identical, so the difference comes from context. The non-past words are mostly nouns or adjectives, so this may reflect "verb" rather than "past".
+
+**Suggested text (Results):** "False friends for the regular endings test whether the regular step needs a real verb. A step from a false-friend pair that adds a final [d] after a sonorant (*coal : cold*, 9 pairs) still raised accuracy on real [d] pasts by 15 points [7, 23], against 24 [17, 29] for a step from a real verb. A false-friend [t] step (*way : weight*, 33 pairs) lowered accuracy by 26 points [−35, −18], while a real [t] step raised it by 28 [18, 39]; the [t] false friends add [t] after a vowel or sonorant, where a real past ends in [d], and their offsets barely align with the real [t] offset (median cosine 0.12 vs. 0.88). In all 6 homophone pairs, the past (*missed*) aligned better with the regular offset than its homophone (*mist*)."
+
+**Changes elsewhere:**
+- Limitations: delete "False friends for the regular endings (e.g., *sly–slide*) remain untested" and the sentence on measuring offset alignment directly. Add: 9 [d] and 4 [ɪd] false-friend pairs; 6 homophone pairs; the alignment and homophone checks are in the Word space only; the item list was filtered by one author unless Nigel reviews `ff_items.csv`.
+- Discussion and the last sentence of Limitations: "a phonological rule, not a morphological one" is too strong for regular verbs. Suggested: "mostly phonological, and sensitive to the sound before the ending, with a trace that the sound alone does not carry".
+
+## 7. Notes for Tanya and Nigel
+
+Bart forwards these. Each item names the review request it answers (the handoff's Appendix A, #1–16).
+
+**Tanya:**
+- **Layer 8 (#7, #8; §5.2, D1).** Table 1 and the "Best layer" text differ from each other by exactly one layer, and both differ from the main run. Please send the sweep code and `results/layers/layer_sweep.csv` (`scripts/layers/README.md`), and say how your layers are numbered: is "layer 8" `hidden_states[8]`, the output of Transformer block 8? `scripts/layers/compare_with_main_run.py` then compares every layer with our layer 8. Keep only one of the two "Best layer" paragraphs.
+- **Probes per layer (#6).** One sentence and the Figure 1 caption: was a separate probe trained for each layer, and on which split?
+- **Table 1 (#16).** Explain the 3CosMul jump in the Word space (regular 4.4 → 42.6), or shorten the paragraph. The trials, the candidate set and the ε are needed for `results/scoring/add_vs_mul_layer8.csv` (`scripts/scoring/README.md`).
+- **Word probe (#12, #14; §5.4, §6.1).** The architecture, the exact loss, the optimiser and the "0.83 mAP" wording are in §5.4 above, with suggested text. The hyperparameters come from the original code (the authors' first commit), so "the hyperparameters released with the original code". Two more seeds are done (§6.1): replace "We report a single training run". The seed runs took 34 and 37 minutes, so "25–37 minutes".
+
+**Nigel:**
+- **Figure 4 (#4, #5).** Please send the code, the item list (`results/false_friends/ablaut_items.csv`) and `results/false_friends/ablaut/ff_ablaut_ranks.csv` (`scripts/false_friends/ablaut/README.md`), and say which probe was used (we have a test-clean probe; which checkpoint?). Put *n* under each box of Figure 4.
+- **Scoring differs from the main analogies.** Your analysis ranks word types and excludes *a*, *b* and *c*. The main analogies rank tokens and exclude only *c* (§5.3). Say so where both appear.
+- **A larger matched comparison (#4).** Reviewer 1 asked for more items, and rerunning the same 12 + 8 does not give more. If there is time: apply the same selection rules to the train-clean-100 vocabulary (32,046 types), review the list, and report *n* for every cell. The candidate set there is far larger than test-clean's 1,292 types, so the ranks cannot be compared directly with the current Figure 4.
+- **Review the regular-ending items.** `results/false_friends/ff_items.csv` (121 candidates, 46 kept, a reason for each drop) uses the same rules as your vowel-change items. If you review it, the Limitations can drop "filtered by one author".
+- **Discussion and Introduction (#1, #3, #9, #10, #11).**
+  - Narrow the conclusion to what analogy tests show: a failed linear offset does not rule out other encodings of tense, and a dual-route account also predicts weak transfer to irregular verbs.
+  - Replace "phonological rule": many misses are existing words that sound like the base (§5.1; D2: 16 of the 52 regularization-like misses are unrelated words such as *seed*).
+  - Define allomorph, ablaut and suppletion with examples, frame the question more broadly, and state the predictions of each hypothesis directly (a small table).
