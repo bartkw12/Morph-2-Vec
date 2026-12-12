@@ -31,3 +31,48 @@ outputs/past_tense/runs*/
 
 # guides
 feasibility_demo_plan.md
+
+# ---- final paper (Milestone 9). Keep these lines last: they must override *.csv, *.png, *.parquet above.
+# The handoff package holds the peer reviews and the reviewed draft, and the repo is public.
+final_paper_handoff_package/
+# outputs/final: commit only the run log and the summary tables (seed probes, embeddings and runs stay local)
+!outputs/final/
+outputs/final/*
+!outputs/final/run_log.md
+!outputs/final/tables/
+!outputs/final/tables/**
+# small committed inputs (results/) and the paper's figures and notes (paper/)
+!results/**
+!paper/**
+# outputs/false_friends: commit only the small result tables (work/ and the slide stay local)
+!outputs/false_friends/
+outputs/false_friends/*
+!outputs/false_friends/regular_endings/
+outputs/false_friends/regular_endings/*
+!outputs/false_friends/regular_endings/*.csv
+# Trial-level data, committed in place (unchanged) so reproduce_paper.ipynb can recompute the paper's numbers
+# from a fresh clone. word_token_means.npy (41 MB) stays out: it goes in the results bundle.
+!outputs/feasibility/data/*.parquet
+!outputs/past_tense/data/trials.parquet
+!outputs/past_tense/data/label_pron.parquet
+!outputs/past_tense/runs/
+outputs/past_tense/runs/*
+!outputs/past_tense/runs/word/
+!outputs/past_tense/runs/wav2vec/
+outputs/past_tense/runs/word/*
+outputs/past_tense/runs/wav2vec/*
+!outputs/past_tense/runs/*/experiment_results.csv
+!outputs/past_tense/runs/*/experiments.json
+!outputs/past_tense/runs/*/experiment_timings.csv
+!outputs/false_friends/regular_endings/work/
+outputs/false_friends/regular_endings/work/*
+!outputs/false_friends/regular_endings/work/labels.json
+!outputs/false_friends/regular_endings/work/spans.npy
+!outputs/false_friends/regular_endings/work/token_label.npy
+# executed copies of the reproduction notebook (README route A writes reproduce_paper_run.ipynb), and its venv
+/reproduce_paper_run*.ipynb
+/.venv*/
+# Bart's private checklist of paper edits (not part of the repo)
+/paper_reminders.md
+# response to the peer reviews: paraphrases the reviews; sent to the professor only, never committed
+/paper/response_to_reviewers.md

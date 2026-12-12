@@ -7,7 +7,7 @@ Reads the `experiment_results.csv` files written by `notebooks/analogy/run.ipynb
 
     python scripts/summarize_analogy_results.py --dataset librispeech-train-clean-100 --layer 8
 
-The false-friend analysis (Fig. 5) ports the filtering of `summary_notebooks/analogy v4.ipynb`
+The false-friend analysis (Fig. 5) ports the filtering of `archive/summary_notebooks/analogy v4.ipynb`
 (cells 90-96: excluded items + "strong" false friends only), except for its inner merge with
 Worldlex frequencies, which needs `data/WorldLex_Eng_US.Freq.2.txt`.
 """

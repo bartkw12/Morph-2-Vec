@@ -13,6 +13,12 @@ The regular step only adds something where it beats this control. Writes outputs
 
     python scripts/past_tense/07_zero_offset_control.py --model word
     python scripts/past_tense/07_zero_offset_control.py --model wav2vec   # reads the 52 GB hidden states (SSD copy)
+
+    # another probe or pooling (final paper): read that run's trials from <out-dir>/data, write <out-dir>/tables
+    python scripts/past_tense/07_zero_offset_control.py --model word --embeddings <probe frame embeddings .npy> \
+        --out-dir outputs/final/seeds/seed1 --run-log outputs/final/run_log.md
+    python scripts/past_tense/07_zero_offset_control.py --model word --agg-fn mean_last_frac:0.3333333333333333 \
+        --out-dir outputs/final/pooling/last_third --run-log outputs/final/run_log.md
 """
 
 from argparse import ArgumentParser
@@ -23,7 +29,6 @@ import sys
 
 import numpy as np
 import pandas as pd
-import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pt_common as P  # noqa: E402
@@ -32,24 +37,27 @@ C = P.C
 MODEL_NAMES = {"word": "Word", "wav2vec": "Wav2Vec"}
 
 
-def token_vectors(spec, model: str):
-    """One vector per word token, as in run.ipynb cells 7-9 (mean over the token's frames)."""
+def token_vectors(spec, model: str, embeddings=None, agg_fn_spec="mean"):
+    """One vector per word token, as in run.ipynb cells 7-9 (by default the mean over the token's frames).
+    `embeddings` (word model only) defaults to the main probe's frame embeddings."""
     from src.analysis.state_space import prepare_state_trajectory, flatten_trajectory
     if model == "word":
-        reps = np.load(C.EMBEDDINGS)
+        reps = np.load(embeddings or C.EMBEDDINGS)
     else:
+        assert embeddings is None, "--embeddings applies to the word model only"
         os.environ.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
         from src.datasets.speech_equivalence import SpeechHiddenStateDataset
         path = C.HIDDEN_STATES_SSD if C.HIDDEN_STATES_SSD.exists() else C.HIDDEN_STATES
         reps = SpeechHiddenStateDataset.from_hdf5(str(path)).states
     assert spec.is_compatible_with(reps)
-    traj = prepare_state_trajectory(reps, spec, agg_fn_spec="mean", agg_fn_dimension=1)
+    traj = prepare_state_trajectory(reps, spec, agg_fn_spec=agg_fn_spec, agg_fn_dimension=1)
     agg, src = flatten_trajectory(traj)
     del traj, reps
     return agg.astype(np.float32), src
 
 
 def zero_offset(agg, src, spec, pairs: pd.DataFrame, device: str) -> pd.DataFrame:
+    import torch  # here, not at the top: reproduce_paper.ipynb imports class_summary in a CPU env without torch
     labels = spec.labels
     label_idx = {l: i for i, l in enumerate(labels)}
     A = torch.tensor(agg, device=device)
@@ -90,11 +98,12 @@ def class_summary(z: pd.DataFrame, model: str) -> pd.DataFrame:
 
 def main(args):
     start = datetime.now()
+    P.configure(args.out_dir, args.run_log)
     model = MODEL_NAMES[args.model]
     v = pd.read_csv(P.CLASSES_CSV, keep_default_na=False)
     v = v[v.past_class != "exclude"]
     spec = C.load_spec()
-    agg, src = token_vectors(spec, args.model)
+    agg, src = token_vectors(spec, args.model, args.embeddings, P.parse_agg_fn(args.agg_fn))
     z = zero_offset(agg, src, spec, v, args.device)
     z = z.merge(v[["base", "inflected", "past_class"]], on=["base", "inflected"])
 
@@ -118,7 +127,13 @@ def main(args):
 
 
 if __name__ == "__main__":
+    import torch
     p = ArgumentParser(description=__doc__)
     p.add_argument("--model", choices=list(MODEL_NAMES), default="word")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--embeddings", default=None,
+                   help="frame embeddings of another probe (word model; default: the main probe's)")
+    p.add_argument("--agg-fn", default="mean",
+                   help="token pooling: 'mean' (paper), or e.g. 'mean_last_frac:0.3333333333333333' (see pt_common.parse_agg_fn)")
+    P.add_output_args(p)
     main(p.parse_args())

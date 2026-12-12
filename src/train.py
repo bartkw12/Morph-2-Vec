@@ -1,7 +1,8 @@
 from dataclasses import replace
 from functools import partial
-import logging 
+import logging
 from pathlib import Path
+import random
 from typing import Optional
 
 import datasets
@@ -109,6 +110,17 @@ def train(config: DictConfig):
     if config.get("smoke_test"):
         with equiv_dataset.modify_Q_ctx():
             equiv_dataset.Q[1000:] = -1
+
+    # The train/eval split (np.random.permutation in integrator.prepare_dataset) and the
+    # positives drawn while building the eval set (random.choice) are drawn before the Trainer
+    # applies `training_args.seed`, so by default they are not reproducible. When a seed is given
+    # explicitly (e.g. `+training_args.seed=1`), seed them too, so that a seeded run is fully
+    # repeatable. Runs without the override are unchanged.
+    explicit_seed = config.training_args.get("seed")
+    if explicit_seed is not None:
+        random.seed(explicit_seed)
+        np.random.seed(explicit_seed)
+        L.info("Seeded python and numpy RNGs with %d before splitting the data", explicit_seed)
 
     # Prepare negative-sampling dataset
     if config.trainer.mode in ["train", "hyperparameter_search"]:

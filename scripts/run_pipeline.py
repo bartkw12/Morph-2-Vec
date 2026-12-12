@@ -1,10 +1,10 @@
 """
 Cross-platform runner for the Morph-2-Vec analogy pipeline.
 
-Replaces the bash-based Snakemake rules (Snakefile, workflows/librispeech/Snakefile)
+Replaces the bash-based Snakemake rules (archive/Snakefile, archive/workflows/librispeech/Snakefile)
 so the pipeline runs natively on Windows. It calls the same scripts / notebooks with
-the same Hydra overrides and writes to the same output paths, so the summary
-notebooks (`summary_notebooks/analogy v4*.ipynb`) can read the results unchanged.
+the same Hydra overrides and writes to the same output paths, so the authors' summary
+notebooks (archived in `archive/summary_notebooks/analogy v4*.ipynb`) can read the results unchanged.
 
 Stages (run in this order by `--stage all`):
 
@@ -382,8 +382,11 @@ def stage_inputs(paths: Paths, split: str, spec_layer: int):
          "pos_counts_path": str(paths.pos_counts(split))}))
 
 
-def stage_train(paths: Paths, train_split: str, layer: int, model: str, device: str, smoke: bool):
-    out = paths.model_dir(train_split, layer, model)
+def stage_train(paths: Paths, train_split: str, layer: int, model: str, device: str, smoke: bool,
+                out: Optional[Path] = None, extra_overrides: tuple[str, ...] = ()):
+    """`out` and `extra_overrides` (e.g. `+training_args.seed=1`) are for extra probes such as
+    the seed runs of scripts/past_tense/09_seed_probes.py; the pipeline itself uses the defaults."""
+    out = out or paths.model_dir(train_split, layer, model)
 
     def train():
         hidden_states = paths.hot(paths.hidden_states(train_split, layer))
@@ -397,6 +400,7 @@ def stage_train(paths: Paths, train_split: str, layer: int, model: str, device: 
             f"equivalence={EQUIVALENCE}",
             f"+equivalence.path={hydra_str(paths.equivalence(train_split))}",
             f"device={device}",
+            *extra_overrides,
         ]
         if smoke:
             # restrict training to the first 1000 frames (see src/train.py)
@@ -406,13 +410,16 @@ def stage_train(paths: Paths, train_split: str, layer: int, model: str, device: 
     run_stage(f"train {paths.base_model(layer)} {model} on {train_split}", out, train)
 
 
-def stage_embed(paths: Paths, train_split: str, split: str, layer: int, model: str, device: str):
-    out = paths.embeddings(train_split, split, layer, model)
+def stage_embed(paths: Paths, train_split: str, split: str, layer: int, model: str, device: str,
+                model_dir: Optional[Path] = None, out: Optional[Path] = None):
+    """`model_dir` and `out` default to the pipeline's paths; set them to embed with another probe."""
+    out = out or paths.embeddings(train_split, split, layer, model)
+    model_dir = model_dir or paths.model_dir(train_split, layer, model)
     run_stage(f"embed {paths.base_model(layer)} {model} on {split}", out, lambda: run_python([
         "scripts/extract_model_embeddings.py",
         f"hydra.run.dir={hydra_str(out.parent)}",
         f"model={model}",
-        f"+model.output_dir={hydra_str(paths.model_dir(train_split, layer, model))}",
+        f"+model.output_dir={hydra_str(model_dir)}",
         f"+model.embeddings_path={hydra_str(out)}",
         f"base_model={paths.base_model(layer)}",
         f"+base_model.hidden_state_path={hydra_str(paths.hot(paths.hidden_states(split, layer)))}",
