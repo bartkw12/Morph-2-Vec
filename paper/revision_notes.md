@@ -20,7 +20,7 @@ Bart agreed to recommendations 1-7 on 2026-12-09. Tick each box when the change 
 - [ ] 7. Delete "Averaging all word frames may weaken short word-final stop consonants" from Diagnosis and use the pooling result instead (§5.5).
 
 **Found by the numbers check (`reproduce_paper.ipynb`, 2026-12-09):**
-- [ ] Methods, Analogy test: homophones change results "by less than 0.8 percentage points" → "by at most 0.8 percentage points". The largest change is exactly 0.8 points (Word, devoicing → regular; `docs/discrepancies.md` D4). All 228 checkable numbers (the draft's and the new ones in these notes) match the rebuilt or committed tables within rounding; 43 wait for Tanya's and Nigel's results.
+- [ ] Methods, Analogy test: homophones change results "by less than 0.8 percentage points" → "by at most 0.8 percentage points". The largest change is exactly 0.8 points (Word, devoicing → regular; `docs/discrepancies.md` D4). All 241 checkable numbers (the draft's and the new ones in these notes) match the rebuilt or committed tables within rounding; 30 wait for Tanya's results (26) and Nigel's probe (4) (updated 2026-12-11).
 
 ## 5.1 Can a regularization be retrieved at all? (Reviewer 1)
 
@@ -259,7 +259,14 @@ Bart forwards these. Each item names the review request it answers (the handoff'
 - **Word probe (#12, #14; §5.4, §6.1).** The architecture, the exact loss, the optimiser and the "0.83 mAP" wording are in §5.4 above, with suggested text. The hyperparameters come from the original code (the authors' first commit), so "the hyperparameters released with the original code". Two more seeds are done (§6.1): replace "We report a single training run". The seed runs took 34 and 37 minutes, so "25–37 minutes".
 
 **Nigel:**
-- **Figure 4 (#4, #5).** Please send the code, the item list (`results/false_friends/ablaut_items.csv`) and `results/false_friends/ablaut/ff_ablaut_ranks.csv` (`scripts/false_friends/ablaut/README.md`), and say which probe was used (we have a test-clean probe; which checkpoint?). Put *n* under each box of Figure 4.
+- **Figure 4 (#4, #5).** ~~Please send the code~~ Received in PR #1 (2026-12-11), thank you. Still needed: **your test-clean probe** (the best checkpoint folder: `pytorch_model.bin`, `config.json`, `trainer_state.json`; about 100 KB), because the median ranks depend on it. Put *n* under each box of Figure 4.
+- **What we changed in your notebook** (`notebooks/geometry/ablaut_analogy.ipynb`, on `final-paper`; `docs/discrepancies.md` D5):
+  - It runs top to bottom now: the scratch cells (`A`, `V.loc["consumer"]`, the `tok` example, and the three cells that showed `rank_probe` before it was computed) are removed. A last section saves `results/false_friends/ablaut/ff_ablaut_ranks.csv` and a `.json` naming the embeddings.
+  - The inflected-form filter leaves out the inflection list's `random` rows. They are control pairs, resampled in every pipeline run. On Bart's run *think* is in them, which dropped *think/thank* (7 false friends instead of 8). Without them, Bart's data give your 12 ablaut pairs, 8 false friends and every trial count. Your paper numbers do not change.
+  - `scripts/feasibility/common.py` now reads `MORPH2VEC_DATASET` (your local copy must have had this; the PR did not include it).
+  - The saved outputs no longer show local paths (a PyTables warning). `past_tense_offsets.ipynb` is unchanged otherwise.
+- **`past_tense_offsets.ipynb`: the sanity check.** "max |W h + b − saved|" prints 2.26, not about 0, although the later check that hidden-space offsets map onto probe offsets passes. Worth a look before anything from it goes into the paper.
+- **Raw wav2vec ranks differ between your run and Bart's** on identical trials (e.g. ablaut → ablaut, different vowel: median 11 vs 5), and your data had 46 unfiltered candidate pairs where Bart's have 48. So your pipeline outputs (pronunciations, hidden states) are not identical to Bart's. The paper reports no raw-space Figure 4 number, so this matters only if one is added.
 - **Scoring differs from the main analogies.** Your analysis ranks word types and excludes *a*, *b* and *c*. The main analogies rank tokens and exclude only *c* (§5.3). Say so where both appear.
 - **A larger matched comparison (#4).** Reviewer 1 asked for more items, and rerunning the same 12 + 8 does not give more. If there is time: apply the same selection rules to the train-clean-100 vocabulary (32,046 types), review the list, and report *n* for every cell. The candidate set there is far larger than test-clean's 1,292 types, so the ranks cannot be compared directly with the current Figure 4.
 - **Review the regular-ending items.** `results/false_friends/ff_items.csv` (121 candidates, 46 kept, a reason for each drop) uses the same rules as your vowel-change items. If you review it, the Limitations can drop "filtered by one author".

@@ -10,6 +10,8 @@ These are the inputs that cannot be regenerated cheaply, or that were made by ha
 | `probes/seed1/`, `probes/seed2/` | The two retrained probes for the seed check (best checkpoints 3,600 and 4,400). | `outputs/final/seeds/seed{1,2}/model/` (`scripts/past_tense/09_seed_probes.py`) |
 | `false_friends/ff_items.csv` | The reviewed list of regular-ending false-friend pairs (121 pairs, 46 kept, with a reason for every drop). `scripts/false_friends/regular_endings/02_items_and_summary.py` regenerates it from the rules and fails if the result differs from this file. | Cloud session of 3 Dec, reviewed |
 
+`false_friends/ablaut/` is the exception to "made by hand or expensive": it is the output of Nigel's notebook, kept here because his Figure 4 analysis has no `outputs/` folder of its own.
+
 Load a probe with `src.models.integrator.ContrastiveEmbeddingModel.from_pretrained("results/probes/seed42")`. The files are byte-identical copies of the checkpoints (the `best_model_checkpoint` field in `trainer_state.json` still names the original training folder).
 
 ## Where the paper's result tables are (committed in place)
@@ -26,4 +28,4 @@ Load a probe with `src.models.integrator.ContrastiveEmbeddingModel.from_pretrain
 | Seed check, last-third pooling | `outputs/final/tables/t9_seed_variability.csv`, `t10_final_frames_pooling.csv` |
 | Regular-ending false friends | `outputs/false_friends/regular_endings/ff_*.csv` |
 | Figure 1, Table 1 (layer sweep, 3CosMul) | waiting for Tanya's code and tables |
-| Figure 4 (vowel-change false friends, test-clean) | waiting for Nigel's code and tables |
+| Figure 4 (vowel-change false friends, test-clean) | `results/false_friends/ablaut/ff_ablaut_ranks.csv` (+ `.json`: which probe embeddings ranked it), written by `notebooks/geometry/ablaut_analogy.ipynb`. Pairs and trial counts match the paper; the ranks come from Bart's test-clean probe until Nigel's probe is committed (`scripts/false_friends/ablaut/README.md`) |

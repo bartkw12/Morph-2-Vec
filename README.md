@@ -17,7 +17,8 @@ This repository is a fork of the code for Gauthier, Breiss, Leonard & Chang (202
   - the pipeline's "regular" flag admitted *dealt* and *meant*, which raised the Word space's mean rank for regular verbs from 5.1 to 87.
 - **The past-tense experiments** (`scripts/past_tense/`): automatic verb classes, the regular step applied to each verb class, the random-pair floor, the no-step baseline and an error analysis.
 - **New analyses for the final paper**: whether a regularized past even exists in the corpus; three probe-training seeds; pooling over the last third of each word; false friends for the regular endings (*coal : cold*).
-- **Tanya's layer sweep and 3CosMul comparison** (Figure 1, Table 1) and **Nigel's vowel-change false friends** (Figure 4). These were run outside this repository; their code and tables go in `scripts/layers/`, `scripts/scoring/`, `scripts/false_friends/ablaut/` and `results/` (see the READMEs there).
+- **Tanya's layer sweep and 3CosMul comparison** (Figure 1, Table 1). These were run outside this repository; their code and tables go in `scripts/layers/`, `scripts/scoring/` and `results/` (see the READMEs there).
+- **Nigel's vowel-change false friends** (Figure 4): `notebooks/geometry/ablaut_analogy.ipynb`, with its table in `results/false_friends/ablaut/`.
 - **A CPU notebook that rebuilds the paper**, [`reproduce_paper.ipynb`](reproduce_paper.ipynb), and a list of every number in the paper with its source, [`paper/numbers.csv`](paper/numbers.csv).
 
 ## 2. Quick start: rebuild the paper on a CPU (route A, about 5 minutes)
@@ -38,7 +39,7 @@ jupyter nbconvert --to notebook --execute reproduce_paper.ipynb --output reprodu
 1. Reruns the summary scripts on the committed per-trial results, and checks that every rebuilt table equals the committed one. All 23 are byte-identical.
 2. Redraws Figures 2 and 3, and rebuilds Table 2.
 3. Shows the new analyses (availability, regular-ending false friends, seeds, pooling).
-4. Shows Figure 1, Table 1 and Figure 4 once Tanya's and Nigel's tables are in `results/`. Until then, it says what it is waiting for.
+4. Shows Figure 4 from Nigel's table, and Figure 1 and Table 1 once Tanya's tables are in `results/`. Until then, it says what it is waiting for.
 5. Checks all 278 numbers in `paper/numbers.csv` against the rebuilt tables, and **stops with an error if any number differs from the paper beyond rounding**.
 
 **The results bundle** (`morph2vec_results_bundle_v1.zip`, 40 MB, attached to the `v1.0-final-paper` release) holds one file that is too large for git: the probe's vector for each of the 334,008 word tokens. With it, the notebook also recomputes the Word-space no-step baseline and three false-friend tables. Without it, those come from the committed tables, and the notebook says so. Unzip the bundle in the repository root. `scripts/paper/make_results_bundle.py` makes it, and its `MANIFEST.json` holds the SHA-256 hash that the notebook checks.
@@ -52,7 +53,7 @@ The notebook's source is `scripts/paper/build_reproduce_notebook.py`, and the st
 | Figure 1: layer sweep (Tanya) | `scripts/layers/` (to come) | `results/layers/layer_sweep.csv` | GPU, about 3.5 h per layer |
 | Figure 2: same-class analogies | `scripts/paper/make_paper_figs.py`, from tables built by `scripts/feasibility/build_notebook.py` | `paper/figures/fig2_same_class_top1.*`; `outputs/feasibility/tables/table9_regular_vs_irregular.csv` | seconds (CPU) |
 | Figure 3: regular step to each class | `scripts/past_tense/03_summarize.py`, `07_zero_offset_control.py`, `scripts/paper/make_paper_figs.py` | `paper/figures/fig3_regular_step_to_irregular.*`; `outputs/past_tense/tables/t1_transfer_summary.csv`, `t7_zero_offset.csv` | seconds (CPU) from the runs |
-| Figure 4: vowel-change false friends (Nigel) | `scripts/false_friends/ablaut/` (to come) | `results/false_friends/ablaut/ff_ablaut_ranks.csv` | — |
+| Figure 4: vowel-change false friends (Nigel) | `notebooks/geometry/ablaut_analogy.ipynb` (`src/analysis/ablaut.py`; see `scripts/false_friends/ablaut/README.md`) | `results/false_friends/ablaut/ff_ablaut_ranks.csv` (pairs and trials; ranks from Bart's test-clean probe until Nigel's is committed) | under 1 min, from the test-clean pipeline outputs |
 | Table 1: 3CosAdd vs 3CosMul (Tanya) | `scripts/scoring/` (to come) | `results/scoring/add_vs_mul_layer8.csv` | — |
 | Table 2: where the regular step lands | `scripts/paper/reproduce.py` (`table2`) | `outputs/past_tense/tables/t3_nearest_neighbours.csv` | seconds |
 | Reproduction of Gauthier et al. | `scripts/feasibility/build_notebook.py` | `outputs/feasibility/tables/table2_fig3_reproduction.csv`, `table3_*`, `table4_*` | seconds |
@@ -109,6 +110,10 @@ python scripts/false_friends/regular_endings/03_cross_endings.py
 python scripts/false_friends/regular_endings/04_offset_alignment.py
 python scripts/false_friends/regular_endings/05_homophones.py
 
+# vowel-change false friends (Figure 4): a fully trained test-clean probe, then Nigel's notebook
+python scripts/run_pipeline.py --split test-clean --layers 8                        # GPU; estimate: about 50 min after the downloads
+jupyter nbconvert --to notebook --execute --inplace notebooks/geometry/ablaut_analogy.ipynb   # under 1 min
+
 # optional checks (GPU): two more probe seeds, last-third pooling
 python scripts/past_tense/09_seed_probes.py --seeds 1 2                             # about 1 h 15 min per seed
 python scripts/past_tense/10_final_frames_pooling.py                                # 15 min
@@ -118,7 +123,7 @@ python scripts/paper/make_paper_figs.py
 python scripts/paper/build_reproduce_notebook.py --execute
 ```
 
-The layer sweep (Figure 1, Table 1) and the vowel-change false friends (Figure 4) come from Tanya's and Nigel's code. Their commands will be in `scripts/layers/README.md`, `scripts/scoring/README.md` and `scripts/false_friends/ablaut/README.md`. The sweep needs every layer's hidden states and one probe per layer (`run_pipeline.py --layers` with a range; about 3.5 h per layer).
+The layer sweep (Figure 1, Table 1) comes from Tanya's code; its commands will be in `scripts/layers/README.md` and `scripts/scoring/README.md`. Figure 4 uses a probe trained on test-clean, not the train-clean-100 probe behind the other results, and type-level scoring; `scripts/false_friends/ablaut/README.md` explains both and what reproduces. The sweep needs every layer's hidden states and one probe per layer (`run_pipeline.py --layers` with a range; about 3.5 h per layer).
 
 **Expected results.** Route B overwrites the committed per-trial results and tables in `outputs/`, so `git diff --stat outputs/` shows what your run changed, and `reproduce_paper.ipynb` then checks the paper's numbers against your tables. A retrained probe will differ a little from ours, because the paper's probe was trained before the train/eval split was seeded; `results/probes/seed42/` is the exact probe. Across our three probes, regular-to-regular top-1 is 78–80% and the regular step's gain is 28–32 points.
 
@@ -129,7 +134,7 @@ The layer sweep (Figure 1, Table 1) and the vowel-change false friends (Figure 4
 - **The word probe was retrained**, because the original weights were not released. We used the hyperparameters in the original code (`conf/model/ffff_32.yaml`). The paper's probe is `results/probes/seed42/` (step 3,200), and seeds 1 and 2 are the robustness check.
 - **Homophones count as errors** (*new* for *knew*). A lenient score is computed afterwards and changes top-1 by at most 0.8 points.
 - **Judgments in the text**: the six example verbs of Table 2, and the classification of the 52 regularization-like misses ([`docs/discrepancies.md`](docs/discrepancies.md), D2).
-- **Results computed on another machine or split**: Tanya's layer sweep and 3CosMul (her fork and hardware; one probe per layer), and Nigel's vowel-change false friends (a probe trained on `test-clean`).
+- **Results computed on another machine or split**: Tanya's layer sweep and 3CosMul (her fork and hardware; one probe per layer), and Nigel's vowel-change false friends (a probe trained on `test-clean`; the committed ranks use Bart's test-clean probe until Nigel's is committed, so Figure 4's four median ranks are not yet checked).
 - **Open discrepancies** between the draft and the data are listed in [`docs/discrepancies.md`](docs/discrepancies.md), with how each was resolved.
 
 ## 6. Repository layout
