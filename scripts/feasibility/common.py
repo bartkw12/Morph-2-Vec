@@ -4,7 +4,8 @@ Shared paths, constants and helpers for the feasibility scripts and notebook
 
 Paths resolve against `MORPH2VEC_ROOT` if set (e.g. an unpacked share bundle that mirrors the
 repo layout), otherwise against the repo root. `MORPH2VEC_HOT_DIR`, if set, points to a fast-disk copy
-of the hidden states (see HIDDEN_STATES_SSD). Import from a script with
+of the hidden states (see HIDDEN_STATES_SSD). `MORPH2VEC_DATASET` picks the split (default train-clean-100).
+Import from a script with
 
     sys.path.insert(0, str(Path(__file__).resolve().parent)); import common
 """
@@ -21,7 +22,9 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ROOT = Path(os.environ.get("MORPH2VEC_ROOT", REPO_ROOT))
 
-DATASET = "librispeech-train-clean-100"
+# MORPH2VEC_DATASET selects another split's outputs (notebooks/geometry/ set it to librispeech-test-clean before
+# importing this module); BEST_CHECKPOINT below holds for train-clean-100 only.
+DATASET = os.environ.get("MORPH2VEC_DATASET", "librispeech-train-clean-100")
 BASE_MODEL = "w2v2_8"
 MODEL = "ffff_32"
 EQUIVALENCE = "word_broad_10frames_fixedlen25"
