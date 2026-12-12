@@ -39,7 +39,7 @@ What it does not do: run the speech model, train the probe or run analogies. Tho
 """)
 
 code(r"""
-import sys, time
+import json, sys, time
 from pathlib import Path
 
 here = Path.cwd().resolve()
@@ -189,7 +189,9 @@ t10[["pooling", "target_class", "n_target_verbs", "top1", "no_step_top1", "gain"
 md(r"""
 ## 7. Figure 1, Table 1 and Figure 4 (Tanya's and Nigel's results)
 
-The layer sweep and the 3CosMul comparison (Tanya) and the vowel-change false-friend analysis (Nigel) were run outside this repository. Their code and output tables go into `results/` in the formats given in `scripts/layers/README.md`, `scripts/scoring/README.md` and `scripts/false_friends/ablaut/README.md`. Until then, this section says what it is waiting for.
+The layer sweep and the 3CosMul comparison (Tanya) were run outside this repository. Their code and output tables go into `results/` in the formats given in `scripts/layers/README.md` and `scripts/scoring/README.md`. Until then, this section says what it is waiting for.
+
+The vowel-change false-friend analysis (Nigel) is `notebooks/geometry/ablaut_analogy.ipynb`; it writes `results/false_friends/ablaut/ff_ablaut_ranks.csv`. Its word pairs and trial counts do not depend on the probe. Its ranks do: the `.json` next to the table names the probe embeddings that produced them.
 """)
 
 code(r"""
@@ -205,6 +207,11 @@ for _, row in team.iterrows():
     elif row["paper item"].startswith("Table 1"):
         display(R.table1(path).round(1))
     else:
+        meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        display(Markdown(f"Ranks from the probe embeddings `{meta['embeddings']}` (best checkpoint "
+                         f"`{Path(meta['probe_best_checkpoint']).name}`, SHA-256 `{meta['embeddings_sha256'][:12]}…`). "
+                         "The paper's Figure 4 used Nigel's test-clean probe; until its embeddings are committed, "
+                         "the median-rank numbers of Figure 4 stay *waiting* below."))
         display(Image(filename=str(R.figure4(path)), width=560))
 """)
 
@@ -259,7 +266,8 @@ These were done by hand or by judgment; the notebook reads their results as inpu
 - **The probe was retrained**, because the original weights were not released, with the hyperparameters in the original code (`conf/model/ffff_32.yaml`). The checkpoint used in the paper is `results/probes/seed42/` (step 3,200); `seed1/` and `seed2/` are the two extra probes.
 - **Homophones count as errors** (*new* for *knew*). A lenient score is computed afterwards and reported as a bound.
 - **Judgments in the text**: the six example verbs of Table 2, and the split of the 52 base + [t]/[d] misses into unrelated words, accepted alternative pasts and true overregularizations (`docs/discrepancies.md`, D2).
-- **Computed outside this repository**: the layer sweep and 3CosMul (Tanya, her own fork and hardware: Figure 1, Table 1), and the vowel-change false friends (Nigel, a probe trained on test-clean: Figure 4).
+- **Computed outside this repository**: the layer sweep and 3CosMul (Tanya, her own fork and hardware: Figure 1, Table 1).
+- **The vowel-change false friends** (Nigel, Figure 4): `notebooks/geometry/ablaut_analogy.ipynb` picks the pairs by rules plus a short hand list of related words (`EXCLUDE_FF`), and scores them with a probe trained on test-clean. Nigel trained his own; the committed ranks come from Bart's test-clean probe until Nigel's is committed.
 - **Needs a GPU, read as committed here**: the Wav2Vec no-step baseline (52 GB of activations), the seed probes and the last-third pooling runs. Route B in the README gives the commands.
 """)
 

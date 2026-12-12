@@ -249,16 +249,36 @@ for base, past, n, total, k in [("catch", "caught", 22, 42, 1), ("come", "came",
     R(f"table2_{base}_trials", "Results: Table 2", f"{base} -> {past}: trials", total, T3, qq, "one(d.n_trials)")
 
 S = "Results: False friends analysis (Figure 4)"
-for i, (t, v, dec) in enumerate([("types with at least five tokens (test-clean)", 1292, 0), ("ablaut pairs", 12, 0),
-                                 ("ablaut alternations", 11, 0), ("false-friend pairs", 8, 0),
-                                 ("false-friend alternations", 6, 0), ("same-alternation trials, min", 2, 0),
-                                 ("same-alternation trials, max", 10, 0), ("other conditions' trials, min", 52, 0),
-                                 ("other conditions' trials, max", 130, 0), ("regular steps on ablaut targets, trials", 312, 0),
-                                 ("random steps, trials", 1000, 0), ("same vowel: n, min", 4, 0), ("same vowel: n, max", 10, 0),
-                                 ("median rank, ablaut and regular steps", 5, 0), ("median rank, false friends, min", 14.5, 1),
-                                 ("median rank, false friends, max", 34, 0), ("median rank, random steps", 86.5, 1)]):
-    R(f"fig4_{i + 1}", S, t, v, decimals=dec, status="waiting: Nigel",
-      note="results/false_friends/ablaut/ff_ablaut_ranks.csv (scripts/false_friends/ablaut/README.md)")
+# Nigel's notebooks/geometry/ablaut_analogy.ipynb writes these two files. The counts do not depend on the probe; the
+# median ranks do, and the committed ranks come from Bart's test-clean probe, not the one behind the paper's Figure 4.
+AB, ABJ = "results/false_friends/ablaut/ff_ablaut_ranks.csv", "results/false_friends/ablaut/ff_ablaut_ranks.json"
+SAME, DIFF = 'condition.str.endswith("(same vowel)")', 'condition.str.endswith("(diff. vowel)")'
+size = lambda f: f'd.groupby("condition").size().{f}()'
+R("fig4_1", S, "types with at least five tokens (test-clean)", 1292, ABJ, "", "one(d.n_types)")
+R("fig4_2", S, "ablaut pairs", 12, AB, 'source == "ablaut"', 'len(d[["a", "b"]].drop_duplicates())')
+R("fig4_3", S, "ablaut alternations", 11, AB, 'source == "ablaut"', "d.source_alternation.nunique()")
+R("fig4_4", S, "false-friend pairs", 8, AB, 'target == "false friend"', 'len(d[["c", "d"]].drop_duplicates())')
+R("fig4_5", S, "false-friend alternations", 6, AB, 'target == "false friend"', "d.target_alternation.nunique()")
+R("fig4_6", S, "same-alternation trials, min", 2, AB, SAME, size("min"))
+R("fig4_7", S, "same-alternation trials, max", 10, AB, SAME, size("max"))
+R("fig4_8", S, "other conditions' trials, min", 52, AB, DIFF, size("min"))
+R("fig4_9", S, "other conditions' trials, max", 130, AB, DIFF, size("max"))
+R("fig4_10", S, "regular steps on ablaut targets, trials", 312, AB, 'condition == "regular → ablaut"', "len(d)")
+R("fig4_11", S, "random steps, trials", 1000, AB, 'condition == "random → ablaut"', "len(d)")
+R("fig4_12", S, "same vowel: n, min", 4, AB, SAME + ' and condition.str.contains("false friend")', size("min"))
+R("fig4_13", S, "same vowel: n, max", 10, AB, SAME + ' and condition.str.contains("false friend")', size("max"))
+PROBE_NOTE = ("needs Nigel's test-clean probe: the committed ranks come from Bart's test-clean probe (checkpoint 5200, "
+              "see ff_ablaut_ranks.json), which gives 4.5 and 5 / 13 to 32 / 71.5")
+R("fig4_14", S, "median rank, ablaut and regular steps", 5, AB,
+  'condition in ["ablaut → ablaut (diff. vowel)", "regular → ablaut"]',
+  '(lambda m: m.iloc[0] if m.nunique() == 1 else float("nan"))(d.groupby("condition")["rank"].median())',
+  status="waiting: Nigel", note=PROBE_NOTE)
+R("fig4_15", S, "median rank, false friends, min", 14.5, AB, DIFF + ' and condition.str.contains("false friend")',
+  'd.groupby("condition")["rank"].median().min()', decimals=1, status="waiting: Nigel", note=PROBE_NOTE)
+R("fig4_16", S, "median rank, false friends, max", 34, AB, DIFF + ' and condition.str.contains("false friend")',
+  'd.groupby("condition")["rank"].median().max()', status="waiting: Nigel", note=PROBE_NOTE)
+R("fig4_17", S, "median rank, random steps", 86.5, AB, 'condition == "random → ablaut"', 'd["rank"].median()',
+  decimals=1, status="waiting: Nigel", note=PROBE_NOTE)
 
 # ============================================================================ new numbers (revision notes)
 S = "new: 5.1 regularization availability"
