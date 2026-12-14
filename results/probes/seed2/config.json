@@ -1,0 +1,19 @@
+{
+  "architectures": [
+    "ContrastiveEmbeddingModel"
+  ],
+  "equivalence_classer": "word_broad",
+  "hidden_dim": 768,
+  "in_batch_soft_negatives": true,
+  "input_dim": 768,
+  "learning_rate": 0.0010784378128608832,
+  "loss_form": "hinge",
+  "margin": 0.3759035389808272,
+  "max_length": 26,
+  "num_classes": 11512,
+  "num_layers": 0,
+  "output_dim": 32,
+  "torch_dtype": "float32",
+  "transformers_version": "4.49.0",
+  "weight_decay": 0.006070874110546381
+}

@@ -1,0 +1,1693 @@
+condition,source,target,same_alternation,a,b,c,d,source_alternation,target_alternation,rank,rank_raw
+ablaut → ablaut (same vowel),ablaut,ablaut,True,lead,led,meet,met,IY>EH,IY>EH,0,0
+ablaut → ablaut (same vowel),ablaut,ablaut,True,meet,met,lead,led,IY>EH,IY>EH,0,7
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,give,gave,EY>UH,IH>EY,18,8
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,hold,held,EY>UH,OW>EH,45,17
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,speak,spoke,EY>UH,IY>OW,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,sit,sat,EY>UH,IH>AE,32,7
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,see,saw,EY>UH,IY>AO,19,43
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,run,ran,EY>UH,AH>AE,57,28
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,lead,led,EY>UH,IY>EH,19,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,come,came,EY>UH,AH>EY,202,674
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,get,got,EY>UH,IH>AA,8,4
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,find,found,EY>UH,AY>AW,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,take,took,meet,met,EY>UH,IY>EH,19,35
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,take,took,IH>EY,EY>UH,43,168
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,hold,held,IH>EY,OW>EH,9,6
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,speak,spoke,IH>EY,IY>OW,57,25
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,sit,sat,IH>EY,IH>AE,9,5
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,see,saw,IH>EY,IY>AO,149,67
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,run,ran,IH>EY,AH>AE,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,lead,led,IH>EY,IY>EH,6,21
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,come,came,IH>EY,AH>EY,2,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,get,got,IH>EY,IH>AA,30,15
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,find,found,IH>EY,AY>AW,3,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,give,gave,meet,met,IH>EY,IY>EH,11,27
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,take,took,OW>EH,EY>UH,98,372
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,give,gave,OW>EH,IH>EY,0,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,speak,spoke,OW>EH,IY>OW,58,206
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,sit,sat,OW>EH,IH>AE,1,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,see,saw,OW>EH,IY>AO,115,159
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,run,ran,OW>EH,AH>AE,0,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,lead,led,OW>EH,IY>EH,0,3
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,come,came,OW>EH,AH>EY,66,201
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,get,got,OW>EH,IH>AA,0,3
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,find,found,OW>EH,AY>AW,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,hold,held,meet,met,OW>EH,IY>EH,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,take,took,IY>OW,EY>UH,2,70
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,give,gave,IY>OW,IH>EY,13,3
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,hold,held,IY>OW,OW>EH,8,16
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,sit,sat,IY>OW,IH>AE,3,4
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,see,saw,IY>OW,IY>AO,0,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,run,ran,IY>OW,AH>AE,35,27
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,lead,led,IY>OW,IY>EH,2,5
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,come,came,IY>OW,AH>EY,326,655
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,get,got,IY>OW,IH>AA,0,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,find,found,IY>OW,AY>AW,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,speak,spoke,meet,met,IY>OW,IY>EH,12,10
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,take,took,IH>AE,EY>UH,43,203
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,give,gave,IH>AE,IH>EY,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,hold,held,IH>AE,OW>EH,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,speak,spoke,IH>AE,IY>OW,3,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,see,saw,IH>AE,IY>AO,4,18
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,run,ran,IH>AE,AH>AE,3,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,lead,led,IH>AE,IY>EH,0,2
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,come,came,IH>AE,AH>EY,125,290
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,get,got,IH>AE,IH>AA,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,find,found,IH>AE,AY>AW,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,sit,sat,meet,met,IH>AE,IY>EH,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,take,took,IY>AO,EY>UH,28,160
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,give,gave,IY>AO,IH>EY,166,20
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,hold,held,IY>AO,OW>EH,11,16
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,speak,spoke,IY>AO,IY>OW,2,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,sit,sat,IY>AO,IH>AE,4,2
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,run,ran,IY>AO,AH>AE,51,46
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,lead,led,IY>AO,IY>EH,31,27
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,come,came,IY>AO,AH>EY,601,732
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,get,got,IY>AO,IH>AA,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,find,found,IY>AO,AY>AW,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,see,saw,meet,met,IY>AO,IY>EH,18,7
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,take,took,AH>AE,EY>UH,112,199
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,give,gave,AH>AE,IH>EY,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,hold,held,AH>AE,OW>EH,0,3
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,speak,spoke,AH>AE,IY>OW,142,145
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,sit,sat,AH>AE,IH>AE,2,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,see,saw,AH>AE,IY>AO,210,259
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,lead,led,AH>AE,IY>EH,1,15
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,come,came,AH>AE,AH>EY,3,3
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,get,got,AH>AE,IH>AA,32,116
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,find,found,AH>AE,AY>AW,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,run,ran,meet,met,AH>AE,IY>EH,1,6
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,take,took,IY>EH,EY>UH,14,4
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,give,gave,IY>EH,IH>EY,3,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,hold,held,IY>EH,OW>EH,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,speak,spoke,IY>EH,IY>OW,3,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,sit,sat,IY>EH,IH>AE,2,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,see,saw,IY>EH,IY>AO,25,60
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,run,ran,IY>EH,AH>AE,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,come,came,IY>EH,AH>EY,77,417
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,get,got,IY>EH,IH>AA,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,lead,led,find,found,IY>EH,AY>AW,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,take,took,AH>EY,EY>UH,132,272
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,give,gave,AH>EY,IH>EY,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,hold,held,AH>EY,OW>EH,38,36
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,speak,spoke,AH>EY,IY>OW,234,226
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,sit,sat,AH>EY,IH>AE,104,93
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,see,saw,AH>EY,IY>AO,496,421
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,run,ran,AH>EY,AH>AE,5,2
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,lead,led,AH>EY,IY>EH,52,137
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,get,got,AH>EY,IH>AA,297,379
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,find,found,AH>EY,AY>AW,29,9
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,come,came,meet,met,AH>EY,IY>EH,92,116
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,take,took,IH>AA,EY>UH,32,136
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,give,gave,IH>AA,IH>EY,24,16
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,hold,held,IH>AA,OW>EH,7,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,speak,spoke,IH>AA,IY>OW,0,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,sit,sat,IH>AA,IH>AE,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,see,saw,IH>AA,IY>AO,0,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,run,ran,IH>AA,AH>AE,9,13
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,lead,led,IH>AA,IY>EH,1,7
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,come,came,IH>AA,AH>EY,352,753
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,find,found,IH>AA,AY>AW,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,get,got,meet,met,IH>AA,IY>EH,2,2
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,take,took,AY>AW,EY>UH,2,33
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,give,gave,AY>AW,IH>EY,2,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,hold,held,AY>AW,OW>EH,1,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,speak,spoke,AY>AW,IY>OW,1,2
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,sit,sat,AY>AW,IH>AE,3,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,see,saw,AY>AW,IY>AO,27,80
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,run,ran,AY>AW,AH>AE,5,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,lead,led,AY>AW,IY>EH,2,2
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,come,came,AY>AW,AH>EY,71,183
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,get,got,AY>AW,IH>AA,0,5
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,find,found,meet,met,AY>AW,IY>EH,1,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,take,took,IY>EH,EY>UH,60,520
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,give,gave,IY>EH,IH>EY,5,38
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,hold,held,IY>EH,OW>EH,0,0
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,speak,spoke,IY>EH,IY>OW,23,148
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,sit,sat,IY>EH,IH>AE,2,1
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,see,saw,IY>EH,IY>AO,24,106
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,run,ran,IY>EH,AH>AE,2,4
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,come,came,IY>EH,AH>EY,167,629
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,get,got,IY>EH,IH>AA,0,18
+ablaut → ablaut (diff. vowel),ablaut,ablaut,False,meet,met,find,found,IY>EH,AY>AW,0,0
+ablaut → false friend (same vowel),ablaut,false friend,True,take,took,lake,look,EY>UH,EY>UH,0,1
+ablaut → false friend (same vowel),ablaut,false friend,True,sit,sat,think,thank,IH>AE,IH>AE,0,3
+ablaut → false friend (same vowel),ablaut,false friend,True,see,saw,eat,ought,IY>AO,IY>AO,2,34
+ablaut → false friend (same vowel),ablaut,false friend,True,see,saw,weak,walk,IY>AO,IY>AO,0,0
+ablaut → false friend (same vowel),ablaut,false friend,True,run,ran,cut,cat,AH>AE,AH>AE,0,0
+ablaut → false friend (same vowel),ablaut,false friend,True,lead,led,ear,air,IY>EH,IY>EH,1,11
+ablaut → false friend (same vowel),ablaut,false friend,True,lead,led,hear,hair,IY>EH,IY>EH,2,45
+ablaut → false friend (same vowel),ablaut,false friend,True,get,got,fear,far,IH>AA,IH>AA,2,4
+ablaut → false friend (same vowel),ablaut,false friend,True,meet,met,ear,air,IY>EH,IY>EH,0,71
+ablaut → false friend (same vowel),ablaut,false friend,True,meet,met,hear,hair,IY>EH,IY>EH,1,234
+ablaut → false friend (diff. vowel),ablaut,false friend,False,take,took,ear,air,EY>UH,IY>EH,42,191
+ablaut → false friend (diff. vowel),ablaut,false friend,False,take,took,cut,cat,EY>UH,AH>AE,163,103
+ablaut → false friend (diff. vowel),ablaut,false friend,False,take,took,eat,ought,EY>UH,IY>AO,99,264
+ablaut → false friend (diff. vowel),ablaut,false friend,False,take,took,fear,far,EY>UH,IH>AA,39,182
+ablaut → false friend (diff. vowel),ablaut,false friend,False,take,took,hear,hair,EY>UH,IY>EH,106,592
+ablaut → false friend (diff. vowel),ablaut,false friend,False,take,took,think,thank,EY>UH,IH>AE,6,44
+ablaut → false friend (diff. vowel),ablaut,false friend,False,take,took,weak,walk,EY>UH,IY>AO,7,100
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,ear,air,IH>EY,IY>EH,2,25
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,cut,cat,IH>EY,AH>AE,6,11
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,eat,ought,IH>EY,IY>AO,410,848
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,fear,far,IH>EY,IH>AA,86,373
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,hear,hair,IH>EY,IY>EH,6,116
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,lake,look,IH>EY,EY>UH,151,292
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,think,thank,IH>EY,IH>AE,1,5
+ablaut → false friend (diff. vowel),ablaut,false friend,False,give,gave,weak,walk,IH>EY,IY>AO,52,142
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,ear,air,OW>EH,IY>EH,0,22
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,cut,cat,OW>EH,AH>AE,7,18
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,eat,ought,OW>EH,IY>AO,387,1259
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,fear,far,OW>EH,IH>AA,129,752
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,hear,hair,OW>EH,IY>EH,3,149
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,lake,look,OW>EH,EY>UH,173,609
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,think,thank,OW>EH,IH>AE,0,3
+ablaut → false friend (diff. vowel),ablaut,false friend,False,hold,held,weak,walk,OW>EH,IY>AO,164,389
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,ear,air,IY>OW,IY>EH,10,179
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,cut,cat,IY>OW,AH>AE,66,354
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,eat,ought,IY>OW,IY>AO,2,549
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,fear,far,IY>OW,IH>AA,8,33
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,hear,hair,IY>OW,IY>EH,15,249
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,lake,look,IY>OW,EY>UH,0,1
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,think,thank,IY>OW,IH>AE,2,9
+ablaut → false friend (diff. vowel),ablaut,false friend,False,speak,spoke,weak,walk,IY>OW,IY>AO,0,2
+ablaut → false friend (diff. vowel),ablaut,false friend,False,sit,sat,ear,air,IH>AE,IY>EH,0,3
+ablaut → false friend (diff. vowel),ablaut,false friend,False,sit,sat,cut,cat,IH>AE,AH>AE,11,17
+ablaut → false friend (diff. vowel),ablaut,false friend,False,sit,sat,eat,ought,IH>AE,IY>AO,42,866
+ablaut → false friend (diff. vowel),ablaut,false friend,False,sit,sat,fear,far,IH>AE,IH>AA,9,87
+ablaut → false friend (diff. vowel),ablaut,false friend,False,sit,sat,hear,hair,IH>AE,IY>EH,1,27
+ablaut → false friend (diff. vowel),ablaut,false friend,False,sit,sat,lake,look,IH>AE,EY>UH,66,121
+ablaut → false friend (diff. vowel),ablaut,false friend,False,sit,sat,weak,walk,IH>AE,IY>AO,1,13
+ablaut → false friend (diff. vowel),ablaut,false friend,False,see,saw,ear,air,IY>AO,IY>EH,27,52
+ablaut → false friend (diff. vowel),ablaut,false friend,False,see,saw,cut,cat,IY>AO,AH>AE,100,157
+ablaut → false friend (diff. vowel),ablaut,false friend,False,see,saw,fear,far,IY>AO,IH>AA,2,2
+ablaut → false friend (diff. vowel),ablaut,false friend,False,see,saw,hear,hair,IY>AO,IY>EH,29,260
+ablaut → false friend (diff. vowel),ablaut,false friend,False,see,saw,lake,look,IY>AO,EY>UH,14,25
+ablaut → false friend (diff. vowel),ablaut,false friend,False,see,saw,think,thank,IY>AO,IH>AE,94,33
+ablaut → false friend (diff. vowel),ablaut,false friend,False,run,ran,ear,air,AH>AE,IY>EH,0,6
+ablaut → false friend (diff. vowel),ablaut,false friend,False,run,ran,eat,ought,AH>AE,IY>AO,516,1178
+ablaut → false friend (diff. vowel),ablaut,false friend,False,run,ran,fear,far,AH>AE,IH>AA,198,627
+ablaut → false friend (diff. vowel),ablaut,false friend,False,run,ran,hear,hair,AH>AE,IY>EH,1,64
+ablaut → false friend (diff. vowel),ablaut,false friend,False,run,ran,lake,look,AH>AE,EY>UH,503,646
+ablaut → false friend (diff. vowel),ablaut,false friend,False,run,ran,think,thank,AH>AE,IH>AE,0,4
+ablaut → false friend (diff. vowel),ablaut,false friend,False,run,ran,weak,walk,AH>AE,IY>AO,279,344
+ablaut → false friend (diff. vowel),ablaut,false friend,False,lead,led,cut,cat,IY>EH,AH>AE,26,24
+ablaut → false friend (diff. vowel),ablaut,false friend,False,lead,led,eat,ought,IY>EH,IY>AO,132,717
+ablaut → false friend (diff. vowel),ablaut,false friend,False,lead,led,fear,far,IY>EH,IH>AA,26,123
+ablaut → false friend (diff. vowel),ablaut,false friend,False,lead,led,lake,look,IY>EH,EY>UH,47,8
+ablaut → false friend (diff. vowel),ablaut,false friend,False,lead,led,think,thank,IY>EH,IH>AE,0,1
+ablaut → false friend (diff. vowel),ablaut,false friend,False,lead,led,weak,walk,IY>EH,IY>AO,25,116
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,ear,air,AH>EY,IY>EH,6,72
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,cut,cat,AH>EY,AH>AE,9,28
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,eat,ought,AH>EY,IY>AO,729,1115
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,fear,far,AH>EY,IH>AA,456,930
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,hear,hair,AH>EY,IY>EH,20,208
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,lake,look,AH>EY,EY>UH,393,673
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,think,thank,AH>EY,IH>AE,1,40
+ablaut → false friend (diff. vowel),ablaut,false friend,False,come,came,weak,walk,AH>EY,IY>AO,408,492
+ablaut → false friend (diff. vowel),ablaut,false friend,False,get,got,ear,air,IH>AA,IY>EH,5,53
+ablaut → false friend (diff. vowel),ablaut,false friend,False,get,got,cut,cat,IH>AA,AH>AE,36,33
+ablaut → false friend (diff. vowel),ablaut,false friend,False,get,got,eat,ought,IH>AA,IY>AO,3,26
+ablaut → false friend (diff. vowel),ablaut,false friend,False,get,got,hear,hair,IH>AA,IY>EH,1,204
+ablaut → false friend (diff. vowel),ablaut,false friend,False,get,got,lake,look,IH>AA,EY>UH,42,101
+ablaut → false friend (diff. vowel),ablaut,false friend,False,get,got,think,thank,IH>AA,IH>AE,3,24
+ablaut → false friend (diff. vowel),ablaut,false friend,False,get,got,weak,walk,IH>AA,IY>AO,0,1
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,ear,air,AY>AW,IY>EH,1,19
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,cut,cat,AY>AW,AH>AE,14,14
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,eat,ought,AY>AW,IY>AO,141,1198
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,fear,far,AY>AW,IH>AA,87,652
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,hear,hair,AY>AW,IY>EH,4,126
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,lake,look,AY>AW,EY>UH,2,32
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,think,thank,AY>AW,IH>AE,0,2
+ablaut → false friend (diff. vowel),ablaut,false friend,False,find,found,weak,walk,AY>AW,IY>AO,12,156
+ablaut → false friend (diff. vowel),ablaut,false friend,False,meet,met,cut,cat,IY>EH,AH>AE,10,87
+ablaut → false friend (diff. vowel),ablaut,false friend,False,meet,met,eat,ought,IY>EH,IY>AO,169,1265
+ablaut → false friend (diff. vowel),ablaut,false friend,False,meet,met,fear,far,IY>EH,IH>AA,28,375
+ablaut → false friend (diff. vowel),ablaut,false friend,False,meet,met,lake,look,IY>EH,EY>UH,102,406
+ablaut → false friend (diff. vowel),ablaut,false friend,False,meet,met,think,thank,IY>EH,IH>AE,0,6
+ablaut → false friend (diff. vowel),ablaut,false friend,False,meet,met,weak,walk,IY>EH,IY>AO,16,95
+false friend → ablaut (same vowel),false friend,ablaut,True,ear,air,lead,led,IY>EH,IY>EH,4,0
+false friend → ablaut (same vowel),false friend,ablaut,True,ear,air,meet,met,IY>EH,IY>EH,0,2
+false friend → ablaut (same vowel),false friend,ablaut,True,cut,cat,run,ran,AH>AE,AH>AE,1,0
+false friend → ablaut (same vowel),false friend,ablaut,True,eat,ought,see,saw,IY>AO,IY>AO,0,1
+false friend → ablaut (same vowel),false friend,ablaut,True,fear,far,get,got,IH>AA,IH>AA,0,0
+false friend → ablaut (same vowel),false friend,ablaut,True,hear,hair,lead,led,IY>EH,IY>EH,14,0
+false friend → ablaut (same vowel),false friend,ablaut,True,hear,hair,meet,met,IY>EH,IY>EH,0,5
+false friend → ablaut (same vowel),false friend,ablaut,True,lake,look,take,took,EY>UH,EY>UH,0,0
+false friend → ablaut (same vowel),false friend,ablaut,True,think,thank,sit,sat,IH>AE,IH>AE,8,5
+false friend → ablaut (same vowel),false friend,ablaut,True,weak,walk,see,saw,IY>AO,IY>AO,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,take,took,IY>EH,EY>UH,47,118
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,give,gave,IY>EH,IH>EY,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,hold,held,IY>EH,OW>EH,5,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,speak,spoke,IY>EH,IY>OW,21,19
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,sit,sat,IY>EH,IH>AE,1,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,see,saw,IY>EH,IY>AO,71,47
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,run,ran,IY>EH,AH>AE,4,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,come,came,IY>EH,AH>EY,109,326
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,get,got,IY>EH,IH>AA,2,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,ear,air,find,found,IY>EH,AY>AW,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,take,took,AH>AE,EY>UH,233,492
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,give,gave,AH>AE,IH>EY,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,hold,held,AH>AE,OW>EH,7,7
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,speak,spoke,AH>AE,IY>OW,215,109
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,sit,sat,AH>AE,IH>AE,23,7
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,see,saw,AH>AE,IY>AO,252,170
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,lead,led,AH>AE,IY>EH,50,128
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,come,came,AH>AE,AH>EY,7,8
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,get,got,AH>AE,IH>AA,99,251
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,find,found,AH>AE,AY>AW,5,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,cut,cat,meet,met,AH>AE,IY>EH,4,34
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,take,took,IY>AO,EY>UH,49,47
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,give,gave,IY>AO,IH>EY,263,347
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,hold,held,IY>AO,OW>EH,29,25
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,speak,spoke,IY>AO,IY>OW,2,2
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,sit,sat,IY>AO,IH>AE,4,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,run,ran,IY>AO,AH>AE,48,100
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,lead,led,IY>AO,IY>EH,73,20
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,come,came,IY>AO,AH>EY,589,840
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,get,got,IY>AO,IH>AA,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,find,found,IY>AO,AY>AW,1,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,eat,ought,meet,met,IY>AO,IY>EH,46,49
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,take,took,IH>AA,EY>UH,17,328
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,give,gave,IH>AA,IH>EY,122,110
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,hold,held,IH>AA,OW>EH,60,30
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,speak,spoke,IH>AA,IY>OW,1,4
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,sit,sat,IH>AA,IH>AE,5,7
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,see,saw,IH>AA,IY>AO,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,run,ran,IH>AA,AH>AE,70,91
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,lead,led,IH>AA,IY>EH,129,86
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,come,came,IH>AA,AH>EY,319,678
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,find,found,IH>AA,AY>AW,2,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,fear,far,meet,met,IH>AA,IY>EH,13,46
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,take,took,IY>EH,EY>UH,192,80
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,give,gave,IY>EH,IH>EY,9,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,hold,held,IY>EH,OW>EH,14,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,speak,spoke,IY>EH,IY>OW,109,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,sit,sat,IY>EH,IH>AE,1,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,see,saw,IY>EH,IY>AO,94,73
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,run,ran,IY>EH,AH>AE,6,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,come,came,IY>EH,AH>EY,259,298
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,get,got,IY>EH,IH>AA,8,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,hear,hair,find,found,IY>EH,AY>AW,2,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,give,gave,EY>UH,IH>EY,12,9
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,hold,held,EY>UH,OW>EH,13,11
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,speak,spoke,EY>UH,IY>OW,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,sit,sat,EY>UH,IH>AE,16,9
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,see,saw,EY>UH,IY>AO,4,11
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,run,ran,EY>UH,AH>AE,83,55
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,lead,led,EY>UH,IY>EH,11,5
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,come,came,EY>UH,AH>EY,178,668
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,get,got,EY>UH,IH>AA,3,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,find,found,EY>UH,AY>AW,0,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,lake,look,meet,met,EY>UH,IY>EH,30,16
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,take,took,IH>AE,EY>UH,19,482
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,give,gave,IH>AE,IH>EY,0,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,hold,held,IH>AE,OW>EH,12,12
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,speak,spoke,IH>AE,IY>OW,14,20
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,see,saw,IH>AE,IY>AO,117,67
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,run,ran,IH>AE,AH>AE,3,10
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,lead,led,IH>AE,IY>EH,8,41
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,come,came,IH>AE,AH>EY,16,365
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,get,got,IH>AE,IH>AA,6,48
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,find,found,IH>AE,AY>AW,2,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,think,thank,meet,met,IH>AE,IY>EH,13,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,take,took,IY>AO,EY>UH,22,732
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,give,gave,IY>AO,IH>EY,64,370
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,hold,held,IY>AO,OW>EH,12,18
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,speak,spoke,IY>AO,IY>OW,0,23
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,sit,sat,IY>AO,IH>AE,2,8
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,run,ran,IY>AO,AH>AE,39,82
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,lead,led,IY>AO,IY>EH,31,126
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,come,came,IY>AO,AH>EY,334,837
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,get,got,IY>AO,IH>AA,0,1
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,find,found,IY>AO,AY>AW,1,0
+false friend → ablaut (diff. vowel),false friend,ablaut,False,weak,walk,meet,met,IY>AO,IY>EH,9,1
+false friend → false friend (same vowel),false friend,false friend,True,ear,air,hear,hair,IY>EH,IY>EH,0,0
+false friend → false friend (same vowel),false friend,false friend,True,eat,ought,weak,walk,IY>AO,IY>AO,0,4
+false friend → false friend (same vowel),false friend,false friend,True,hear,hair,ear,air,IY>EH,IY>EH,0,0
+false friend → false friend (same vowel),false friend,false friend,True,weak,walk,eat,ought,IY>AO,IY>AO,2,859
+false friend → false friend (diff. vowel),false friend,false friend,False,ear,air,cut,cat,IY>EH,AH>AE,0,1
+false friend → false friend (diff. vowel),false friend,false friend,False,ear,air,eat,ought,IY>EH,IY>AO,334,611
+false friend → false friend (diff. vowel),false friend,false friend,False,ear,air,fear,far,IY>EH,IH>AA,39,73
+false friend → false friend (diff. vowel),false friend,false friend,False,ear,air,lake,look,IY>EH,EY>UH,133,316
+false friend → false friend (diff. vowel),false friend,false friend,False,ear,air,think,thank,IY>EH,IH>AE,1,15
+false friend → false friend (diff. vowel),false friend,false friend,False,ear,air,weak,walk,IY>EH,IY>AO,15,51
+false friend → false friend (diff. vowel),false friend,false friend,False,cut,cat,ear,air,AH>AE,IY>EH,1,1
+false friend → false friend (diff. vowel),false friend,false friend,False,cut,cat,eat,ought,AH>AE,IY>AO,555,1089
+false friend → false friend (diff. vowel),false friend,false friend,False,cut,cat,fear,far,AH>AE,IH>AA,220,665
+false friend → false friend (diff. vowel),false friend,false friend,False,cut,cat,hear,hair,AH>AE,IY>EH,3,23
+false friend → false friend (diff. vowel),false friend,false friend,False,cut,cat,lake,look,AH>AE,EY>UH,413,821
+false friend → false friend (diff. vowel),false friend,false friend,False,cut,cat,think,thank,AH>AE,IH>AE,0,6
+false friend → false friend (diff. vowel),false friend,false friend,False,cut,cat,weak,walk,AH>AE,IY>AO,146,205
+false friend → false friend (diff. vowel),false friend,false friend,False,eat,ought,ear,air,IY>AO,IY>EH,46,161
+false friend → false friend (diff. vowel),false friend,false friend,False,eat,ought,cut,cat,IY>AO,AH>AE,151,108
+false friend → false friend (diff. vowel),false friend,false friend,False,eat,ought,fear,far,IY>AO,IH>AA,0,0
+false friend → false friend (diff. vowel),false friend,false friend,False,eat,ought,hear,hair,IY>AO,IY>EH,36,263
+false friend → false friend (diff. vowel),false friend,false friend,False,eat,ought,lake,look,IY>AO,EY>UH,37,13
+false friend → false friend (diff. vowel),false friend,false friend,False,eat,ought,think,thank,IY>AO,IH>AE,51,40
+false friend → false friend (diff. vowel),false friend,false friend,False,fear,far,ear,air,IH>AA,IY>EH,70,401
+false friend → false friend (diff. vowel),false friend,false friend,False,fear,far,cut,cat,IH>AA,AH>AE,108,326
+false friend → false friend (diff. vowel),false friend,false friend,False,fear,far,eat,ought,IH>AA,IY>AO,3,82
+false friend → false friend (diff. vowel),false friend,false friend,False,fear,far,hear,hair,IH>AA,IY>EH,68,576
+false friend → false friend (diff. vowel),false friend,false friend,False,fear,far,lake,look,IH>AA,EY>UH,15,34
+false friend → false friend (diff. vowel),false friend,false friend,False,fear,far,think,thank,IH>AA,IH>AE,32,115
+false friend → false friend (diff. vowel),false friend,false friend,False,fear,far,weak,walk,IH>AA,IY>AO,0,0
+false friend → false friend (diff. vowel),false friend,false friend,False,hear,hair,cut,cat,IY>EH,AH>AE,1,0
+false friend → false friend (diff. vowel),false friend,false friend,False,hear,hair,eat,ought,IY>EH,IY>AO,415,380
+false friend → false friend (diff. vowel),false friend,false friend,False,hear,hair,fear,far,IY>EH,IH>AA,33,63
+false friend → false friend (diff. vowel),false friend,false friend,False,hear,hair,lake,look,IY>EH,EY>UH,316,157
+false friend → false friend (diff. vowel),false friend,false friend,False,hear,hair,think,thank,IY>EH,IH>AE,12,3
+false friend → false friend (diff. vowel),false friend,false friend,False,hear,hair,weak,walk,IY>EH,IY>AO,8,48
+false friend → false friend (diff. vowel),false friend,false friend,False,lake,look,ear,air,EY>UH,IY>EH,125,572
+false friend → false friend (diff. vowel),false friend,false friend,False,lake,look,cut,cat,EY>UH,AH>AE,243,665
+false friend → false friend (diff. vowel),false friend,false friend,False,lake,look,eat,ought,EY>UH,IY>AO,24,670
+false friend → false friend (diff. vowel),false friend,false friend,False,lake,look,fear,far,EY>UH,IH>AA,14,60
+false friend → false friend (diff. vowel),false friend,false friend,False,lake,look,hear,hair,EY>UH,IY>EH,259,657
+false friend → false friend (diff. vowel),false friend,false friend,False,lake,look,think,thank,EY>UH,IH>AE,7,22
+false friend → false friend (diff. vowel),false friend,false friend,False,lake,look,weak,walk,EY>UH,IY>AO,15,43
+false friend → false friend (diff. vowel),false friend,false friend,False,think,thank,ear,air,IH>AE,IY>EH,3,149
+false friend → false friend (diff. vowel),false friend,false friend,False,think,thank,cut,cat,IH>AE,AH>AE,4,64
+false friend → false friend (diff. vowel),false friend,false friend,False,think,thank,eat,ought,IH>AE,IY>AO,290,1162
+false friend → false friend (diff. vowel),false friend,false friend,False,think,thank,fear,far,IH>AE,IH>AA,90,448
+false friend → false friend (diff. vowel),false friend,false friend,False,think,thank,hear,hair,IH>AE,IY>EH,6,191
+false friend → false friend (diff. vowel),false friend,false friend,False,think,thank,lake,look,IH>AE,EY>UH,59,193
+false friend → false friend (diff. vowel),false friend,false friend,False,think,thank,weak,walk,IH>AE,IY>AO,32,39
+false friend → false friend (diff. vowel),false friend,false friend,False,weak,walk,ear,air,IY>AO,IY>EH,9,154
+false friend → false friend (diff. vowel),false friend,false friend,False,weak,walk,cut,cat,IY>AO,AH>AE,48,192
+false friend → false friend (diff. vowel),false friend,false friend,False,weak,walk,fear,far,IY>AO,IH>AA,1,13
+false friend → false friend (diff. vowel),false friend,false friend,False,weak,walk,hear,hair,IY>AO,IY>EH,3,411
+false friend → false friend (diff. vowel),false friend,false friend,False,weak,walk,lake,look,IY>AO,EY>UH,29,159
+false friend → false friend (diff. vowel),false friend,false friend,False,weak,walk,think,thank,IY>AO,IH>AE,20,128
+regular → ablaut,regular,ablaut,,reply,replied,take,took,,EY>UH,7,7
+regular → ablaut,regular,ablaut,,reply,replied,give,gave,,IH>EY,1,0
+regular → ablaut,regular,ablaut,,reply,replied,hold,held,,OW>EH,1,6
+regular → ablaut,regular,ablaut,,reply,replied,speak,spoke,,IY>OW,22,14
+regular → ablaut,regular,ablaut,,reply,replied,sit,sat,,IH>AE,7,8
+regular → ablaut,regular,ablaut,,reply,replied,see,saw,,IY>AO,255,433
+regular → ablaut,regular,ablaut,,reply,replied,run,ran,,AH>AE,0,1
+regular → ablaut,regular,ablaut,,reply,replied,lead,led,,IY>EH,0,5
+regular → ablaut,regular,ablaut,,reply,replied,come,came,,AH>EY,25,39
+regular → ablaut,regular,ablaut,,reply,replied,get,got,,IH>AA,12,33
+regular → ablaut,regular,ablaut,,reply,replied,find,found,,AY>AW,1,0
+regular → ablaut,regular,ablaut,,reply,replied,meet,met,,IY>EH,2,17
+regular → ablaut,regular,ablaut,,lay,laid,take,took,,EY>UH,9,125
+regular → ablaut,regular,ablaut,,lay,laid,give,gave,,IH>EY,3,0
+regular → ablaut,regular,ablaut,,lay,laid,hold,held,,OW>EH,11,7
+regular → ablaut,regular,ablaut,,lay,laid,speak,spoke,,IY>OW,39,38
+regular → ablaut,regular,ablaut,,lay,laid,sit,sat,,IH>AE,35,15
+regular → ablaut,regular,ablaut,,lay,laid,see,saw,,IY>AO,509,302
+regular → ablaut,regular,ablaut,,lay,laid,run,ran,,AH>AE,6,3
+regular → ablaut,regular,ablaut,,lay,laid,lead,led,,IY>EH,7,34
+regular → ablaut,regular,ablaut,,lay,laid,come,came,,AH>EY,21,56
+regular → ablaut,regular,ablaut,,lay,laid,get,got,,IH>AA,61,76
+regular → ablaut,regular,ablaut,,lay,laid,find,found,,AY>AW,3,0
+regular → ablaut,regular,ablaut,,lay,laid,meet,met,,IY>EH,2,8
+regular → ablaut,regular,ablaut,,live,lived,take,took,,EY>UH,9,580
+regular → ablaut,regular,ablaut,,live,lived,give,gave,,IH>EY,0,91
+regular → ablaut,regular,ablaut,,live,lived,hold,held,,OW>EH,4,111
+regular → ablaut,regular,ablaut,,live,lived,speak,spoke,,IY>OW,22,133
+regular → ablaut,regular,ablaut,,live,lived,sit,sat,,IH>AE,7,37
+regular → ablaut,regular,ablaut,,live,lived,see,saw,,IY>AO,302,198
+regular → ablaut,regular,ablaut,,live,lived,run,ran,,AH>AE,0,87
+regular → ablaut,regular,ablaut,,live,lived,lead,led,,IY>EH,3,427
+regular → ablaut,regular,ablaut,,live,lived,come,came,,AH>EY,29,396
+regular → ablaut,regular,ablaut,,live,lived,get,got,,IH>AA,13,228
+regular → ablaut,regular,ablaut,,live,lived,find,found,,AY>AW,1,38
+regular → ablaut,regular,ablaut,,live,lived,meet,met,,IY>EH,0,8
+regular → ablaut,regular,ablaut,,look,looked,take,took,,EY>UH,6,12
+regular → ablaut,regular,ablaut,,look,looked,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,look,looked,hold,held,,OW>EH,2,2
+regular → ablaut,regular,ablaut,,look,looked,speak,spoke,,IY>OW,11,16
+regular → ablaut,regular,ablaut,,look,looked,sit,sat,,IH>AE,5,4
+regular → ablaut,regular,ablaut,,look,looked,see,saw,,IY>AO,139,159
+regular → ablaut,regular,ablaut,,look,looked,run,ran,,AH>AE,0,0
+regular → ablaut,regular,ablaut,,look,looked,lead,led,,IY>EH,0,2
+regular → ablaut,regular,ablaut,,look,looked,come,came,,AH>EY,11,32
+regular → ablaut,regular,ablaut,,look,looked,get,got,,IH>AA,14,37
+regular → ablaut,regular,ablaut,,look,looked,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,look,looked,meet,met,,IY>EH,3,15
+regular → ablaut,regular,ablaut,,carry,carried,take,took,,EY>UH,5,34
+regular → ablaut,regular,ablaut,,carry,carried,give,gave,,IH>EY,0,1
+regular → ablaut,regular,ablaut,,carry,carried,hold,held,,OW>EH,6,7
+regular → ablaut,regular,ablaut,,carry,carried,speak,spoke,,IY>OW,5,19
+regular → ablaut,regular,ablaut,,carry,carried,sit,sat,,IH>AE,7,15
+regular → ablaut,regular,ablaut,,carry,carried,see,saw,,IY>AO,126,326
+regular → ablaut,regular,ablaut,,carry,carried,run,ran,,AH>AE,3,2
+regular → ablaut,regular,ablaut,,carry,carried,lead,led,,IY>EH,1,1
+regular → ablaut,regular,ablaut,,carry,carried,come,came,,AH>EY,30,64
+regular → ablaut,regular,ablaut,,carry,carried,get,got,,IH>AA,11,19
+regular → ablaut,regular,ablaut,,carry,carried,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,carry,carried,meet,met,,IY>EH,2,3
+regular → ablaut,regular,ablaut,,turn,turned,take,took,,EY>UH,7,8
+regular → ablaut,regular,ablaut,,turn,turned,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,turn,turned,hold,held,,OW>EH,7,5
+regular → ablaut,regular,ablaut,,turn,turned,speak,spoke,,IY>OW,5,2
+regular → ablaut,regular,ablaut,,turn,turned,sit,sat,,IH>AE,6,6
+regular → ablaut,regular,ablaut,,turn,turned,see,saw,,IY>AO,169,139
+regular → ablaut,regular,ablaut,,turn,turned,run,ran,,AH>AE,3,0
+regular → ablaut,regular,ablaut,,turn,turned,lead,led,,IY>EH,3,4
+regular → ablaut,regular,ablaut,,turn,turned,come,came,,AH>EY,13,42
+regular → ablaut,regular,ablaut,,turn,turned,get,got,,IH>AA,19,24
+regular → ablaut,regular,ablaut,,turn,turned,find,found,,AY>AW,2,0
+regular → ablaut,regular,ablaut,,turn,turned,meet,met,,IY>EH,4,24
+regular → ablaut,regular,ablaut,,enter,entered,take,took,,EY>UH,6,7
+regular → ablaut,regular,ablaut,,enter,entered,give,gave,,IH>EY,0,1
+regular → ablaut,regular,ablaut,,enter,entered,hold,held,,OW>EH,4,2
+regular → ablaut,regular,ablaut,,enter,entered,speak,spoke,,IY>OW,3,9
+regular → ablaut,regular,ablaut,,enter,entered,sit,sat,,IH>AE,5,1
+regular → ablaut,regular,ablaut,,enter,entered,see,saw,,IY>AO,147,165
+regular → ablaut,regular,ablaut,,enter,entered,run,ran,,AH>AE,4,1
+regular → ablaut,regular,ablaut,,enter,entered,lead,led,,IY>EH,1,1
+regular → ablaut,regular,ablaut,,enter,entered,come,came,,AH>EY,57,203
+regular → ablaut,regular,ablaut,,enter,entered,get,got,,IH>AA,2,11
+regular → ablaut,regular,ablaut,,enter,entered,find,found,,AY>AW,1,0
+regular → ablaut,regular,ablaut,,enter,entered,meet,met,,IY>EH,1,4
+regular → ablaut,regular,ablaut,,call,called,take,took,,EY>UH,5,109
+regular → ablaut,regular,ablaut,,call,called,give,gave,,IH>EY,1,0
+regular → ablaut,regular,ablaut,,call,called,hold,held,,OW>EH,3,3
+regular → ablaut,regular,ablaut,,call,called,speak,spoke,,IY>OW,12,9
+regular → ablaut,regular,ablaut,,call,called,sit,sat,,IH>AE,9,2
+regular → ablaut,regular,ablaut,,call,called,see,saw,,IY>AO,225,167
+regular → ablaut,regular,ablaut,,call,called,run,ran,,AH>AE,2,2
+regular → ablaut,regular,ablaut,,call,called,lead,led,,IY>EH,2,9
+regular → ablaut,regular,ablaut,,call,called,come,came,,AH>EY,29,201
+regular → ablaut,regular,ablaut,,call,called,get,got,,IH>AA,17,30
+regular → ablaut,regular,ablaut,,call,called,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,call,called,meet,met,,IY>EH,2,5
+regular → ablaut,regular,ablaut,,ask,asked,take,took,,EY>UH,7,139
+regular → ablaut,regular,ablaut,,ask,asked,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,ask,asked,hold,held,,OW>EH,2,5
+regular → ablaut,regular,ablaut,,ask,asked,speak,spoke,,IY>OW,13,9
+regular → ablaut,regular,ablaut,,ask,asked,sit,sat,,IH>AE,6,6
+regular → ablaut,regular,ablaut,,ask,asked,see,saw,,IY>AO,95,149
+regular → ablaut,regular,ablaut,,ask,asked,run,ran,,AH>AE,0,1
+regular → ablaut,regular,ablaut,,ask,asked,lead,led,,IY>EH,0,6
+regular → ablaut,regular,ablaut,,ask,asked,come,came,,AH>EY,48,170
+regular → ablaut,regular,ablaut,,ask,asked,get,got,,IH>AA,10,26
+regular → ablaut,regular,ablaut,,ask,asked,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,ask,asked,meet,met,,IY>EH,2,2
+regular → ablaut,regular,ablaut,,form,formed,take,took,,EY>UH,5,53
+regular → ablaut,regular,ablaut,,form,formed,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,form,formed,hold,held,,OW>EH,2,1
+regular → ablaut,regular,ablaut,,form,formed,speak,spoke,,IY>OW,4,15
+regular → ablaut,regular,ablaut,,form,formed,sit,sat,,IH>AE,4,1
+regular → ablaut,regular,ablaut,,form,formed,see,saw,,IY>AO,121,225
+regular → ablaut,regular,ablaut,,form,formed,run,ran,,AH>AE,0,1
+regular → ablaut,regular,ablaut,,form,formed,lead,led,,IY>EH,0,6
+regular → ablaut,regular,ablaut,,form,formed,come,came,,AH>EY,12,74
+regular → ablaut,regular,ablaut,,form,formed,get,got,,IH>AA,9,19
+regular → ablaut,regular,ablaut,,form,formed,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,form,formed,meet,met,,IY>EH,3,1
+regular → ablaut,regular,ablaut,,say,said,take,took,,EY>UH,2,4
+regular → ablaut,regular,ablaut,,say,said,give,gave,,IH>EY,16,5
+regular → ablaut,regular,ablaut,,say,said,hold,held,,OW>EH,3,4
+regular → ablaut,regular,ablaut,,say,said,speak,spoke,,IY>OW,2,3
+regular → ablaut,regular,ablaut,,say,said,sit,sat,,IH>AE,7,10
+regular → ablaut,regular,ablaut,,say,said,see,saw,,IY>AO,154,211
+regular → ablaut,regular,ablaut,,say,said,run,ran,,AH>AE,5,23
+regular → ablaut,regular,ablaut,,say,said,lead,led,,IY>EH,1,1
+regular → ablaut,regular,ablaut,,say,said,come,came,,AH>EY,249,667
+regular → ablaut,regular,ablaut,,say,said,get,got,,IH>AA,4,7
+regular → ablaut,regular,ablaut,,say,said,find,found,,AY>AW,1,0
+regular → ablaut,regular,ablaut,,say,said,meet,met,,IY>EH,1,0
+regular → ablaut,regular,ablaut,,follow,followed,take,took,,EY>UH,6,5
+regular → ablaut,regular,ablaut,,follow,followed,give,gave,,IH>EY,1,0
+regular → ablaut,regular,ablaut,,follow,followed,hold,held,,OW>EH,3,4
+regular → ablaut,regular,ablaut,,follow,followed,speak,spoke,,IY>OW,8,6
+regular → ablaut,regular,ablaut,,follow,followed,sit,sat,,IH>AE,6,4
+regular → ablaut,regular,ablaut,,follow,followed,see,saw,,IY>AO,213,215
+regular → ablaut,regular,ablaut,,follow,followed,run,ran,,AH>AE,0,0
+regular → ablaut,regular,ablaut,,follow,followed,lead,led,,IY>EH,0,1
+regular → ablaut,regular,ablaut,,follow,followed,come,came,,AH>EY,38,122
+regular → ablaut,regular,ablaut,,follow,followed,get,got,,IH>AA,5,25
+regular → ablaut,regular,ablaut,,follow,followed,find,found,,AY>AW,1,0
+regular → ablaut,regular,ablaut,,follow,followed,meet,met,,IY>EH,2,3
+regular → ablaut,regular,ablaut,,remember,remembered,take,took,,EY>UH,9,15
+regular → ablaut,regular,ablaut,,remember,remembered,give,gave,,IH>EY,0,2
+regular → ablaut,regular,ablaut,,remember,remembered,hold,held,,OW>EH,19,24
+regular → ablaut,regular,ablaut,,remember,remembered,speak,spoke,,IY>OW,35,28
+regular → ablaut,regular,ablaut,,remember,remembered,sit,sat,,IH>AE,45,32
+regular → ablaut,regular,ablaut,,remember,remembered,see,saw,,IY>AO,334,487
+regular → ablaut,regular,ablaut,,remember,remembered,run,ran,,AH>AE,7,14
+regular → ablaut,regular,ablaut,,remember,remembered,lead,led,,IY>EH,12,12
+regular → ablaut,regular,ablaut,,remember,remembered,come,came,,AH>EY,36,204
+regular → ablaut,regular,ablaut,,remember,remembered,get,got,,IH>AA,62,115
+regular → ablaut,regular,ablaut,,remember,remembered,find,found,,AY>AW,4,1
+regular → ablaut,regular,ablaut,,remember,remembered,meet,met,,IY>EH,10,31
+regular → ablaut,regular,ablaut,,stop,stopped,take,took,,EY>UH,9,173
+regular → ablaut,regular,ablaut,,stop,stopped,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,stop,stopped,hold,held,,OW>EH,7,4
+regular → ablaut,regular,ablaut,,stop,stopped,speak,spoke,,IY>OW,15,29
+regular → ablaut,regular,ablaut,,stop,stopped,sit,sat,,IH>AE,7,15
+regular → ablaut,regular,ablaut,,stop,stopped,see,saw,,IY>AO,166,200
+regular → ablaut,regular,ablaut,,stop,stopped,run,ran,,AH>AE,2,0
+regular → ablaut,regular,ablaut,,stop,stopped,lead,led,,IY>EH,3,33
+regular → ablaut,regular,ablaut,,stop,stopped,come,came,,AH>EY,10,93
+regular → ablaut,regular,ablaut,,stop,stopped,get,got,,IH>AA,13,108
+regular → ablaut,regular,ablaut,,stop,stopped,find,found,,AY>AW,2,0
+regular → ablaut,regular,ablaut,,stop,stopped,meet,met,,IY>EH,3,9
+regular → ablaut,regular,ablaut,,remain,remained,take,took,,EY>UH,5,20
+regular → ablaut,regular,ablaut,,remain,remained,give,gave,,IH>EY,0,2
+regular → ablaut,regular,ablaut,,remain,remained,hold,held,,OW>EH,9,15
+regular → ablaut,regular,ablaut,,remain,remained,speak,spoke,,IY>OW,5,17
+regular → ablaut,regular,ablaut,,remain,remained,sit,sat,,IH>AE,8,14
+regular → ablaut,regular,ablaut,,remain,remained,see,saw,,IY>AO,71,261
+regular → ablaut,regular,ablaut,,remain,remained,run,ran,,AH>AE,5,4
+regular → ablaut,regular,ablaut,,remain,remained,lead,led,,IY>EH,3,5
+regular → ablaut,regular,ablaut,,remain,remained,come,came,,AH>EY,38,49
+regular → ablaut,regular,ablaut,,remain,remained,get,got,,IH>AA,5,96
+regular → ablaut,regular,ablaut,,remain,remained,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,remain,remained,meet,met,,IY>EH,2,24
+regular → ablaut,regular,ablaut,,wish,wished,take,took,,EY>UH,5,50
+regular → ablaut,regular,ablaut,,wish,wished,give,gave,,IH>EY,1,0
+regular → ablaut,regular,ablaut,,wish,wished,hold,held,,OW>EH,4,5
+regular → ablaut,regular,ablaut,,wish,wished,speak,spoke,,IY>OW,27,22
+regular → ablaut,regular,ablaut,,wish,wished,sit,sat,,IH>AE,15,9
+regular → ablaut,regular,ablaut,,wish,wished,see,saw,,IY>AO,361,187
+regular → ablaut,regular,ablaut,,wish,wished,run,ran,,AH>AE,3,1
+regular → ablaut,regular,ablaut,,wish,wished,lead,led,,IY>EH,2,3
+regular → ablaut,regular,ablaut,,wish,wished,come,came,,AH>EY,6,53
+regular → ablaut,regular,ablaut,,wish,wished,get,got,,IH>AA,37,29
+regular → ablaut,regular,ablaut,,wish,wished,find,found,,AY>AW,2,0
+regular → ablaut,regular,ablaut,,wish,wished,meet,met,,IY>EH,6,5
+regular → ablaut,regular,ablaut,,return,returned,take,took,,EY>UH,6,223
+regular → ablaut,regular,ablaut,,return,returned,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,return,returned,hold,held,,OW>EH,5,9
+regular → ablaut,regular,ablaut,,return,returned,speak,spoke,,IY>OW,2,16
+regular → ablaut,regular,ablaut,,return,returned,sit,sat,,IH>AE,6,19
+regular → ablaut,regular,ablaut,,return,returned,see,saw,,IY>AO,94,185
+regular → ablaut,regular,ablaut,,return,returned,run,ran,,AH>AE,3,3
+regular → ablaut,regular,ablaut,,return,returned,lead,led,,IY>EH,3,29
+regular → ablaut,regular,ablaut,,return,returned,come,came,,AH>EY,10,105
+regular → ablaut,regular,ablaut,,return,returned,get,got,,IH>AA,11,67
+regular → ablaut,regular,ablaut,,return,returned,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,return,returned,meet,met,,IY>EH,5,3
+regular → ablaut,regular,ablaut,,change,changed,take,took,,EY>UH,6,74
+regular → ablaut,regular,ablaut,,change,changed,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,change,changed,hold,held,,OW>EH,6,6
+regular → ablaut,regular,ablaut,,change,changed,speak,spoke,,IY>OW,3,6
+regular → ablaut,regular,ablaut,,change,changed,sit,sat,,IH>AE,4,5
+regular → ablaut,regular,ablaut,,change,changed,see,saw,,IY>AO,72,103
+regular → ablaut,regular,ablaut,,change,changed,run,ran,,AH>AE,4,1
+regular → ablaut,regular,ablaut,,change,changed,lead,led,,IY>EH,3,5
+regular → ablaut,regular,ablaut,,change,changed,come,came,,AH>EY,19,154
+regular → ablaut,regular,ablaut,,change,changed,get,got,,IH>AA,5,4
+regular → ablaut,regular,ablaut,,change,changed,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,change,changed,meet,met,,IY>EH,5,0
+regular → ablaut,regular,ablaut,,place,placed,take,took,,EY>UH,4,19
+regular → ablaut,regular,ablaut,,place,placed,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,place,placed,hold,held,,OW>EH,2,4
+regular → ablaut,regular,ablaut,,place,placed,speak,spoke,,IY>OW,4,13
+regular → ablaut,regular,ablaut,,place,placed,sit,sat,,IH>AE,6,1
+regular → ablaut,regular,ablaut,,place,placed,see,saw,,IY>AO,123,109
+regular → ablaut,regular,ablaut,,place,placed,run,ran,,AH>AE,4,0
+regular → ablaut,regular,ablaut,,place,placed,lead,led,,IY>EH,1,3
+regular → ablaut,regular,ablaut,,place,placed,come,came,,AH>EY,10,87
+regular → ablaut,regular,ablaut,,place,placed,get,got,,IH>AA,11,12
+regular → ablaut,regular,ablaut,,place,placed,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,place,placed,meet,met,,IY>EH,6,2
+regular → ablaut,regular,ablaut,,use,used,take,took,,EY>UH,4,55
+regular → ablaut,regular,ablaut,,use,used,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,use,used,hold,held,,OW>EH,3,7
+regular → ablaut,regular,ablaut,,use,used,speak,spoke,,IY>OW,3,2
+regular → ablaut,regular,ablaut,,use,used,sit,sat,,IH>AE,3,2
+regular → ablaut,regular,ablaut,,use,used,see,saw,,IY>AO,50,103
+regular → ablaut,regular,ablaut,,use,used,run,ran,,AH>AE,3,9
+regular → ablaut,regular,ablaut,,use,used,lead,led,,IY>EH,0,7
+regular → ablaut,regular,ablaut,,use,used,come,came,,AH>EY,22,248
+regular → ablaut,regular,ablaut,,use,used,get,got,,IH>AA,3,5
+regular → ablaut,regular,ablaut,,use,used,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,use,used,meet,met,,IY>EH,3,0
+regular → ablaut,regular,ablaut,,answer,answered,take,took,,EY>UH,3,55
+regular → ablaut,regular,ablaut,,answer,answered,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,answer,answered,hold,held,,OW>EH,11,13
+regular → ablaut,regular,ablaut,,answer,answered,speak,spoke,,IY>OW,2,29
+regular → ablaut,regular,ablaut,,answer,answered,sit,sat,,IH>AE,10,38
+regular → ablaut,regular,ablaut,,answer,answered,see,saw,,IY>AO,223,225
+regular → ablaut,regular,ablaut,,answer,answered,run,ran,,AH>AE,11,16
+regular → ablaut,regular,ablaut,,answer,answered,lead,led,,IY>EH,2,12
+regular → ablaut,regular,ablaut,,answer,answered,come,came,,AH>EY,25,105
+regular → ablaut,regular,ablaut,,answer,answered,get,got,,IH>AA,19,128
+regular → ablaut,regular,ablaut,,answer,answered,find,found,,AY>AW,1,0
+regular → ablaut,regular,ablaut,,answer,answered,meet,met,,IY>EH,10,12
+regular → ablaut,regular,ablaut,,seem,seemed,take,took,,EY>UH,7,182
+regular → ablaut,regular,ablaut,,seem,seemed,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,seem,seemed,hold,held,,OW>EH,9,6
+regular → ablaut,regular,ablaut,,seem,seemed,speak,spoke,,IY>OW,10,9
+regular → ablaut,regular,ablaut,,seem,seemed,sit,sat,,IH>AE,8,10
+regular → ablaut,regular,ablaut,,seem,seemed,see,saw,,IY>AO,141,148
+regular → ablaut,regular,ablaut,,seem,seemed,run,ran,,AH>AE,3,1
+regular → ablaut,regular,ablaut,,seem,seemed,lead,led,,IY>EH,3,15
+regular → ablaut,regular,ablaut,,seem,seemed,come,came,,AH>EY,9,90
+regular → ablaut,regular,ablaut,,seem,seemed,get,got,,IH>AA,13,29
+regular → ablaut,regular,ablaut,,seem,seemed,find,found,,AY>AW,1,0
+regular → ablaut,regular,ablaut,,seem,seemed,meet,met,,IY>EH,5,3
+regular → ablaut,regular,ablaut,,love,loved,take,took,,EY>UH,5,11
+regular → ablaut,regular,ablaut,,love,loved,give,gave,,IH>EY,0,1
+regular → ablaut,regular,ablaut,,love,loved,hold,held,,OW>EH,5,7
+regular → ablaut,regular,ablaut,,love,loved,speak,spoke,,IY>OW,11,11
+regular → ablaut,regular,ablaut,,love,loved,sit,sat,,IH>AE,11,13
+regular → ablaut,regular,ablaut,,love,loved,see,saw,,IY>AO,257,311
+regular → ablaut,regular,ablaut,,love,loved,run,ran,,AH>AE,3,4
+regular → ablaut,regular,ablaut,,love,loved,lead,led,,IY>EH,3,8
+regular → ablaut,regular,ablaut,,love,loved,come,came,,AH>EY,5,45
+regular → ablaut,regular,ablaut,,love,loved,get,got,,IH>AA,28,37
+regular → ablaut,regular,ablaut,,love,loved,find,found,,AY>AW,2,0
+regular → ablaut,regular,ablaut,,love,loved,meet,met,,IY>EH,8,27
+regular → ablaut,regular,ablaut,,open,opened,take,took,,EY>UH,4,132
+regular → ablaut,regular,ablaut,,open,opened,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,open,opened,hold,held,,OW>EH,2,3
+regular → ablaut,regular,ablaut,,open,opened,speak,spoke,,IY>OW,0,2
+regular → ablaut,regular,ablaut,,open,opened,sit,sat,,IH>AE,3,1
+regular → ablaut,regular,ablaut,,open,opened,see,saw,,IY>AO,34,76
+regular → ablaut,regular,ablaut,,open,opened,run,ran,,AH>AE,3,4
+regular → ablaut,regular,ablaut,,open,opened,lead,led,,IY>EH,0,7
+regular → ablaut,regular,ablaut,,open,opened,come,came,,AH>EY,28,284
+regular → ablaut,regular,ablaut,,open,opened,get,got,,IH>AA,1,7
+regular → ablaut,regular,ablaut,,open,opened,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,open,opened,meet,met,,IY>EH,2,1
+regular → ablaut,regular,ablaut,,want,wanted,take,took,,EY>UH,14,122
+regular → ablaut,regular,ablaut,,want,wanted,give,gave,,IH>EY,0,0
+regular → ablaut,regular,ablaut,,want,wanted,hold,held,,OW>EH,1,2
+regular → ablaut,regular,ablaut,,want,wanted,speak,spoke,,IY>OW,39,34
+regular → ablaut,regular,ablaut,,want,wanted,sit,sat,,IH>AE,16,5
+regular → ablaut,regular,ablaut,,want,wanted,see,saw,,IY>AO,253,214
+regular → ablaut,regular,ablaut,,want,wanted,run,ran,,AH>AE,0,0
+regular → ablaut,regular,ablaut,,want,wanted,lead,led,,IY>EH,1,6
+regular → ablaut,regular,ablaut,,want,wanted,come,came,,AH>EY,2,44
+regular → ablaut,regular,ablaut,,want,wanted,get,got,,IH>AA,56,115
+regular → ablaut,regular,ablaut,,want,wanted,find,found,,AY>AW,2,0
+regular → ablaut,regular,ablaut,,want,wanted,meet,met,,IY>EH,6,13
+regular → ablaut,regular,ablaut,,hear,heard,take,took,,EY>UH,10,0
+regular → ablaut,regular,ablaut,,hear,heard,give,gave,,IH>EY,47,15
+regular → ablaut,regular,ablaut,,hear,heard,hold,held,,OW>EH,3,2
+regular → ablaut,regular,ablaut,,hear,heard,speak,spoke,,IY>OW,2,0
+regular → ablaut,regular,ablaut,,hear,heard,sit,sat,,IH>AE,3,2
+regular → ablaut,regular,ablaut,,hear,heard,see,saw,,IY>AO,25,77
+regular → ablaut,regular,ablaut,,hear,heard,run,ran,,AH>AE,8,7
+regular → ablaut,regular,ablaut,,hear,heard,lead,led,,IY>EH,0,1
+regular → ablaut,regular,ablaut,,hear,heard,come,came,,AH>EY,371,710
+regular → ablaut,regular,ablaut,,hear,heard,get,got,,IH>AA,0,0
+regular → ablaut,regular,ablaut,,hear,heard,find,found,,AY>AW,0,0
+regular → ablaut,regular,ablaut,,hear,heard,meet,met,,IY>EH,0,12
+random → ablaut,random,ablaut,,nine,dear,take,took,,EY>UH,38,19
+random → ablaut,random,ablaut,,third,field,see,saw,,IY>AO,196,167
+random → ablaut,random,ablaut,,true,lives,see,saw,,IY>AO,87,53
+random → ablaut,random,ablaut,,fire,stop,get,got,,IH>AA,28,5
+random → ablaut,random,ablaut,,happen,heavy,speak,spoke,,IY>OW,293,148
+random → ablaut,random,ablaut,,ocean,lived,see,saw,,IY>AO,130,191
+random → ablaut,random,ablaut,,end,impossible,meet,met,,IY>EH,313,364
+random → ablaut,random,ablaut,,manner,why,run,ran,,AH>AE,341,421
+random → ablaut,random,ablaut,,both,excellent,speak,spoke,,IY>OW,494,370
+random → ablaut,random,ablaut,,plant,interest,take,took,,EY>UH,92,121
+random → ablaut,random,ablaut,,nine,dear,run,ran,,AH>AE,271,52
+random → ablaut,random,ablaut,,approached,wished,see,saw,,IY>AO,299,191
+random → ablaut,random,ablaut,,altogether,duties,meet,met,,IY>EH,265,195
+random → ablaut,random,ablaut,,hand,superior,take,took,,EY>UH,15,2
+random → ablaut,random,ablaut,,princess,words,meet,met,,IY>EH,86,194
+random → ablaut,random,ablaut,,uncle,running,give,gave,,IH>EY,2,3
+random → ablaut,random,ablaut,,particularly,steady,take,took,,EY>UH,206,119
+random → ablaut,random,ablaut,,stop,themselves,get,got,,IH>AA,891,744
+random → ablaut,random,ablaut,,set,next,run,ran,,AH>AE,39,4
+random → ablaut,random,ablaut,,bright,squire,speak,spoke,,IY>OW,23,3
+random → ablaut,random,ablaut,,manner,terrible,take,took,,EY>UH,2,13
+random → ablaut,random,ablaut,,fire,stop,sit,sat,,IH>AE,7,8
+random → ablaut,random,ablaut,,evidence,has,give,gave,,IH>EY,0,0
+random → ablaut,random,ablaut,,everybody,founded,sit,sat,,IH>AE,8,10
+random → ablaut,random,ablaut,,account,sir,take,took,,EY>UH,507,542
+random → ablaut,random,ablaut,,sea,everywhere,sit,sat,,IH>AE,174,100
+random → ablaut,random,ablaut,,both,excellent,see,saw,,IY>AO,366,139
+random → ablaut,random,ablaut,,both,excellent,lead,led,,IY>EH,248,126
+random → ablaut,random,ablaut,,river,knew,come,came,,AH>EY,12,20
+random → ablaut,random,ablaut,,glance,yourself,lead,led,,IY>EH,225,232
+random → ablaut,random,ablaut,,building,like,take,took,,EY>UH,39,206
+random → ablaut,random,ablaut,,charge,caused,hold,held,,OW>EH,6,15
+random → ablaut,random,ablaut,,recognition,business,give,gave,,IH>EY,15,72
+random → ablaut,random,ablaut,,conduct,ill,get,got,,IH>AA,512,579
+random → ablaut,random,ablaut,,cotton,mary,find,found,,AY>AW,237,1
+random → ablaut,random,ablaut,,another,force,give,gave,,IH>EY,73,1
+random → ablaut,random,ablaut,,sin,loss,find,found,,AY>AW,183,48
+random → ablaut,random,ablaut,,jailer,voice,take,took,,EY>UH,57,372
+random → ablaut,random,ablaut,,aware,wonder,hold,held,,OW>EH,58,37
+random → ablaut,random,ablaut,,generally,sweet,come,came,,AH>EY,65,411
+random → ablaut,random,ablaut,,fond,myself,see,saw,,IY>AO,68,91
+random → ablaut,random,ablaut,,fond,myself,give,gave,,IH>EY,3,0
+random → ablaut,random,ablaut,,mother,himself,come,came,,AH>EY,11,157
+random → ablaut,random,ablaut,,hand,superior,meet,met,,IY>EH,657,354
+random → ablaut,random,ablaut,,six,poyser,find,found,,AY>AW,79,0
+random → ablaut,random,ablaut,,existence,extent,run,ran,,AH>AE,1,0
+random → ablaut,random,ablaut,,evil,large,come,came,,AH>EY,591,733
+random → ablaut,random,ablaut,,love,saying,find,found,,AY>AW,38,31
+random → ablaut,random,ablaut,,evidence,has,sit,sat,,IH>AE,1,1
+random → ablaut,random,ablaut,,down,determined,lead,led,,IY>EH,204,75
+random → ablaut,random,ablaut,,sorrow,impressions,meet,met,,IY>EH,10,4
+random → ablaut,random,ablaut,,marie,can't,see,saw,,IY>AO,110,164
+random → ablaut,random,ablaut,,dream,knew,run,ran,,AH>AE,59,6
+random → ablaut,random,ablaut,,between,number,sit,sat,,IH>AE,62,6
+random → ablaut,random,ablaut,,judgment,still,lead,led,,IY>EH,9,112
+random → ablaut,random,ablaut,,other,rushed,run,ran,,AH>AE,21,0
+random → ablaut,random,ablaut,,worthy,wouldn't,hold,held,,OW>EH,7,20
+random → ablaut,random,ablaut,,her,rodolfo,give,gave,,IH>EY,30,0
+random → ablaut,random,ablaut,,also,appeared,speak,spoke,,IY>OW,391,439
+random → ablaut,random,ablaut,,judgment,still,hold,held,,OW>EH,7,20
+random → ablaut,random,ablaut,,period,room,take,took,,EY>UH,45,871
+random → ablaut,random,ablaut,,forms,place,give,gave,,IH>EY,3,4
+random → ablaut,random,ablaut,,nine,dear,hold,held,,OW>EH,190,36
+random → ablaut,random,ablaut,,natural,images,find,found,,AY>AW,283,29
+random → ablaut,random,ablaut,,other,rushed,get,got,,IH>AA,56,221
+random → ablaut,random,ablaut,,wide,breath,come,came,,AH>EY,179,654
+random → ablaut,random,ablaut,,also,appeared,find,found,,AY>AW,170,74
+random → ablaut,random,ablaut,,means,help,meet,met,,IY>EH,72,105
+random → ablaut,random,ablaut,,judge,enter,meet,met,,IY>EH,11,9
+random → ablaut,random,ablaut,,set,next,come,came,,AH>EY,64,19
+random → ablaut,random,ablaut,,war,waste,give,gave,,IH>EY,13,56
+random → ablaut,random,ablaut,,listened,half,give,gave,,IH>EY,8,10
+random → ablaut,random,ablaut,,bright,squire,give,gave,,IH>EY,5,0
+random → ablaut,random,ablaut,,glance,yourself,give,gave,,IH>EY,13,11
+random → ablaut,random,ablaut,,about,along,see,saw,,IY>AO,109,49
+random → ablaut,random,ablaut,,power,progress,find,found,,AY>AW,30,0
+random → ablaut,random,ablaut,,garden,read,find,found,,AY>AW,42,0
+random → ablaut,random,ablaut,,grew,foot,see,saw,,IY>AO,76,173
+random → ablaut,random,ablaut,,cotton,mary,take,took,,EY>UH,723,548
+random → ablaut,random,ablaut,,side,especially,come,came,,AH>EY,20,52
+random → ablaut,random,ablaut,,plant,interest,come,came,,AH>EY,143,187
+random → ablaut,random,ablaut,,spread,still,take,took,,EY>UH,21,87
+random → ablaut,random,ablaut,,shadows,understand,see,saw,,IY>AO,485,382
+random → ablaut,random,ablaut,,judge,enter,speak,spoke,,IY>OW,391,101
+random → ablaut,random,ablaut,,ground,fortune,hold,held,,OW>EH,308,97
+random → ablaut,random,ablaut,,her,rodolfo,come,came,,AH>EY,450,527
+random → ablaut,random,ablaut,,side,especially,find,found,,AY>AW,122,0
+random → ablaut,random,ablaut,,wild,forest,sit,sat,,IH>AE,236,91
+random → ablaut,random,ablaut,,fond,myself,sit,sat,,IH>AE,66,14
+random → ablaut,random,ablaut,,ground,fortune,come,came,,AH>EY,17,60
+random → ablaut,random,ablaut,,sorrow,impressions,speak,spoke,,IY>OW,396,129
+random → ablaut,random,ablaut,,war,waste,run,ran,,AH>AE,248,239
+random → ablaut,random,ablaut,,ears,then,get,got,,IH>AA,6,13
+random → ablaut,random,ablaut,,judgment,still,come,came,,AH>EY,53,443
+random → ablaut,random,ablaut,,means,help,sit,sat,,IH>AE,5,2
+random → ablaut,random,ablaut,,rushed,wait,see,saw,,IY>AO,545,394
+random → ablaut,random,ablaut,,six,poyser,get,got,,IH>AA,121,167
+random → ablaut,random,ablaut,,o,experience,sit,sat,,IH>AE,137,97
+random → ablaut,random,ablaut,,stop,themselves,sit,sat,,IH>AE,347,179
+random → ablaut,random,ablaut,,lived,hall,speak,spoke,,IY>OW,68,17
+random → ablaut,random,ablaut,,island,stop,find,found,,AY>AW,5,3
+random → ablaut,random,ablaut,,position,honest,get,got,,IH>AA,0,1
+random → ablaut,random,ablaut,,society,low,see,saw,,IY>AO,287,120
+random → ablaut,random,ablaut,,ocean,lived,run,ran,,AH>AE,25,2
+random → ablaut,random,ablaut,,princess,words,get,got,,IH>AA,85,185
+random → ablaut,random,ablaut,,everybody,founded,lead,led,,IY>EH,23,6
+random → ablaut,random,ablaut,,altogether,duties,lead,led,,IY>EH,395,207
+random → ablaut,random,ablaut,,rushed,de,come,came,,AH>EY,282,405
+random → ablaut,random,ablaut,,set,next,see,saw,,IY>AO,683,628
+random → ablaut,random,ablaut,,i've,theater,hold,held,,OW>EH,692,60
+random → ablaut,random,ablaut,,rushed,wait,speak,spoke,,IY>OW,93,131
+random → ablaut,random,ablaut,,mother,himself,hold,held,,OW>EH,12,26
+random → ablaut,random,ablaut,,fond,myself,get,got,,IH>AA,123,73
+random → ablaut,random,ablaut,,better,agreeable,sit,sat,,IH>AE,453,258
+random → ablaut,random,ablaut,,approached,wished,hold,held,,OW>EH,22,9
+random → ablaut,random,ablaut,,am,eight,see,saw,,IY>AO,853,426
+random → ablaut,random,ablaut,,aware,wonder,find,found,,AY>AW,0,4
+random → ablaut,random,ablaut,,lake,heard,hold,held,,OW>EH,0,0
+random → ablaut,random,ablaut,,any,meeting,see,saw,,IY>AO,476,238
+random → ablaut,random,ablaut,,happen,heavy,hold,held,,OW>EH,237,19
+random → ablaut,random,ablaut,,afterwards,remember,run,ran,,AH>AE,11,2
+random → ablaut,random,ablaut,,natural,images,run,ran,,AH>AE,76,107
+random → ablaut,random,ablaut,,another,force,get,got,,IH>AA,417,345
+random → ablaut,random,ablaut,,power,course,see,saw,,IY>AO,187,232
+random → ablaut,random,ablaut,,existence,extent,lead,led,,IY>EH,1,39
+random → ablaut,random,ablaut,,set,next,take,took,,EY>UH,226,344
+random → ablaut,random,ablaut,,worthy,wouldn't,see,saw,,IY>AO,108,161
+random → ablaut,random,ablaut,,garden,read,meet,met,,IY>EH,20,82
+random → ablaut,random,ablaut,,particularly,steady,lead,led,,IY>EH,2,11
+random → ablaut,random,ablaut,,period,room,run,ran,,AH>AE,54,51
+random → ablaut,random,ablaut,,fire,stop,speak,spoke,,IY>OW,0,3
+random → ablaut,random,ablaut,,wear,trouble,see,saw,,IY>AO,89,38
+random → ablaut,random,ablaut,,fire,stop,hold,held,,OW>EH,22,13
+random → ablaut,random,ablaut,,princess,words,hold,held,,OW>EH,117,81
+random → ablaut,random,ablaut,,surprised,hearts,lead,led,,IY>EH,58,28
+random → ablaut,random,ablaut,,true,lives,run,ran,,AH>AE,74,75
+random → ablaut,random,ablaut,,plant,interest,lead,led,,IY>EH,318,185
+random → ablaut,random,ablaut,,am,eight,find,found,,AY>AW,671,242
+random → ablaut,random,ablaut,,sun,room,lead,led,,IY>EH,166,225
+random → ablaut,random,ablaut,,dream,knew,come,came,,AH>EY,135,126
+random → ablaut,random,ablaut,,they,sight,see,saw,,IY>AO,67,25
+random → ablaut,random,ablaut,,girls,thinking,lead,led,,IY>EH,70,161
+random → ablaut,random,ablaut,,ask,carriage,get,got,,IH>AA,565,375
+random → ablaut,random,ablaut,,indeed,greatest,see,saw,,IY>AO,359,76
+random → ablaut,random,ablaut,,another,force,see,saw,,IY>AO,188,122
+random → ablaut,random,ablaut,,account,sir,come,came,,AH>EY,675,836
+random → ablaut,random,ablaut,,they,sight,find,found,,AY>AW,7,3
+random → ablaut,random,ablaut,,other,rushed,see,saw,,IY>AO,199,129
+random → ablaut,random,ablaut,,true,lives,take,took,,EY>UH,707,876
+random → ablaut,random,ablaut,,wild,forest,give,gave,,IH>EY,125,31
+random → ablaut,random,ablaut,,dream,knew,get,got,,IH>AA,6,18
+random → ablaut,random,ablaut,,means,help,run,ran,,AH>AE,277,318
+random → ablaut,random,ablaut,,yet,off,meet,met,,IY>EH,750,572
+random → ablaut,random,ablaut,,aware,wonder,run,ran,,AH>AE,26,69
+random → ablaut,random,ablaut,,love,saying,see,saw,,IY>AO,344,310
+random → ablaut,random,ablaut,,broken,us,give,gave,,IH>EY,139,163
+random → ablaut,random,ablaut,,manner,why,give,gave,,IH>EY,1,2
+random → ablaut,random,ablaut,,service,clear,meet,met,,IY>EH,160,251
+random → ablaut,random,ablaut,,can't,speaking,run,ran,,AH>AE,274,181
+random → ablaut,random,ablaut,,other,rushed,find,found,,AY>AW,9,1
+random → ablaut,random,ablaut,,rest,matter,speak,spoke,,IY>OW,438,174
+random → ablaut,random,ablaut,,ocean,lived,take,took,,EY>UH,106,79
+random → ablaut,random,ablaut,,rest,matter,see,saw,,IY>AO,142,398
+random → ablaut,random,ablaut,,shadows,understand,lead,led,,IY>EH,9,34
+random → ablaut,random,ablaut,,evidence,has,see,saw,,IY>AO,27,83
+random → ablaut,random,ablaut,,spread,still,see,saw,,IY>AO,27,38
+random → ablaut,random,ablaut,,six,poyser,sit,sat,,IH>AE,251,226
+random → ablaut,random,ablaut,,all,back,find,found,,AY>AW,43,1
+random → ablaut,random,ablaut,,recognition,business,see,saw,,IY>AO,77,60
+random → ablaut,random,ablaut,,stop,themselves,find,found,,AY>AW,28,0
+random → ablaut,random,ablaut,,i've,theater,run,ran,,AH>AE,433,89
+random → ablaut,random,ablaut,,all,back,see,saw,,IY>AO,910,921
+random → ablaut,random,ablaut,,broken,us,see,saw,,IY>AO,50,45
+random → ablaut,random,ablaut,,river,knew,see,saw,,IY>AO,69,158
+random → ablaut,random,ablaut,,doctor,without,meet,met,,IY>EH,2,0
+random → ablaut,random,ablaut,,uncle,running,run,ran,,AH>AE,1,0
+random → ablaut,random,ablaut,,grew,foot,find,found,,AY>AW,7,0
+random → ablaut,random,ablaut,,doctor,without,run,ran,,AH>AE,70,8
+random → ablaut,random,ablaut,,sin,loss,give,gave,,IH>EY,62,11
+random → ablaut,random,ablaut,,bright,squire,come,came,,AH>EY,75,444
+random → ablaut,random,ablaut,,scheme,such,see,saw,,IY>AO,26,80
+random → ablaut,random,ablaut,,excellent,business,meet,met,,IY>EH,39,39
+random → ablaut,random,ablaut,,princess,words,come,came,,AH>EY,236,341
+random → ablaut,random,ablaut,,pearl,stay,speak,spoke,,IY>OW,211,363
+random → ablaut,random,ablaut,,her,rodolfo,speak,spoke,,IY>OW,4,0
+random → ablaut,random,ablaut,,position,honest,sit,sat,,IH>AE,0,6
+random → ablaut,random,ablaut,,better,agreeable,meet,met,,IY>EH,391,193
+random → ablaut,random,ablaut,,dream,knew,sit,sat,,IH>AE,6,4
+random → ablaut,random,ablaut,,surprised,hearts,get,got,,IH>AA,0,6
+random → ablaut,random,ablaut,,judge,enter,get,got,,IH>AA,195,188
+random → ablaut,random,ablaut,,sea,everywhere,hold,held,,OW>EH,99,29
+random → ablaut,random,ablaut,,generally,sweet,meet,met,,IY>EH,83,98
+random → ablaut,random,ablaut,,sun,room,hold,held,,OW>EH,204,127
+random → ablaut,random,ablaut,,end,impossible,run,ran,,AH>AE,845,516
+random → ablaut,random,ablaut,,pair,shall,meet,met,,IY>EH,134,133
+random → ablaut,random,ablaut,,princess,words,lead,led,,IY>EH,33,53
+random → ablaut,random,ablaut,,judge,enter,find,found,,AY>AW,0,1
+random → ablaut,random,ablaut,,means,judge,lead,led,,IY>EH,64,15
+random → ablaut,random,ablaut,,building,like,lead,led,,IY>EH,4,20
+random → ablaut,random,ablaut,,marie,can't,give,gave,,IH>EY,16,1
+random → ablaut,random,ablaut,,girls,thinking,meet,met,,IY>EH,16,56
+random → ablaut,random,ablaut,,island,stop,speak,spoke,,IY>OW,0,2
+random → ablaut,random,ablaut,,ears,then,speak,spoke,,IY>OW,68,26
+random → ablaut,random,ablaut,,happy,seem,meet,met,,IY>EH,159,126
+random → ablaut,random,ablaut,,shadows,understand,run,ran,,AH>AE,7,1
+random → ablaut,random,ablaut,,hand,superior,come,came,,AH>EY,269,706
+random → ablaut,random,ablaut,,building,brought,see,saw,,IY>AO,4,5
+random → ablaut,random,ablaut,,ocean,lived,meet,met,,IY>EH,1,4
+random → ablaut,random,ablaut,,am,eight,lead,led,,IY>EH,194,119
+random → ablaut,random,ablaut,,any,meeting,hold,held,,OW>EH,114,47
+random → ablaut,random,ablaut,,nine,dear,speak,spoke,,IY>OW,63,40
+random → ablaut,random,ablaut,,recognition,business,find,found,,AY>AW,44,42
+random → ablaut,random,ablaut,,pair,shall,find,found,,AY>AW,10,5
+random → ablaut,random,ablaut,,afterwards,remember,hold,held,,OW>EH,53,43
+random → ablaut,random,ablaut,,president,raft,take,took,,EY>UH,86,624
+random → ablaut,random,ablaut,,six,poyser,lead,led,,IY>EH,88,54
+random → ablaut,random,ablaut,,forms,place,come,came,,AH>EY,37,195
+random → ablaut,random,ablaut,,also,appeared,come,came,,AH>EY,4,6
+random → ablaut,random,ablaut,,conduct,ill,see,saw,,IY>AO,297,181
+random → ablaut,random,ablaut,,island,stop,come,came,,AH>EY,34,231
+random → ablaut,random,ablaut,,particularly,steady,run,ran,,AH>AE,3,54
+random → ablaut,random,ablaut,,judgment,still,run,ran,,AH>AE,110,168
+random → ablaut,random,ablaut,,her,rodolfo,sit,sat,,IH>AE,117,69
+random → ablaut,random,ablaut,,listened,half,hold,held,,OW>EH,34,17
+random → ablaut,random,ablaut,,happy,seem,take,took,,EY>UH,16,162
+random → ablaut,random,ablaut,,ground,fortune,speak,spoke,,IY>OW,69,45
+random → ablaut,random,ablaut,,wouldn't,in,find,found,,AY>AW,6,0
+random → ablaut,random,ablaut,,true,lives,sit,sat,,IH>AE,35,5
+random → ablaut,random,ablaut,,young,quietly,find,found,,AY>AW,67,11
+random → ablaut,random,ablaut,,fire,stop,run,ran,,AH>AE,285,229
+random → ablaut,random,ablaut,,can't,speaking,lead,led,,IY>EH,143,131
+random → ablaut,random,ablaut,,ask,carriage,find,found,,AY>AW,360,10
+random → ablaut,random,ablaut,,mother,himself,speak,spoke,,IY>OW,21,34
+random → ablaut,random,ablaut,,approached,wished,get,got,,IH>AA,113,340
+random → ablaut,random,ablaut,,power,progress,sit,sat,,IH>AE,77,44
+random → ablaut,random,ablaut,,mother,himself,find,found,,AY>AW,4,4
+random → ablaut,random,ablaut,,set,next,sit,sat,,IH>AE,407,223
+random → ablaut,random,ablaut,,yet,off,lead,led,,IY>EH,578,433
+random → ablaut,random,ablaut,,excellent,business,give,gave,,IH>EY,3,3
+random → ablaut,random,ablaut,,they,sight,hold,held,,OW>EH,57,35
+random → ablaut,random,ablaut,,got,wonderful,take,took,,EY>UH,472,849
+random → ablaut,random,ablaut,,avoid,worked,lead,led,,IY>EH,48,77
+random → ablaut,random,ablaut,,third,field,speak,spoke,,IY>OW,22,26
+random → ablaut,random,ablaut,,manner,why,get,got,,IH>AA,34,71
+random → ablaut,random,ablaut,,pair,shall,take,took,,EY>UH,13,379
+random → ablaut,random,ablaut,,listened,half,run,ran,,AH>AE,160,41
+random → ablaut,random,ablaut,,wear,trouble,come,came,,AH>EY,207,413
+random → ablaut,random,ablaut,,marie,can't,lead,led,,IY>EH,18,24
+random → ablaut,random,ablaut,,sin,loss,take,took,,EY>UH,61,44
+random → ablaut,random,ablaut,,lake,heard,lead,led,,IY>EH,4,22
+random → ablaut,random,ablaut,,between,number,take,took,,EY>UH,590,931
+random → ablaut,random,ablaut,,manner,why,come,came,,AH>EY,141,420
+random → ablaut,random,ablaut,,bright,squire,hold,held,,OW>EH,61,16
+random → ablaut,random,ablaut,,side,especially,meet,met,,IY>EH,170,60
+random → ablaut,random,ablaut,,o,experience,speak,spoke,,IY>OW,408,265
+random → ablaut,random,ablaut,,society,low,take,took,,EY>UH,60,66
+random → ablaut,random,ablaut,,other,rushed,speak,spoke,,IY>OW,0,21
+random → ablaut,random,ablaut,,lake,heard,sit,sat,,IH>AE,31,3
+random → ablaut,random,ablaut,,dream,knew,meet,met,,IY>EH,4,25
+random → ablaut,random,ablaut,,better,agreeable,lead,led,,IY>EH,201,146
+random → ablaut,random,ablaut,,her,rodolfo,find,found,,AY>AW,31,15
+random → ablaut,random,ablaut,,sun,room,meet,met,,IY>EH,115,140
+random → ablaut,random,ablaut,,doctor,without,find,found,,AY>AW,3,0
+random → ablaut,random,ablaut,,forms,place,find,found,,AY>AW,397,237
+random → ablaut,random,ablaut,,wear,trouble,hold,held,,OW>EH,70,24
+random → ablaut,random,ablaut,,surprised,hearts,give,gave,,IH>EY,6,0
+random → ablaut,random,ablaut,,scheme,such,take,took,,EY>UH,15,39
+random → ablaut,random,ablaut,,period,room,meet,met,,IY>EH,72,60
+random → ablaut,random,ablaut,,garden,read,get,got,,IH>AA,121,254
+random → ablaut,random,ablaut,,trees,speaking,find,found,,AY>AW,1,1
+random → ablaut,random,ablaut,,everybody,founded,see,saw,,IY>AO,18,89
+random → ablaut,random,ablaut,,over,avoid,speak,spoke,,IY>OW,10,63
+random → ablaut,random,ablaut,,altogether,duties,run,ran,,AH>AE,370,135
+random → ablaut,random,ablaut,,wouldn't,in,sit,sat,,IH>AE,172,33
+random → ablaut,random,ablaut,,dream,knew,take,took,,EY>UH,1,18
+random → ablaut,random,ablaut,,means,judge,give,gave,,IH>EY,28,3
+random → ablaut,random,ablaut,,particularly,steady,get,got,,IH>AA,49,56
+random → ablaut,random,ablaut,,sin,pleasure,get,got,,IH>AA,82,28
+random → ablaut,random,ablaut,,wild,forest,meet,met,,IY>EH,238,185
+random → ablaut,random,ablaut,,about,along,find,found,,AY>AW,16,11
+random → ablaut,random,ablaut,,all,back,come,came,,AH>EY,34,123
+random → ablaut,random,ablaut,,recognition,business,hold,held,,OW>EH,18,36
+random → ablaut,random,ablaut,,third,field,run,ran,,AH>AE,340,148
+random → ablaut,random,ablaut,,wear,trouble,take,took,,EY>UH,3,2
+random → ablaut,random,ablaut,,over,avoid,find,found,,AY>AW,24,1
+random → ablaut,random,ablaut,,sun,room,come,came,,AH>EY,29,100
+random → ablaut,random,ablaut,,wide,breath,sit,sat,,IH>AE,97,39
+random → ablaut,random,ablaut,,speech,discipline,see,saw,,IY>AO,232,215
+random → ablaut,random,ablaut,,pearl,stay,run,ran,,AH>AE,62,236
+random → ablaut,random,ablaut,,pearl,stay,hold,held,,OW>EH,87,226
+random → ablaut,random,ablaut,,lived,hall,get,got,,IH>AA,154,76
+random → ablaut,random,ablaut,,island,stop,run,ran,,AH>AE,430,310
+random → ablaut,random,ablaut,,sin,pleasure,find,found,,AY>AW,432,0
+random → ablaut,random,ablaut,,island,stop,meet,met,,IY>EH,132,193
+random → ablaut,random,ablaut,,can't,speaking,come,came,,AH>EY,34,341
+random → ablaut,random,ablaut,,sin,loss,come,came,,AH>EY,768,645
+random → ablaut,random,ablaut,,manner,terrible,speak,spoke,,IY>OW,4,1
+random → ablaut,random,ablaut,,uncle,running,meet,met,,IY>EH,4,10
+random → ablaut,random,ablaut,,sea,everywhere,see,saw,,IY>AO,751,591
+random → ablaut,random,ablaut,,say,sharp,lead,led,,IY>EH,701,274
+random → ablaut,random,ablaut,,happen,heavy,meet,met,,IY>EH,445,178
+random → ablaut,random,ablaut,,natural,images,speak,spoke,,IY>OW,226,166
+random → ablaut,random,ablaut,,position,honest,see,saw,,IY>AO,0,6
+random → ablaut,random,ablaut,,doctor,without,see,saw,,IY>AO,173,52
+random → ablaut,random,ablaut,,happen,heavy,give,gave,,IH>EY,0,0
+random → ablaut,random,ablaut,,happen,heavy,get,got,,IH>AA,601,478
+random → ablaut,random,ablaut,,rushed,de,sit,sat,,IH>AE,131,91
+random → ablaut,random,ablaut,,lived,hall,hold,held,,OW>EH,106,71
+random → ablaut,random,ablaut,,cotton,mary,sit,sat,,IH>AE,532,83
+random → ablaut,random,ablaut,,scheme,such,meet,met,,IY>EH,9,0
+random → ablaut,random,ablaut,,instead,country,run,ran,,AH>AE,192,35
+random → ablaut,random,ablaut,,girls,thinking,sit,sat,,IH>AE,55,198
+random → ablaut,random,ablaut,,broken,us,come,came,,AH>EY,629,742
+random → ablaut,random,ablaut,,pearl,stay,find,found,,AY>AW,80,87
+random → ablaut,random,ablaut,,doctor,without,give,gave,,IH>EY,5,0
+random → ablaut,random,ablaut,,particularly,steady,come,came,,AH>EY,94,273
+random → ablaut,random,ablaut,,scheme,such,lead,led,,IY>EH,51,13
+random → ablaut,random,ablaut,,war,waste,see,saw,,IY>AO,308,227
+random → ablaut,random,ablaut,,they,sight,meet,met,,IY>EH,168,13
+random → ablaut,random,ablaut,,sorrow,impressions,give,gave,,IH>EY,55,3
+random → ablaut,random,ablaut,,war,showed,meet,met,,IY>EH,40,8
+random → ablaut,random,ablaut,,wear,trouble,run,ran,,AH>AE,481,465
+random → ablaut,random,ablaut,,indeed,greatest,find,found,,AY>AW,108,0
+random → ablaut,random,ablaut,,charge,caused,find,found,,AY>AW,0,0
+random → ablaut,random,ablaut,,charge,caused,give,gave,,IH>EY,7,0
+random → ablaut,random,ablaut,,society,low,speak,spoke,,IY>OW,77,1
+random → ablaut,random,ablaut,,power,course,run,ran,,AH>AE,315,263
+random → ablaut,random,ablaut,,garden,read,take,took,,EY>UH,53,102
+random → ablaut,random,ablaut,,shadows,understand,get,got,,IH>AA,105,121
+random → ablaut,random,ablaut,,marie,can't,get,got,,IH>AA,4,5
+random → ablaut,random,ablaut,,lived,hall,run,ran,,AH>AE,184,314
+random → ablaut,random,ablaut,,judge,enter,take,took,,EY>UH,75,474
+random → ablaut,random,ablaut,,love,saying,lead,led,,IY>EH,205,500
+random → ablaut,random,ablaut,,rest,matter,lead,led,,IY>EH,96,29
+random → ablaut,random,ablaut,,power,progress,give,gave,,IH>EY,1,0
+random → ablaut,random,ablaut,,rushed,wait,find,found,,AY>AW,56,13
+random → ablaut,random,ablaut,,set,next,speak,spoke,,IY>OW,431,87
+random → ablaut,random,ablaut,,instead,country,get,got,,IH>AA,280,187
+random → ablaut,random,ablaut,,generally,sweet,run,ran,,AH>AE,584,617
+random → ablaut,random,ablaut,,over,avoid,come,came,,AH>EY,20,11
+random → ablaut,random,ablaut,,sorrow,impressions,hold,held,,OW>EH,460,10
+random → ablaut,random,ablaut,,young,quietly,sit,sat,,IH>AE,7,5
+random → ablaut,random,ablaut,,sin,loss,lead,led,,IY>EH,239,93
+random → ablaut,random,ablaut,,doctor,without,come,came,,AH>EY,103,336
+random → ablaut,random,ablaut,,account,sir,sit,sat,,IH>AE,206,19
+random → ablaut,random,ablaut,,over,avoid,see,saw,,IY>AO,279,197
+random → ablaut,random,ablaut,,wouldn't,in,get,got,,IH>AA,529,329
+random → ablaut,random,ablaut,,between,number,see,saw,,IY>AO,47,28
+random → ablaut,random,ablaut,,grew,foot,meet,met,,IY>EH,7,7
+random → ablaut,random,ablaut,,evidence,has,speak,spoke,,IY>OW,1,3
+random → ablaut,random,ablaut,,ground,fortune,give,gave,,IH>EY,25,0
+random → ablaut,random,ablaut,,plant,interest,see,saw,,IY>AO,527,418
+random → ablaut,random,ablaut,,manner,why,lead,led,,IY>EH,33,153
+random → ablaut,random,ablaut,,manner,terrible,give,gave,,IH>EY,4,0
+random → ablaut,random,ablaut,,manner,terrible,see,saw,,IY>AO,128,90
+random → ablaut,random,ablaut,,rest,matter,get,got,,IH>AA,31,12
+random → ablaut,random,ablaut,,judgment,still,meet,met,,IY>EH,294,188
+random → ablaut,random,ablaut,,excellent,business,hold,held,,OW>EH,101,30
+random → ablaut,random,ablaut,,recognition,business,speak,spoke,,IY>OW,29,43
+random → ablaut,random,ablaut,,princess,words,see,saw,,IY>AO,374,454
+random → ablaut,random,ablaut,,sea,everywhere,run,ran,,AH>AE,15,9
+random → ablaut,random,ablaut,,power,progress,meet,met,,IY>EH,132,70
+random → ablaut,random,ablaut,,means,judge,find,found,,AY>AW,72,4
+random → ablaut,random,ablaut,,seven,probably,give,gave,,IH>EY,14,0
+random → ablaut,random,ablaut,,sorrow,impressions,see,saw,,IY>AO,1135,742
+random → ablaut,random,ablaut,,evidence,has,take,took,,EY>UH,10,17
+random → ablaut,random,ablaut,,bright,squire,sit,sat,,IH>AE,95,6
+random → ablaut,random,ablaut,,means,judge,hold,held,,OW>EH,111,3
+random → ablaut,random,ablaut,,forms,place,lead,led,,IY>EH,72,66
+random → ablaut,random,ablaut,,end,impossible,come,came,,AH>EY,280,624
+random → ablaut,random,ablaut,,generally,sweet,sit,sat,,IH>AE,57,35
+random → ablaut,random,ablaut,,another,force,take,took,,EY>UH,28,43
+random → ablaut,random,ablaut,,speech,discipline,come,came,,AH>EY,227,592
+random → ablaut,random,ablaut,,aware,wonder,take,took,,EY>UH,0,389
+random → ablaut,random,ablaut,,glance,yourself,meet,met,,IY>EH,296,28
+random → ablaut,random,ablaut,,fire,stop,come,came,,AH>EY,86,245
+random → ablaut,random,ablaut,,term,flowers,come,came,,AH>EY,457,701
+random → ablaut,random,ablaut,,young,quietly,come,came,,AH>EY,198,570
+random → ablaut,random,ablaut,,society,low,hold,held,,OW>EH,71,36
+random → ablaut,random,ablaut,,means,judge,take,took,,EY>UH,4,11
+random → ablaut,random,ablaut,,pearl,stay,get,got,,IH>AA,150,309
+random → ablaut,random,ablaut,,down,determined,see,saw,,IY>AO,887,800
+random → ablaut,random,ablaut,,wear,trouble,get,got,,IH>AA,213,20
+random → ablaut,random,ablaut,,hand,superior,hold,held,,OW>EH,666,224
+random → ablaut,random,ablaut,,evil,large,give,gave,,IH>EY,169,94
+random → ablaut,random,ablaut,,got,wonderful,give,gave,,IH>EY,206,41
+random → ablaut,random,ablaut,,account,sir,meet,met,,IY>EH,363,101
+random → ablaut,random,ablaut,,girls,thinking,take,took,,EY>UH,30,94
+random → ablaut,random,ablaut,,also,appeared,give,gave,,IH>EY,1,1
+random → ablaut,random,ablaut,,avoid,worked,sit,sat,,IH>AE,5,3
+random → ablaut,random,ablaut,,manner,terrible,come,came,,AH>EY,171,352
+random → ablaut,random,ablaut,,forms,place,meet,met,,IY>EH,51,30
+random → ablaut,random,ablaut,,afterwards,remember,speak,spoke,,IY>OW,140,288
+random → ablaut,random,ablaut,,war,showed,speak,spoke,,IY>OW,24,198
+random → ablaut,random,ablaut,,instead,country,give,gave,,IH>EY,25,2
+random → ablaut,random,ablaut,,lived,hall,take,took,,EY>UH,202,310
+random → ablaut,random,ablaut,,seven,probably,get,got,,IH>AA,28,19
+random → ablaut,random,ablaut,,ask,carriage,give,gave,,IH>EY,46,0
+random → ablaut,random,ablaut,,speech,discipline,run,ran,,AH>AE,28,8
+random → ablaut,random,ablaut,,they,sight,sit,sat,,IH>AE,36,7
+random → ablaut,random,ablaut,,recognition,business,get,got,,IH>AA,94,155
+random → ablaut,random,ablaut,,approached,wished,meet,met,,IY>EH,5,7
+random → ablaut,random,ablaut,,both,excellent,find,found,,AY>AW,34,5
+random → ablaut,random,ablaut,,seven,probably,hold,held,,OW>EH,111,69
+random → ablaut,random,ablaut,,better,agreeable,find,found,,AY>AW,62,6
+random → ablaut,random,ablaut,,wide,breath,see,saw,,IY>AO,750,473
+random → ablaut,random,ablaut,,girls,thinking,speak,spoke,,IY>OW,125,228
+random → ablaut,random,ablaut,,marie,can't,run,ran,,AH>AE,125,42
+random → ablaut,random,ablaut,,between,number,find,found,,AY>AW,2,0
+random → ablaut,random,ablaut,,happy,seem,give,gave,,IH>EY,76,4
+random → ablaut,random,ablaut,,period,room,sit,sat,,IH>AE,265,255
+random → ablaut,random,ablaut,,rest,matter,come,came,,AH>EY,64,194
+random → ablaut,random,ablaut,,they,sight,get,got,,IH>AA,72,27
+random → ablaut,random,ablaut,,any,meeting,meet,met,,IY>EH,45,131
+random → ablaut,random,ablaut,,uncle,running,get,got,,IH>AA,115,393
+random → ablaut,random,ablaut,,trees,speaking,run,ran,,AH>AE,90,37
+random → ablaut,random,ablaut,,ask,carriage,sit,sat,,IH>AE,618,267
+random → ablaut,random,ablaut,,war,waste,hold,held,,OW>EH,123,135
+random → ablaut,random,ablaut,,natural,images,get,got,,IH>AA,462,391
+random → ablaut,random,ablaut,,seven,probably,sit,sat,,IH>AE,166,238
+random → ablaut,random,ablaut,,yet,off,come,came,,AH>EY,354,818
+random → ablaut,random,ablaut,,ladies,development,lead,led,,IY>EH,58,10
+random → ablaut,random,ablaut,,society,low,come,came,,AH>EY,423,567
+random → ablaut,random,ablaut,,all,back,run,ran,,AH>AE,17,8
+random → ablaut,random,ablaut,,period,room,find,found,,AY>AW,6,4
+random → ablaut,random,ablaut,,pair,shall,hold,held,,OW>EH,21,25
+random → ablaut,random,ablaut,,scheme,such,come,came,,AH>EY,909,901
+random → ablaut,random,ablaut,,war,showed,come,came,,AH>EY,26,213
+random → ablaut,random,ablaut,,war,showed,find,found,,AY>AW,2,0
+random → ablaut,random,ablaut,,sun,room,see,saw,,IY>AO,886,787
+random → ablaut,random,ablaut,,down,determined,take,took,,EY>UH,36,3
+random → ablaut,random,ablaut,,manner,terrible,run,ran,,AH>AE,961,561
+random → ablaut,random,ablaut,,forms,place,speak,spoke,,IY>OW,81,142
+random → ablaut,random,ablaut,,o,experience,see,saw,,IY>AO,865,677
+random → ablaut,random,ablaut,,speech,discipline,give,gave,,IH>EY,48,30
+random → ablaut,random,ablaut,,other,rushed,sit,sat,,IH>AE,36,33
+random → ablaut,random,ablaut,,position,honest,run,ran,,AH>AE,35,68
+random → ablaut,random,ablaut,,sorrow,impressions,take,took,,EY>UH,128,130
+random → ablaut,random,ablaut,,listened,half,speak,spoke,,IY>OW,231,165
+random → ablaut,random,ablaut,,instead,country,see,saw,,IY>AO,992,773
+random → ablaut,random,ablaut,,approached,wished,lead,led,,IY>EH,11,29
+random → ablaut,random,ablaut,,instead,country,come,came,,AH>EY,36,43
+random → ablaut,random,ablaut,,another,force,run,ran,,AH>AE,588,443
+random → ablaut,random,ablaut,,spread,still,find,found,,AY>AW,11,0
+random → ablaut,random,ablaut,,spread,still,give,gave,,IH>EY,6,0
+random → ablaut,random,ablaut,,avoid,worked,see,saw,,IY>AO,103,209
+random → ablaut,random,ablaut,,o,experience,give,gave,,IH>EY,196,17
+random → ablaut,random,ablaut,,excellent,business,find,found,,AY>AW,56,13
+random → ablaut,random,ablaut,,stop,themselves,lead,led,,IY>EH,119,19
+random → ablaut,random,ablaut,,building,like,hold,held,,OW>EH,18,26
+random → ablaut,random,ablaut,,six,poyser,hold,held,,OW>EH,134,47
+random → ablaut,random,ablaut,,fond,myself,run,ran,,AH>AE,535,75
+random → ablaut,random,ablaut,,happen,heavy,lead,led,,IY>EH,167,45
+random → ablaut,random,ablaut,,bright,squire,meet,met,,IY>EH,454,130
+random → ablaut,random,ablaut,,recognition,business,run,ran,,AH>AE,251,294
+random → ablaut,random,ablaut,,jailer,voice,come,came,,AH>EY,206,506
+random → ablaut,random,ablaut,,building,like,speak,spoke,,IY>OW,13,14
+random → ablaut,random,ablaut,,trees,speaking,meet,met,,IY>EH,3,4
+random → ablaut,random,ablaut,,ears,then,find,found,,AY>AW,0,0
+random → ablaut,random,ablaut,,existence,extent,come,came,,AH>EY,17,37
+random → ablaut,random,ablaut,,power,progress,take,took,,EY>UH,13,48
+random → ablaut,random,ablaut,,marie,can't,meet,met,,IY>EH,54,9
+random → ablaut,random,ablaut,,i've,theater,give,gave,,IH>EY,143,1
+random → ablaut,random,ablaut,,yet,off,find,found,,AY>AW,11,11
+random → ablaut,random,ablaut,,excellent,business,sit,sat,,IH>AE,141,56
+random → ablaut,random,ablaut,,third,field,meet,met,,IY>EH,221,176
+random → ablaut,random,ablaut,,war,showed,run,ran,,AH>AE,32,84
+random → ablaut,random,ablaut,,another,force,speak,spoke,,IY>OW,6,13
+random → ablaut,random,ablaut,,altogether,duties,take,took,,EY>UH,178,133
+random → ablaut,random,ablaut,,better,agreeable,see,saw,,IY>AO,334,198
+random → ablaut,random,ablaut,,happy,seem,hold,held,,OW>EH,185,101
+random → ablaut,random,ablaut,,recognition,business,sit,sat,,IH>AE,33,9
+random → ablaut,random,ablaut,,aware,wonder,come,came,,AH>EY,121,318
+random → ablaut,random,ablaut,,conduct,ill,sit,sat,,IH>AE,368,146
+random → ablaut,random,ablaut,,doctor,without,hold,held,,OW>EH,4,4
+random → ablaut,random,ablaut,,term,flowers,give,gave,,IH>EY,1,0
+random → ablaut,random,ablaut,,service,clear,lead,led,,IY>EH,33,24
+random → ablaut,random,ablaut,,o,experience,find,found,,AY>AW,181,53
+random → ablaut,random,ablaut,,both,excellent,come,came,,AH>EY,176,276
+random → ablaut,random,ablaut,,sin,loss,hold,held,,OW>EH,94,54
+random → ablaut,random,ablaut,,wild,forest,lead,led,,IY>EH,714,311
+random → ablaut,random,ablaut,,service,clear,speak,spoke,,IY>OW,105,113
+random → ablaut,random,ablaut,,got,wonderful,run,ran,,AH>AE,258,62
+random → ablaut,random,ablaut,,position,honest,come,came,,AH>EY,475,527
+random → ablaut,random,ablaut,,another,force,sit,sat,,IH>AE,173,151
+random → ablaut,random,ablaut,,broken,us,find,found,,AY>AW,141,23
+random → ablaut,random,ablaut,,nine,dear,meet,met,,IY>EH,393,195
+random → ablaut,random,ablaut,,ladies,development,find,found,,AY>AW,1,0
+random → ablaut,random,ablaut,,any,meeting,sit,sat,,IH>AE,142,131
+random → ablaut,random,ablaut,,fire,stop,see,saw,,IY>AO,99,37
+random → ablaut,random,ablaut,,got,wonderful,see,saw,,IY>AO,414,308
+random → ablaut,random,ablaut,,plant,interest,get,got,,IH>AA,641,551
+random → ablaut,random,ablaut,,marie,can't,find,found,,AY>AW,3,1
+random → ablaut,random,ablaut,,happy,seem,lead,led,,IY>EH,62,68
+random → ablaut,random,ablaut,,love,saying,take,took,,EY>UH,143,357
+random → ablaut,random,ablaut,,jailer,voice,see,saw,,IY>AO,194,90
+random → ablaut,random,ablaut,,jailer,voice,get,got,,IH>AA,146,199
+random → ablaut,random,ablaut,,over,avoid,give,gave,,IH>EY,0,0
+random → ablaut,random,ablaut,,means,help,speak,spoke,,IY>OW,9,4
+random → ablaut,random,ablaut,,say,sharp,see,saw,,IY>AO,492,136
+random → ablaut,random,ablaut,,means,judge,sit,sat,,IH>AE,23,10
+random → ablaut,random,ablaut,,say,sharp,speak,spoke,,IY>OW,50,2
+random → ablaut,random,ablaut,,surprised,hearts,see,saw,,IY>AO,178,68
+random → ablaut,random,ablaut,,ears,then,sit,sat,,IH>AE,2,3
+random → ablaut,random,ablaut,,judge,enter,run,ran,,AH>AE,1,4
+random → ablaut,random,ablaut,,end,impossible,see,saw,,IY>AO,7,2
+random → ablaut,random,ablaut,,means,help,come,came,,AH>EY,211,732
+random → ablaut,random,ablaut,,spread,still,come,came,,AH>EY,127,211
+random → ablaut,random,ablaut,,worthy,wouldn't,sit,sat,,IH>AE,1,15
+random → ablaut,random,ablaut,,power,course,find,found,,AY>AW,114,32
+random → ablaut,random,ablaut,,power,progress,hold,held,,OW>EH,122,23
+random → ablaut,random,ablaut,,seven,probably,lead,led,,IY>EH,187,100
+random → ablaut,random,ablaut,,wear,trouble,lead,led,,IY>EH,266,152
+random → ablaut,random,ablaut,,any,meeting,get,got,,IH>AA,118,236
+random → ablaut,random,ablaut,,doctor,without,take,took,,EY>UH,93,413
+random → ablaut,random,ablaut,,glance,yourself,run,ran,,AH>AE,373,227
+random → ablaut,random,ablaut,,rushed,de,meet,met,,IY>EH,29,12
+random → ablaut,random,ablaut,,glance,yourself,speak,spoke,,IY>OW,6,15
+random → ablaut,random,ablaut,,river,knew,speak,spoke,,IY>OW,56,259
+random → ablaut,random,ablaut,,plant,interest,run,ran,,AH>AE,122,202
+random → ablaut,random,ablaut,,jailer,voice,run,ran,,AH>AE,216,231
+random → ablaut,random,ablaut,,between,number,hold,held,,OW>EH,58,5
+random → ablaut,random,ablaut,,all,back,give,gave,,IH>EY,9,3
+random → ablaut,random,ablaut,,listened,half,take,took,,EY>UH,185,474
+random → ablaut,random,ablaut,,service,clear,hold,held,,OW>EH,47,47
+random → ablaut,random,ablaut,,six,poyser,see,saw,,IY>AO,485,508
+random → ablaut,random,ablaut,,stop,themselves,come,came,,AH>EY,207,282
+random → ablaut,random,ablaut,,down,determined,find,found,,AY>AW,215,86
+random → ablaut,random,ablaut,,bright,squire,find,found,,AY>AW,4,0
+random → ablaut,random,ablaut,,sun,room,run,ran,,AH>AE,95,5
+random → ablaut,random,ablaut,,manner,terrible,hold,held,,OW>EH,60,36
+random → ablaut,random,ablaut,,happen,heavy,sit,sat,,IH>AE,535,112
+random → ablaut,random,ablaut,,everybody,founded,come,came,,AH>EY,131,346
+random → ablaut,random,ablaut,,happen,heavy,find,found,,AY>AW,322,6
+random → ablaut,random,ablaut,,sin,pleasure,hold,held,,OW>EH,313,27
+random → ablaut,random,ablaut,,evidence,has,meet,met,,IY>EH,35,36
+random → ablaut,random,ablaut,,society,low,lead,led,,IY>EH,49,18
+random → ablaut,random,ablaut,,existence,extent,see,saw,,IY>AO,118,232
+random → ablaut,random,ablaut,,end,impossible,find,found,,AY>AW,59,33
+random → ablaut,random,ablaut,,account,sir,give,gave,,IH>EY,126,50
+random → ablaut,random,ablaut,,manner,why,hold,held,,OW>EH,71,63
+random → ablaut,random,ablaut,,mother,himself,see,saw,,IY>AO,77,141
+random → ablaut,random,ablaut,,can't,speaking,get,got,,IH>AA,651,496
+random → ablaut,random,ablaut,,side,especially,get,got,,IH>AA,384,332
+random → ablaut,random,ablaut,,over,avoid,run,ran,,AH>AE,39,7
+random → ablaut,random,ablaut,,seven,probably,speak,spoke,,IY>OW,2,3
+random → ablaut,random,ablaut,,power,course,lead,led,,IY>EH,131,129
+random → ablaut,random,ablaut,,girls,thinking,come,came,,AH>EY,6,4
+random → ablaut,random,ablaut,,indeed,greatest,lead,led,,IY>EH,269,47
+random → ablaut,random,ablaut,,pearl,stay,give,gave,,IH>EY,1,6
+random → ablaut,random,ablaut,,end,impossible,speak,spoke,,IY>OW,0,0
+random → ablaut,random,ablaut,,sun,room,take,took,,EY>UH,13,276
+random → ablaut,random,ablaut,,ask,carriage,come,came,,AH>EY,116,8
+random → ablaut,random,ablaut,,uncle,running,sit,sat,,IH>AE,73,34
+random → ablaut,random,ablaut,,say,sharp,sit,sat,,IH>AE,273,62
+random → ablaut,random,ablaut,,manner,why,speak,spoke,,IY>OW,0,1
+random → ablaut,random,ablaut,,can't,speaking,find,found,,AY>AW,97,4
+random → ablaut,random,ablaut,,scheme,such,find,found,,AY>AW,13,1
+random → ablaut,random,ablaut,,pair,shall,run,ran,,AH>AE,131,268
+random → ablaut,random,ablaut,,power,course,sit,sat,,IH>AE,140,97
+random → ablaut,random,ablaut,,fire,stop,meet,met,,IY>EH,18,51
+random → ablaut,random,ablaut,,lake,heard,come,came,,AH>EY,211,557
+random → ablaut,random,ablaut,,building,brought,hold,held,,OW>EH,19,35
+random → ablaut,random,ablaut,,war,showed,take,took,,EY>UH,4,108
+random → ablaut,random,ablaut,,account,sir,run,ran,,AH>AE,80,60
+random → ablaut,random,ablaut,,wear,trouble,give,gave,,IH>EY,103,1
+random → ablaut,random,ablaut,,wide,breath,lead,led,,IY>EH,213,26
+random → ablaut,random,ablaut,,term,flowers,find,found,,AY>AW,53,6
+random → ablaut,random,ablaut,,wear,trouble,meet,met,,IY>EH,323,175
+random → ablaut,random,ablaut,,am,eight,come,came,,AH>EY,119,26
+random → ablaut,random,ablaut,,hand,superior,run,ran,,AH>AE,956,290
+random → ablaut,random,ablaut,,sin,pleasure,lead,led,,IY>EH,268,19
+random → ablaut,random,ablaut,,judgment,still,sit,sat,,IH>AE,27,17
+random → ablaut,random,ablaut,,spread,still,speak,spoke,,IY>OW,23,9
+random → ablaut,random,ablaut,,uncle,running,come,came,,AH>EY,14,30
+random → ablaut,random,ablaut,,trees,speaking,come,came,,AH>EY,17,47
+random → ablaut,random,ablaut,,grew,foot,run,ran,,AH>AE,584,558
+random → ablaut,random,ablaut,,all,back,sit,sat,,IH>AE,17,1
+random → ablaut,random,ablaut,,hand,superior,give,gave,,IH>EY,22,0
+random → ablaut,random,ablaut,,about,along,give,gave,,IH>EY,20,1
+random → ablaut,random,ablaut,,lake,heard,meet,met,,IY>EH,67,22
+random → ablaut,random,ablaut,,ocean,lived,sit,sat,,IH>AE,2,3
+random → ablaut,random,ablaut,,rest,matter,find,found,,AY>AW,3,1
+random → ablaut,random,ablaut,,o,experience,lead,led,,IY>EH,228,256
+random → ablaut,random,ablaut,,river,knew,meet,met,,IY>EH,29,34
+random → ablaut,random,ablaut,,term,flowers,sit,sat,,IH>AE,46,37
+random → ablaut,random,ablaut,,true,lives,come,came,,AH>EY,604,615
+random → ablaut,random,ablaut,,between,number,lead,led,,IY>EH,147,23
+random → ablaut,random,ablaut,,i've,theater,meet,met,,IY>EH,523,328
+random → ablaut,random,ablaut,,excellent,business,come,came,,AH>EY,35,275
+random → ablaut,random,ablaut,,rushed,wait,come,came,,AH>EY,13,28
+random → ablaut,random,ablaut,,particularly,steady,find,found,,AY>AW,8,2
+random → ablaut,random,ablaut,,i've,theater,speak,spoke,,IY>OW,309,88
+random → ablaut,random,ablaut,,true,lives,lead,led,,IY>EH,15,11
+random → ablaut,random,ablaut,,girls,thinking,run,ran,,AH>AE,136,64
+random → ablaut,random,ablaut,,avoid,worked,speak,spoke,,IY>OW,1,1
+random → ablaut,random,ablaut,,between,number,come,came,,AH>EY,813,888
+random → ablaut,random,ablaut,,president,raft,lead,led,,IY>EH,13,284
+random → ablaut,random,ablaut,,her,rodolfo,lead,led,,IY>EH,74,87
+random → ablaut,random,ablaut,,young,quietly,take,took,,EY>UH,55,127
+random → ablaut,random,ablaut,,hand,superior,lead,led,,IY>EH,482,44
+random → ablaut,random,ablaut,,speech,discipline,find,found,,AY>AW,1,0
+random → ablaut,random,ablaut,,side,especially,lead,led,,IY>EH,175,70
+random → ablaut,random,ablaut,,speech,discipline,sit,sat,,IH>AE,45,5
+random → ablaut,random,ablaut,,seven,probably,find,found,,AY>AW,177,14
+random → ablaut,random,ablaut,,between,number,speak,spoke,,IY>OW,475,2
+random → ablaut,random,ablaut,,got,wonderful,meet,met,,IY>EH,575,165
+random → ablaut,random,ablaut,,manner,why,take,took,,EY>UH,9,239
+random → ablaut,random,ablaut,,stop,themselves,see,saw,,IY>AO,220,459
+random → ablaut,random,ablaut,,cotton,mary,run,ran,,AH>AE,37,0
+random → ablaut,random,ablaut,,about,along,come,came,,AH>EY,32,67
+random → ablaut,random,ablaut,,another,force,hold,held,,OW>EH,253,145
+random → ablaut,random,ablaut,,i've,theater,sit,sat,,IH>AE,494,131
+random → ablaut,random,ablaut,,am,eight,get,got,,IH>AA,339,203
+random → ablaut,random,ablaut,,plant,interest,hold,held,,OW>EH,549,92
+random → ablaut,random,ablaut,,natural,images,take,took,,EY>UH,168,355
+random → ablaut,random,ablaut,,war,showed,see,saw,,IY>AO,89,232
+random → ablaut,random,ablaut,,pair,shall,give,gave,,IH>EY,20,11
+random → ablaut,random,ablaut,,got,wonderful,find,found,,AY>AW,108,13
+random → ablaut,random,ablaut,,jailer,voice,speak,spoke,,IY>OW,14,5
+random → ablaut,random,ablaut,,uncle,running,see,saw,,IY>AO,752,598
+random → ablaut,random,ablaut,,charge,caused,take,took,,EY>UH,10,19
+random → ablaut,random,ablaut,,existence,extent,take,took,,EY>UH,13,215
+random → ablaut,random,ablaut,,pair,shall,sit,sat,,IH>AE,28,45
+random → ablaut,random,ablaut,,means,help,find,found,,AY>AW,8,13
+random → ablaut,random,ablaut,,river,knew,lead,led,,IY>EH,22,97
+random → ablaut,random,ablaut,,six,poyser,take,took,,EY>UH,114,299
+random → ablaut,random,ablaut,,listened,half,meet,met,,IY>EH,51,6
+random → ablaut,random,ablaut,,generally,sweet,hold,held,,OW>EH,259,196
+random → ablaut,random,ablaut,,war,showed,give,gave,,IH>EY,4,6
+random → ablaut,random,ablaut,,rushed,wait,sit,sat,,IH>AE,39,107
+random → ablaut,random,ablaut,,love,saying,meet,met,,IY>EH,109,77
+random → ablaut,random,ablaut,,broken,us,take,took,,EY>UH,356,373
+random → ablaut,random,ablaut,,ladies,development,come,came,,AH>EY,272,760
+random → ablaut,random,ablaut,,river,knew,give,gave,,IH>EY,9,1
+random → ablaut,random,ablaut,,wild,forest,come,came,,AH>EY,229,359
+random → ablaut,random,ablaut,,evidence,has,find,found,,AY>AW,2,0
+random → ablaut,random,ablaut,,wild,forest,see,saw,,IY>AO,533,375
+random → ablaut,random,ablaut,,scheme,such,hold,held,,OW>EH,37,2
+random → ablaut,random,ablaut,,rushed,de,take,took,,EY>UH,125,84
+random → ablaut,random,ablaut,,position,honest,find,found,,AY>AW,1,2
+random → ablaut,random,ablaut,,glance,yourself,find,found,,AY>AW,13,14
+random → ablaut,random,ablaut,,mother,himself,lead,led,,IY>EH,126,127
+random → ablaut,random,ablaut,,am,eight,hold,held,,OW>EH,504,135
+random → ablaut,random,ablaut,,ocean,lived,come,came,,AH>EY,146,246
+random → ablaut,random,ablaut,,about,along,lead,led,,IY>EH,143,77
+random → ablaut,random,ablaut,,wild,forest,get,got,,IH>AA,456,343
+random → ablaut,random,ablaut,,over,avoid,lead,led,,IY>EH,4,18
+random → ablaut,random,ablaut,,surprised,hearts,run,ran,,AH>AE,22,57
+random → ablaut,random,ablaut,,pearl,stay,come,came,,AH>EY,22,118
+random → ablaut,random,ablaut,,ladies,development,run,ran,,AH>AE,78,72
+random → ablaut,random,ablaut,,judgment,still,give,gave,,IH>EY,4,49
+random → ablaut,random,ablaut,,judgment,still,see,saw,,IY>AO,7,17
+random → ablaut,random,ablaut,,afterwards,remember,give,gave,,IH>EY,16,16
+random → ablaut,random,ablaut,,can't,speaking,speak,spoke,,IY>OW,80,10
+random → ablaut,random,ablaut,,means,help,give,gave,,IH>EY,25,40
+random → ablaut,random,ablaut,,avoid,worked,meet,met,,IY>EH,2,0
+random → ablaut,random,ablaut,,rushed,wait,hold,held,,OW>EH,51,64
+random → ablaut,random,ablaut,,building,like,find,found,,AY>AW,8,4
+random → ablaut,random,ablaut,,girls,thinking,hold,held,,OW>EH,212,128
+random → ablaut,random,ablaut,,instead,country,meet,met,,IY>EH,375,106
+random → ablaut,random,ablaut,,also,appeared,see,saw,,IY>AO,1147,1104
+random → ablaut,random,ablaut,,excellent,business,speak,spoke,,IY>OW,96,117
+random → ablaut,random,ablaut,,also,appeared,hold,held,,OW>EH,236,267
+random → ablaut,random,ablaut,,pearl,stay,take,took,,EY>UH,160,423
+random → ablaut,random,ablaut,,trees,speaking,give,gave,,IH>EY,3,2
+random → ablaut,random,ablaut,,princess,words,speak,spoke,,IY>OW,180,32
+random → ablaut,random,ablaut,,conduct,ill,find,found,,AY>AW,163,55
+random → ablaut,random,ablaut,,surprised,hearts,sit,sat,,IH>AE,5,8
+random → ablaut,random,ablaut,,down,determined,give,gave,,IH>EY,32,5
+random → ablaut,random,ablaut,,dream,knew,hold,held,,OW>EH,5,5
+random → ablaut,random,ablaut,,am,eight,sit,sat,,IH>AE,183,132
+random → ablaut,random,ablaut,,marie,can't,hold,held,,OW>EH,4,2
+random → ablaut,random,ablaut,,worthy,wouldn't,find,found,,AY>AW,0,0
+random → ablaut,random,ablaut,,yet,off,sit,sat,,IH>AE,413,165
+random → ablaut,random,ablaut,,broken,us,meet,met,,IY>EH,144,109
+random → ablaut,random,ablaut,,got,wonderful,come,came,,AH>EY,489,448
+random → ablaut,random,ablaut,,sea,everywhere,come,came,,AH>EY,381,710
+random → ablaut,random,ablaut,,means,help,hold,held,,OW>EH,4,2
+random → ablaut,random,ablaut,,girls,thinking,find,found,,AY>AW,33,17
+random → ablaut,random,ablaut,,lake,heard,give,gave,,IH>EY,81,46
+random → ablaut,random,ablaut,,lake,heard,take,took,,EY>UH,51,173
+random → ablaut,random,ablaut,,war,waste,find,found,,AY>AW,146,24
+random → ablaut,random,ablaut,,all,back,get,got,,IH>AA,18,18
+random → ablaut,random,ablaut,,evil,large,run,ran,,AH>AE,4,2
+random → ablaut,random,ablaut,,say,sharp,hold,held,,OW>EH,360,62
+random → ablaut,random,ablaut,,everybody,founded,meet,met,,IY>EH,118,83
+random → ablaut,random,ablaut,,sun,room,find,found,,AY>AW,158,27
+random → ablaut,random,ablaut,,six,poyser,speak,spoke,,IY>OW,97,8
+random → ablaut,random,ablaut,,wouldn't,in,hold,held,,OW>EH,53,2
+random → ablaut,random,ablaut,,about,along,take,took,,EY>UH,72,323
+random → ablaut,random,ablaut,,island,stop,give,gave,,IH>EY,10,1
+random → ablaut,random,ablaut,,about,along,speak,spoke,,IY>OW,153,47
+random → ablaut,random,ablaut,,rest,matter,run,ran,,AH>AE,25,2
+random → ablaut,random,ablaut,,yet,off,give,gave,,IH>EY,105,430
+random → ablaut,random,ablaut,,fire,stop,give,gave,,IH>EY,23,4
+random → ablaut,random,ablaut,,broken,us,run,ran,,AH>AE,414,380
+random → ablaut,random,ablaut,,third,field,lead,led,,IY>EH,131,192
+random → ablaut,random,ablaut,,third,field,come,came,,AH>EY,4,18
+random → ablaut,random,ablaut,,existence,extent,meet,met,,IY>EH,0,1
+random → ablaut,random,ablaut,,lived,hall,come,came,,AH>EY,181,327
+random → ablaut,random,ablaut,,judge,enter,see,saw,,IY>AO,688,342
+random → ablaut,random,ablaut,,indeed,greatest,get,got,,IH>AA,38,2
+random → ablaut,random,ablaut,,building,like,come,came,,AH>EY,203,340
+random → ablaut,random,ablaut,,rushed,wait,get,got,,IH>AA,106,177
+random → ablaut,random,ablaut,,instead,country,hold,held,,OW>EH,636,152
+random → ablaut,random,ablaut,,shadows,understand,give,gave,,IH>EY,21,3
+random → ablaut,random,ablaut,,war,waste,sit,sat,,IH>AE,32,6
+random → ablaut,random,ablaut,,true,lives,hold,held,,OW>EH,20,7
+random → ablaut,random,ablaut,,speech,discipline,hold,held,,OW>EH,4,1
+random → ablaut,random,ablaut,,manner,why,sit,sat,,IH>AE,36,49
+random → ablaut,random,ablaut,,building,like,sit,sat,,IH>AE,0,0
+random → ablaut,random,ablaut,,grew,foot,sit,sat,,IH>AE,14,6
+random → ablaut,random,ablaut,,society,low,get,got,,IH>AA,65,167
+random → ablaut,random,ablaut,,altogether,duties,give,gave,,IH>EY,104,6
+random → ablaut,random,ablaut,,afterwards,remember,find,found,,AY>AW,13,1
+random → ablaut,random,ablaut,,pair,shall,see,saw,,IY>AO,13,60
+random → ablaut,random,ablaut,,garden,read,run,ran,,AH>AE,31,0
+random → ablaut,random,ablaut,,president,raft,give,gave,,IH>EY,0,1
+random → ablaut,random,ablaut,,happen,heavy,see,saw,,IY>AO,473,308
+random → ablaut,random,ablaut,,conduct,ill,come,came,,AH>EY,170,174
+random → ablaut,random,ablaut,,forms,place,hold,held,,OW>EH,73,46
+random → ablaut,random,ablaut,,building,brought,get,got,,IH>AA,0,0
+random → ablaut,random,ablaut,,down,determined,sit,sat,,IH>AE,403,247
+random → ablaut,random,ablaut,,doctor,without,speak,spoke,,IY>OW,48,14
+random → ablaut,random,ablaut,,glance,yourself,get,got,,IH>AA,172,241
+random → ablaut,random,ablaut,,hand,superior,find,found,,AY>AW,450,27
+random → ablaut,random,ablaut,,conduct,ill,run,ran,,AH>AE,92,25
+random → ablaut,random,ablaut,,down,determined,meet,met,,IY>EH,140,132
+random → ablaut,random,ablaut,,garden,read,sit,sat,,IH>AE,26,24
+random → ablaut,random,ablaut,,approached,wished,find,found,,AY>AW,8,1
+random → ablaut,random,ablaut,,ladies,development,sit,sat,,IH>AE,12,6
+random → ablaut,random,ablaut,,surprised,hearts,hold,held,,OW>EH,30,36
+random → ablaut,random,ablaut,,pearl,stay,meet,met,,IY>EH,27,10
+random → ablaut,random,ablaut,,her,rodolfo,take,took,,EY>UH,57,324
+random → ablaut,random,ablaut,,indeed,greatest,come,came,,AH>EY,700,878
+random → ablaut,random,ablaut,,natural,images,come,came,,AH>EY,21,270
+random → ablaut,random,ablaut,,building,like,meet,met,,IY>EH,7,6
+random → ablaut,random,ablaut,,listened,half,see,saw,,IY>AO,58,111
+random → ablaut,random,ablaut,,judgment,still,get,got,,IH>AA,100,260
+random → ablaut,random,ablaut,,young,quietly,speak,spoke,,IY>OW,22,9
+random → ablaut,random,ablaut,,got,wonderful,lead,led,,IY>EH,432,188
+random → ablaut,random,ablaut,,cotton,mary,lead,led,,IY>EH,104,49
+random → ablaut,random,ablaut,,wide,breath,run,ran,,AH>AE,262,255
+random → ablaut,random,ablaut,,end,impossible,take,took,,EY>UH,9,235
+random → ablaut,random,ablaut,,her,rodolfo,hold,held,,OW>EH,100,70
+random → ablaut,random,ablaut,,ears,then,give,gave,,IH>EY,37,24
+random → ablaut,random,ablaut,,other,rushed,lead,led,,IY>EH,21,127
+random → ablaut,random,ablaut,,means,help,take,took,,EY>UH,9,40
+random → ablaut,random,ablaut,,hand,superior,get,got,,IH>AA,485,159
+random → ablaut,random,ablaut,,surprised,hearts,find,found,,AY>AW,1,1
+random → ablaut,random,ablaut,,her,rodolfo,get,got,,IH>AA,121,84
+random → ablaut,random,ablaut,,nine,dear,come,came,,AH>EY,50,33
+random → ablaut,random,ablaut,,also,appeared,lead,led,,IY>EH,37,72
+random → ablaut,random,ablaut,,approached,wished,speak,spoke,,IY>OW,98,279
+random → ablaut,random,ablaut,,speech,discipline,lead,led,,IY>EH,3,0
+random → ablaut,random,ablaut,,worthy,wouldn't,come,came,,AH>EY,52,185
+random → ablaut,random,ablaut,,wear,trouble,speak,spoke,,IY>OW,7,1
+random → ablaut,random,ablaut,,true,lives,find,found,,AY>AW,47,3
+random → ablaut,random,ablaut,,building,brought,take,took,,EY>UH,22,325
+random → ablaut,random,ablaut,,other,rushed,give,gave,,IH>EY,24,0
+random → ablaut,random,ablaut,,seven,probably,take,took,,EY>UH,13,13
+random → ablaut,random,ablaut,,ocean,lived,lead,led,,IY>EH,0,1
+random → ablaut,random,ablaut,,yet,off,take,took,,EY>UH,44,233
+random → ablaut,random,ablaut,,recognition,business,take,took,,EY>UH,164,598
+random → ablaut,random,ablaut,,ladies,development,see,saw,,IY>AO,333,213
+random → ablaut,random,ablaut,,aware,wonder,get,got,,IH>AA,38,276
+random → ablaut,random,ablaut,,particularly,steady,give,gave,,IH>EY,1,1
+random → ablaut,random,ablaut,,ocean,lived,give,gave,,IH>EY,1,0
+random → ablaut,random,ablaut,,garden,read,give,gave,,IH>EY,0,0
+random → ablaut,random,ablaut,,president,raft,speak,spoke,,IY>OW,30,48
+random → ablaut,random,ablaut,,ground,fortune,run,ran,,AH>AE,341,383
+random → ablaut,random,ablaut,,position,honest,speak,spoke,,IY>OW,19,2
+random → ablaut,random,ablaut,,wide,breath,hold,held,,OW>EH,210,47
+random → ablaut,random,ablaut,,rest,matter,sit,sat,,IH>AE,14,2
+random → ablaut,random,ablaut,,natural,images,give,gave,,IH>EY,5,1
+random → ablaut,random,ablaut,,island,stop,lead,led,,IY>EH,85,75
+random → ablaut,random,ablaut,,dream,knew,find,found,,AY>AW,1,0
+random → ablaut,random,ablaut,,ladies,development,speak,spoke,,IY>OW,55,7
+random → ablaut,random,ablaut,,aware,wonder,lead,led,,IY>EH,44,171
+random → ablaut,random,ablaut,,approached,wished,run,ran,,AH>AE,11,6
+random → ablaut,random,ablaut,,down,determined,hold,held,,OW>EH,469,158
+random → ablaut,random,ablaut,,trees,speaking,see,saw,,IY>AO,258,144
+random → ablaut,random,ablaut,,say,sharp,take,took,,EY>UH,22,8
+random → ablaut,random,ablaut,,end,impossible,give,gave,,IH>EY,116,90
+random → ablaut,random,ablaut,,existence,extent,give,gave,,IH>EY,1,0
+random → ablaut,random,ablaut,,shadows,understand,hold,held,,OW>EH,45,12
+random → ablaut,random,ablaut,,happy,seem,run,ran,,AH>AE,116,52
+random → ablaut,random,ablaut,,avoid,worked,find,found,,AY>AW,0,1
+random → ablaut,random,ablaut,,sea,everywhere,lead,led,,IY>EH,68,79
+random → ablaut,random,ablaut,,island,stop,get,got,,IH>AA,22,3
+random → ablaut,random,ablaut,,ladies,development,take,took,,EY>UH,6,1
+random → ablaut,random,ablaut,,position,honest,take,took,,EY>UH,96,730
+random → ablaut,random,ablaut,,wide,breath,give,gave,,IH>EY,15,25
+random → ablaut,random,ablaut,,sin,loss,meet,met,,IY>EH,302,720
+random → ablaut,random,ablaut,,indeed,greatest,give,gave,,IH>EY,123,30
+random → ablaut,random,ablaut,,scheme,such,sit,sat,,IH>AE,3,2
+random → ablaut,random,ablaut,,conduct,ill,meet,met,,IY>EH,125,66
+random → ablaut,random,ablaut,,means,help,lead,led,,IY>EH,48,94
+random → ablaut,random,ablaut,,period,room,see,saw,,IY>AO,80,46
+random → ablaut,random,ablaut,,mother,himself,meet,met,,IY>EH,239,127
+random → ablaut,random,ablaut,,judgment,still,speak,spoke,,IY>OW,7,43
+random → ablaut,random,ablaut,,conduct,ill,hold,held,,OW>EH,38,29
+random → ablaut,random,ablaut,,young,quietly,hold,held,,OW>EH,66,66
+random → ablaut,random,ablaut,,account,sir,hold,held,,OW>EH,369,65
+random → ablaut,random,ablaut,,wouldn't,in,lead,led,,IY>EH,182,29
+random → ablaut,random,ablaut,,down,determined,get,got,,IH>AA,613,471
+random → ablaut,random,ablaut,,rushed,wait,give,gave,,IH>EY,0,0
+random → ablaut,random,ablaut,,river,knew,get,got,,IH>AA,84,391
+random → ablaut,random,ablaut,,manner,terrible,get,got,,IH>AA,214,154
+random → ablaut,random,ablaut,,o,experience,get,got,,IH>AA,539,336
+random → ablaut,random,ablaut,,charge,caused,get,got,,IH>AA,6,0
+random → ablaut,random,ablaut,,society,low,find,found,,AY>AW,30,2
+random → ablaut,random,ablaut,,rushed,de,run,ran,,AH>AE,351,318
+random → ablaut,random,ablaut,,between,number,meet,met,,IY>EH,25,45
+random → ablaut,random,ablaut,,president,raft,get,got,,IH>AA,0,35
+random → ablaut,random,ablaut,,happy,seem,come,came,,AH>EY,59,103
+random → ablaut,random,ablaut,,rushed,de,hold,held,,OW>EH,191,57
+random → ablaut,random,ablaut,,afterwards,remember,sit,sat,,IH>AE,176,49
+random → ablaut,random,ablaut,,all,back,meet,met,,IY>EH,1,1
+random → ablaut,random,ablaut,,grew,foot,lead,led,,IY>EH,273,60
+random → ablaut,random,ablaut,,war,waste,meet,met,,IY>EH,26,9
+random → ablaut,random,ablaut,,sin,pleasure,sit,sat,,IH>AE,464,58
+random → ablaut,random,ablaut,,nine,dear,find,found,,AY>AW,387,24
+random → ablaut,random,ablaut,,down,determined,speak,spoke,,IY>OW,152,79
+random → ablaut,random,ablaut,,ask,carriage,run,ran,,AH>AE,76,6
+random → ablaut,random,ablaut,,dream,knew,speak,spoke,,IY>OW,0,1
+random → ablaut,random,ablaut,,jailer,voice,find,found,,AY>AW,30,1
+random → ablaut,random,ablaut,,side,especially,run,ran,,AH>AE,248,35
+random → ablaut,random,ablaut,,president,raft,hold,held,,OW>EH,27,26
+random → ablaut,random,ablaut,,trees,speaking,hold,held,,OW>EH,13,8
+random → ablaut,random,ablaut,,fond,myself,hold,held,,OW>EH,56,8
+random → ablaut,random,ablaut,,avoid,worked,take,took,,EY>UH,1,17
+random → ablaut,random,ablaut,,sun,room,speak,spoke,,IY>OW,118,58
+random → ablaut,random,ablaut,,ears,then,take,took,,EY>UH,68,230
+random → ablaut,random,ablaut,,both,excellent,sit,sat,,IH>AE,70,8
+random → ablaut,random,ablaut,,wide,breath,get,got,,IH>AA,96,48
+random → ablaut,random,ablaut,,also,appeared,sit,sat,,IH>AE,177,137
+random → ablaut,random,ablaut,,stop,themselves,take,took,,EY>UH,663,670
+random → ablaut,random,ablaut,,building,brought,lead,led,,IY>EH,10,132
+random → ablaut,random,ablaut,,about,along,run,ran,,AH>AE,55,20
+random → ablaut,random,ablaut,,true,lives,speak,spoke,,IY>OW,260,72
+random → ablaut,random,ablaut,,end,impossible,get,got,,IH>AA,87,68
+random → ablaut,random,ablaut,,altogether,duties,come,came,,AH>EY,94,29
+random → ablaut,random,ablaut,,spread,still,hold,held,,OW>EH,30,19
+random → ablaut,random,ablaut,,speech,discipline,take,took,,EY>UH,51,301
+random → ablaut,random,ablaut,,six,poyser,come,came,,AH>EY,223,279
+random → ablaut,random,ablaut,,got,wonderful,sit,sat,,IH>AE,1072,504
+random → ablaut,random,ablaut,,jailer,voice,meet,met,,IY>EH,44,13
+random → ablaut,random,ablaut,,evidence,has,run,ran,,AH>AE,2,0
+random → ablaut,random,ablaut,,plant,interest,meet,met,,IY>EH,291,160
+random → ablaut,random,ablaut,,evil,large,speak,spoke,,IY>OW,109,168
+random → ablaut,random,ablaut,,evil,large,find,found,,AY>AW,9,0
+random → ablaut,random,ablaut,,instead,country,take,took,,EY>UH,43,50
+random → ablaut,random,ablaut,,manner,why,see,saw,,IY>AO,36,43
+random → ablaut,random,ablaut,,third,field,hold,held,,OW>EH,43,28
+random → ablaut,random,ablaut,,happy,seem,find,found,,AY>AW,18,5
+random → ablaut,random,ablaut,,dream,knew,see,saw,,IY>AO,9,63
+random → ablaut,random,ablaut,,ask,carriage,lead,led,,IY>EH,345,97
+random → ablaut,random,ablaut,,say,sharp,come,came,,AH>EY,568,621
+random → ablaut,random,ablaut,,term,flowers,lead,led,,IY>EH,63,49
+random → ablaut,random,ablaut,,conduct,ill,give,gave,,IH>EY,9,0
+random → ablaut,random,ablaut,,sun,room,give,gave,,IH>EY,1,1
+random → ablaut,random,ablaut,,rest,matter,meet,met,,IY>EH,4,10
+random → ablaut,random,ablaut,,sorrow,impressions,find,found,,AY>AW,158,0
+random → ablaut,random,ablaut,,ground,fortune,lead,led,,IY>EH,367,178
+random → ablaut,random,ablaut,,service,clear,come,came,,AH>EY,0,3
+random → ablaut,random,ablaut,,society,low,run,ran,,AH>AE,83,43
+random → ablaut,random,ablaut,,both,excellent,meet,met,,IY>EH,103,2
+random → ablaut,random,ablaut,,love,saying,give,gave,,IH>EY,57,2
+random → ablaut,random,ablaut,,ears,then,lead,led,,IY>EH,1,1
+random → ablaut,random,ablaut,,uncle,running,find,found,,AY>AW,13,4
+random → ablaut,random,ablaut,,fond,myself,lead,led,,IY>EH,154,20
+random → ablaut,random,ablaut,,excellent,business,lead,led,,IY>EH,50,114
+random → ablaut,random,ablaut,,sea,everywhere,take,took,,EY>UH,251,527
+random → ablaut,random,ablaut,,speech,discipline,meet,met,,IY>EH,2,1
+random → ablaut,random,ablaut,,speech,discipline,get,got,,IH>AA,43,46
+random → ablaut,random,ablaut,,pearl,stay,see,saw,,IY>AO,281,366
+random → ablaut,random,ablaut,,sin,pleasure,give,gave,,IH>EY,15,0
+random → ablaut,random,ablaut,,lived,hall,find,found,,AY>AW,28,60
+random → ablaut,random,ablaut,,building,brought,find,found,,AY>AW,1,2
+random → ablaut,random,ablaut,,love,saying,run,ran,,AH>AE,12,4
+random → ablaut,random,ablaut,,president,raft,see,saw,,IY>AO,157,85
+random → ablaut,random,ablaut,,river,knew,find,found,,AY>AW,11,19
+random → ablaut,random,ablaut,,over,avoid,take,took,,EY>UH,37,183
+random → ablaut,random,ablaut,,rushed,wait,meet,met,,IY>EH,7,29
+random → ablaut,random,ablaut,,glance,yourself,take,took,,EY>UH,13,398
+random → ablaut,random,ablaut,,listened,half,come,came,,AH>EY,203,364
+random → ablaut,random,ablaut,,war,showed,lead,led,,IY>EH,2,43
+random → ablaut,random,ablaut,,young,quietly,lead,led,,IY>EH,25,51
+random → ablaut,random,ablaut,,everybody,founded,get,got,,IH>AA,32,9
+random → ablaut,random,ablaut,,dream,knew,give,gave,,IH>EY,7,0
+random → ablaut,random,ablaut,,approached,wished,take,took,,EY>UH,136,552
+random → ablaut,random,ablaut,,charge,caused,speak,spoke,,IY>OW,1,0
+random → ablaut,random,ablaut,,about,along,get,got,,IH>AA,531,519
+random → ablaut,random,ablaut,,happen,heavy,come,came,,AH>EY,82,4
+random → ablaut,random,ablaut,,particularly,steady,hold,held,,OW>EH,0,9
+random → ablaut,random,ablaut,,dream,knew,lead,led,,IY>EH,4,1
+random → ablaut,random,ablaut,,o,experience,hold,held,,OW>EH,525,363
+random → ablaut,random,ablaut,,generally,sweet,get,got,,IH>AA,136,281
+random → ablaut,random,ablaut,,jailer,voice,lead,led,,IY>EH,88,182
+random → ablaut,random,ablaut,,love,saying,hold,held,,OW>EH,251,130
+random → ablaut,random,ablaut,,stop,themselves,hold,held,,OW>EH,63,21
+random → ablaut,random,ablaut,,young,quietly,run,ran,,AH>AE,149,228
+random → ablaut,random,ablaut,,indeed,greatest,hold,held,,OW>EH,311,38
+random → ablaut,random,ablaut,,service,clear,sit,sat,,IH>AE,152,260
+random → ablaut,random,ablaut,,judge,enter,come,came,,AH>EY,1,11
+random → ablaut,random,ablaut,,love,saying,come,came,,AH>EY,0,2
+random → ablaut,random,ablaut,,power,progress,lead,led,,IY>EH,68,34
+random → ablaut,random,ablaut,,ask,carriage,meet,met,,IY>EH,327,184
+random → ablaut,random,ablaut,,ocean,lived,speak,spoke,,IY>OW,43,38
+random → ablaut,random,ablaut,,glance,yourself,come,came,,AH>EY,205,600
+random → ablaut,random,ablaut,,approached,wished,give,gave,,IH>EY,2,0
+random → ablaut,random,ablaut,,side,especially,speak,spoke,,IY>OW,61,55
+random → ablaut,random,ablaut,,wouldn't,in,speak,spoke,,IY>OW,793,398
+random → ablaut,random,ablaut,,true,lives,get,got,,IH>AA,30,3
+random → ablaut,random,ablaut,,power,course,speak,spoke,,IY>OW,14,9
+random → ablaut,random,ablaut,,jailer,voice,sit,sat,,IH>AE,99,47
+random → ablaut,random,ablaut,,set,next,find,found,,AY>AW,65,2
+random → ablaut,random,ablaut,,term,flowers,hold,held,,OW>EH,63,64
+random → ablaut,random,ablaut,,particularly,steady,sit,sat,,IH>AE,7,9
+random → ablaut,random,ablaut,,river,knew,run,ran,,AH>AE,68,104
+random → ablaut,random,ablaut,,am,eight,give,gave,,IH>EY,20,0
+random → ablaut,random,ablaut,,approached,wished,come,came,,AH>EY,58,152
+random → ablaut,random,ablaut,,evil,large,meet,met,,IY>EH,33,1
+random → ablaut,random,ablaut,,period,room,come,came,,AH>EY,174,650
+random → ablaut,random,ablaut,,any,meeting,lead,led,,IY>EH,66,99
+random → ablaut,random,ablaut,,recognition,business,come,came,,AH>EY,433,718
+random → ablaut,random,ablaut,,evil,large,sit,sat,,IH>AE,14,0
+random → ablaut,random,ablaut,,speech,discipline,speak,spoke,,IY>OW,174,153
+random → ablaut,random,ablaut,,they,sight,speak,spoke,,IY>OW,33,25
+random → ablaut,random,ablaut,,o,experience,come,came,,AH>EY,10,51
+random → ablaut,random,ablaut,,aware,wonder,see,saw,,IY>AO,194,187
+random → ablaut,random,ablaut,,instead,country,lead,led,,IY>EH,713,409
+random → ablaut,random,ablaut,,conduct,ill,speak,spoke,,IY>OW,443,216
+random → ablaut,random,ablaut,,set,next,hold,held,,OW>EH,466,38
+random → ablaut,random,ablaut,,can't,speaking,meet,met,,IY>EH,195,136
+random → ablaut,random,ablaut,,nine,dear,give,gave,,IH>EY,0,0
+random → ablaut,random,ablaut,,evil,large,hold,held,,OW>EH,191,12
+random → ablaut,random,ablaut,,everybody,founded,give,gave,,IH>EY,303,9
+random → ablaut,random,ablaut,,nine,dear,see,saw,,IY>AO,484,439
+random → ablaut,random,ablaut,,doctor,without,sit,sat,,IH>AE,22,7
+random → ablaut,random,ablaut,,say,sharp,find,found,,AY>AW,43,0
+random → ablaut,random,ablaut,,everybody,founded,speak,spoke,,IY>OW,5,3
+random → ablaut,random,ablaut,,indeed,greatest,take,took,,EY>UH,42,58
+random → ablaut,random,ablaut,,end,impossible,lead,led,,IY>EH,334,362
+random → ablaut,random,ablaut,,avoid,worked,give,gave,,IH>EY,51,14
+random → ablaut,random,ablaut,,power,progress,come,came,,AH>EY,84,290
+random → ablaut,random,ablaut,,means,help,get,got,,IH>AA,3,0
+random → ablaut,random,ablaut,,any,meeting,find,found,,AY>AW,17,2
+random → ablaut,random,ablaut,,ears,then,see,saw,,IY>AO,174,135
+random → ablaut,random,ablaut,,ladies,development,hold,held,,OW>EH,25,9
+random → ablaut,random,ablaut,,wouldn't,in,see,saw,,IY>AO,506,388
+random → ablaut,random,ablaut,,trees,speaking,sit,sat,,IH>AE,11,5
+random → ablaut,random,ablaut,,plant,interest,find,found,,AY>AW,176,27
+random → ablaut,random,ablaut,,altogether,duties,hold,held,,OW>EH,887,299
+random → ablaut,random,ablaut,,third,field,take,took,,EY>UH,19,71
+random → ablaut,random,ablaut,,fond,myself,speak,spoke,,IY>OW,7,9
+random → ablaut,random,ablaut,,princess,words,find,found,,AY>AW,85,6
+random → ablaut,random,ablaut,,account,sir,speak,spoke,,IY>OW,232,67
+random → ablaut,random,ablaut,,rushed,de,speak,spoke,,IY>OW,403,142
+random → ablaut,random,ablaut,,another,force,find,found,,AY>AW,46,16
+random → ablaut,random,ablaut,,power,progress,see,saw,,IY>AO,268,257
+random → ablaut,random,ablaut,,conduct,ill,take,took,,EY>UH,510,715
+random → ablaut,random,ablaut,,worthy,wouldn't,get,got,,IH>AA,7,14
+random → ablaut,random,ablaut,,everybody,founded,take,took,,EY>UH,6,1
+random → ablaut,random,ablaut,,say,sharp,run,ran,,AH>AE,144,64
+random → ablaut,random,ablaut,,account,sir,lead,led,,IY>EH,112,84
+random → ablaut,random,ablaut,,generally,sweet,speak,spoke,,IY>OW,2,15
+random → ablaut,random,ablaut,,side,especially,take,took,,EY>UH,14,83
+random → ablaut,random,ablaut,,evidence,has,hold,held,,OW>EH,3,1
+random → ablaut,random,ablaut,,bright,squire,take,took,,EY>UH,19,75
+random → ablaut,random,ablaut,,natural,images,see,saw,,IY>AO,736,350
+random → ablaut,random,ablaut,,true,lives,meet,met,,IY>EH,4,2
+random → ablaut,random,ablaut,,listened,half,sit,sat,,IH>AE,29,5
+random → ablaut,random,ablaut,,shadows,understand,take,took,,EY>UH,65,304
+random → ablaut,random,ablaut,,grew,foot,hold,held,,OW>EH,77,38
+random → ablaut,random,ablaut,,marie,can't,sit,sat,,IH>AE,2,1
+random → ablaut,random,ablaut,,service,clear,run,ran,,AH>AE,42,6
+random → ablaut,random,ablaut,,war,showed,get,got,,IH>AA,32,109
+random → ablaut,random,ablaut,,afterwards,remember,get,got,,IH>AA,117,320
+random → ablaut,random,ablaut,,altogether,duties,speak,spoke,,IY>OW,184,174
+random → ablaut,random,ablaut,,ask,carriage,speak,spoke,,IY>OW,350,269
+random → ablaut,random,ablaut,,young,quietly,give,gave,,IH>EY,13,2
+random → ablaut,random,ablaut,,side,especially,sit,sat,,IH>AE,318,113
+random → ablaut,random,ablaut,,all,back,speak,spoke,,IY>OW,91,126
+random → ablaut,random,ablaut,,stop,themselves,meet,met,,IY>EH,127,30
+random → ablaut,random,ablaut,,lived,hall,meet,met,,IY>EH,552,583
+random → ablaut,random,ablaut,,shadows,understand,meet,met,,IY>EH,2,1
+random → ablaut,random,ablaut,,other,rushed,come,came,,AH>EY,11,10
+random → ablaut,random,ablaut,,spread,still,run,ran,,AH>AE,174,131
+random → ablaut,random,ablaut,,nine,dear,lead,led,,IY>EH,115,75
+random → ablaut,random,ablaut,,yet,off,run,ran,,AH>AE,378,406
+random → ablaut,random,ablaut,,six,poyser,meet,met,,IY>EH,106,67
+random → ablaut,random,ablaut,,mother,himself,sit,sat,,IH>AE,35,45
+random → ablaut,random,ablaut,,charge,caused,run,ran,,AH>AE,121,206
+random → ablaut,random,ablaut,,manner,terrible,sit,sat,,IH>AE,130,59
+random → ablaut,random,ablaut,,spread,still,meet,met,,IY>EH,99,111
+random → ablaut,random,ablaut,,happy,seem,see,saw,,IY>AO,99,107
+random → ablaut,random,ablaut,,cotton,mary,meet,met,,IY>EH,106,33

@@ -1,0 +1,19 @@
+{
+  "dataset": "librispeech-test-clean",
+  "min_tokens": 5,
+  "n_types": 1292,
+  "seed": 42,
+  "n_trials": 1000,
+  "ablaut_pairs": 12,
+  "false_friend_pairs": 8,
+  "embeddings": "outputs/model_embeddings/librispeech-test-clean/w2v2_8/ffff_32/word_broad_10frames_fixedlen25/librispeech-test-clean.npy",
+  "embeddings_sha256": "4dbb56ce4f57580fbd95726a7eb9874530ec84a2811eb87239d7416e28f74db1",
+  "probe_best_checkpoint": "outputs/models/librispeech-test-clean/w2v2_8/ffff_32/word_broad_10frames_fixedlen25/checkpoint-5200",
+  "raw_hidden_states": true,
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "spacy": "3.8.16",
+    "lemminflect": "0.2.3"
+  }
+}
