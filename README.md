@@ -21,9 +21,7 @@ One command downloads LibriSpeech and the alignments, extracts the hidden states
 python scripts/run_pipeline.py --split train-clean-100 --layers 8 --hot-dir F:/morph2vec_hot
 ```
 
-About 8–9 h and about 115 GB of disk for one layer; options are in §6 of Project_Feasibility.md.
-
-**On Alliance Canada clusters** (Linux, SLURM), use the scripts in [`alliance/`](alliance/README.md): environment setup, offline prefetching, a smoke test, and a job chain for all 12 layers. Quick result tables:
+About 8–9 h and about 115 GB of disk for one layer; options are in §6 of Project_Feasibility.md. Quick result tables:
 
 ```powershell
 python scripts/summarize_analogy_results.py --dataset librispeech-train-clean-100 --layer 8
@@ -59,11 +57,7 @@ python scripts/feasibility/build_notebook.py --execute     # rebuild + run the n
 
 `scripts/layers/compare_layers.py` runs the past-tense analysis of the feasibility notebook (Part 4) on every wav2vec2-base layer. It uses the notebook's own code: Figure 6's [t] / [d] / [ɪd] grid, and Figure 7's regular vs. irregular past against plural -s, 3sg -s and the random-pair control.
 
-It needs the analogy results of the layers: `outputs/analogy/runs*/…/w2v2_<layer>/…/experiment_results.csv`, plus `outputs/analogy/inputs/`. The full 12-layer run on Alliance produces them (`alliance/README.md`). To work on a laptop, copy them over:
-
-```bash
-rsync -avh --exclude 'partial_results/' <user>@fir.alliancecan.ca:/scratch/<user>/morph2vec/outputs/analogy/ outputs/analogy/
-```
+It needs the analogy results of the layers: `outputs/analogy/runs*/…/w2v2_<layer>/…/experiment_results.csv`, plus `outputs/analogy/inputs/`. Produce them with `scripts/run_pipeline.py --layers 0-11`.
 
 Then open **`notebooks/layers/past_tense_layers.ipynb`** and run it top to bottom; it takes about a minute, CPU only. Each step has a description: the data checks, a sanity check of our layer 8 against the feasibility run, the main figure, the best layer, the [t]/[d]/[ɪd] transfer, and the verbs that fail. The same analysis also runs without Jupyter: `python scripts/layers/compare_layers.py`.
 
