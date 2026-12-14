@@ -11,6 +11,7 @@ out
 outputs/*
 !outputs/feasibility
 !outputs/feasibility/**
+!tested_unreported_results/**
 .snakemake
 *.log
 *.pkl
@@ -27,3 +28,6 @@ outputs/*
 
 # guides
 feasibility_demo_plan.md
+
+# large local data/output folders (macOS .nosync = not synced to iCloud)
+*.nosync/

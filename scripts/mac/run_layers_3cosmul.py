@@ -1,7 +1,7 @@
 """
 3CosMul analogies on raw wav2vec2 hidden states ("Wav2Vec" / runs_id), one layer at a time, on a Mac.
 
-The Mac counterpart of `M2V_ANALOGY_METHOD=3cosmul bash alliance/submit_all.sh --from layers`
+The Mac counterpart of `scripts/run_pipeline.py --stage analogy --analogy-method 3cosmul`
 for the raw model only (the word probes are trained on the cluster). For each layer it
 
     1. extracts the frame-level hidden states on MPS, running the transformer only up to that
@@ -29,9 +29,16 @@ here first (~2.3 GB per layer on train-clean-100):
 
     caffeinate -i python scripts/mac/run_layers_3cosmul.py --probe --layers 6-8 --experiments comparison
 
+--method 3cosadd scores with 3CosAdd instead, --standardize z-scores every dimension over all word
+tokens first, and --fast uses the faster scoring (same results up to rounding). The results go to
+their own folders, e.g. runs_id_3cosmul_std/ or runs_3cosadd_std/; plain --method 3cosadd goes to
+runs_id_3cosadd_mac/ so the cluster's runs_id/ is never overwritten:
+
+    caffeinate -i python scripts/mac/run_layers_3cosmul.py --pooled --method 3cosadd --standardize --fast --layers 6-8
+
 Needs the split preprocessed and the analogy inputs in place:
 
-    python scripts/run_pipeline.py --split train-clean-100 --stage fetch,download,preprocess
+    python scripts/run_pipeline.py --split train-clean-100 --stage download,preprocess
 
 Run from the repo root in the morph2vec env, e.g. for layer 8 and the experiments that
 compare_layers.py reads:
@@ -79,20 +86,29 @@ def pooled_path(paths: P.Paths, split: str, layer: int) -> Path:
     return Path("outputs/pooled_states") / paths.dataset(split) / f"w2v2_{layer}.npy"
 
 
-def result_dir(paths: P.Paths, split: str, layer: int, probe: str | None) -> Path:
+def run_tag(method: str, standardize: bool) -> str:
+    """The suffix of the results folder: runs_id_<tag>/ (never the cluster's plain runs_id/)."""
+    tag = method + ("_std" if standardize else "")
+    return "3cosadd_mac" if tag == "3cosadd" else tag
+
+
+def result_dir(paths: P.Paths, split: str, layer: int, probe: str | None, tag: str = METHOD) -> Path:
     if probe:
-        return paths.analogy_run(split, split, layer, probe, METHOD)
-    return paths.analogy_run_id(split, layer, METHOD)
+        return paths.analogy_run(split, split, layer, probe, tag)
+    return paths.analogy_run_id(split, layer, tag)
 
 
 def analogy(paths: P.Paths, split: str, layer: int, device: str, experiments: list[str] | None,
-            pooled: bool = False, probe: str | None = None):
-    outdir = result_dir(paths, split, layer, probe)
+            pooled: bool = False, probe: str | None = None, method: str = METHOD,
+            standardize: bool = False, fast: bool = False):
+    tag = run_tag(method, standardize)
+    outdir = result_dir(paths, split, layer, probe, tag)
     embeddings = str(paths.embeddings(split, split, layer, probe)) if probe else "ID"
-    params = P.analogy_parameters(paths, split, outdir, paths.hidden_states(split, layer), embeddings, METHOD)
+    params = P.analogy_parameters(paths, split, outdir, paths.hidden_states(split, layer), embeddings, method)
     params.update(device=device, experiments_subset=experiments,
-                  pooled_states_path=str(pooled_path(paths, split, layer)) if pooled else None)
-    P.run_stage(f"analogy [{METHOD}] {paths.base_model(layer)} {probe or 'identity'} on {split}",
+                  pooled_states_path=str(pooled_path(paths, split, layer)) if pooled else None,
+                  standardize_vectors=standardize, fast_scoring=fast)
+    P.run_stage(f"analogy [{tag}] {paths.base_model(layer)} {probe or 'identity'} on {split}",
                 outdir / "experiment_results.csv",
                 lambda: P.run_notebook("notebooks/analogy/run.ipynb", outdir / "run.ipynb", params))
     # say which experiments the results file holds (the cluster's holds all of them)
@@ -118,7 +134,7 @@ def main(args):
     if args.probe and args.pooled:
         sys.exit("--probe and --pooled cannot be combined (the probe uses its own embeddings)")
     for layer in P.parse_layers(args.layers):
-        result = result_dir(paths, args.split, layer, args.probe) / "experiment_results.csv"
+        result = result_dir(paths, args.split, layer, args.probe, run_tag(args.method, args.standardize)) / "experiment_results.csv"
         if not P.is_done(result):
             if args.probe:
                 emb = paths.embeddings(args.split, args.split, layer, args.probe)
@@ -130,7 +146,8 @@ def main(args):
                              "run scripts/mac/extract_pooled_states.py first")
             else:
                 extract(paths, args.split, layer, args.device)
-            analogy(paths, args.split, layer, args.analogy_device, experiments, args.pooled, args.probe)
+            analogy(paths, args.split, layer, args.analogy_device, experiments, args.pooled, args.probe,
+                    args.method, args.standardize, args.fast)
         else:
             P.log(f"layer {layer}: {result} already done")
         h5 = paths.hidden_states(args.split, layer)
@@ -155,6 +172,10 @@ if __name__ == "__main__":
     p.add_argument("--probe", nargs="?", const="ffff_32", default=None,
                    help="score the word probe (default config ffff_32, as on the cluster) from its "
                         "embeddings copied from the cluster, instead of the raw model")
+    p.add_argument("--method", default=METHOD, choices=P.ANALOGY_METHODS, help="analogy scoring rule")
+    p.add_argument("--standardize", action="store_true",
+                   help="z-score every dimension over all word tokens before scoring")
+    p.add_argument("--fast", action="store_true", help="faster scoring, same results up to rounding")
     p.add_argument("--keep-h5", action="store_true", help="keep each layer's hidden-state .h5")
     p.add_argument("--tmp-dir", default=str(REPO_ROOT / "outputs" / "tmp"))
     main(p.parse_args())
