@@ -186,7 +186,89 @@ def nxn_cos_sim(A, B, dim=1, eps=1e-8):
     B_l2 = torch.mul(B, B).sum(axis=dim)
     denominator = torch.max(torch.sqrt(torch.outer(A_l2, B_l2)), torch.tensor(eps))
     return torch.div(numerator, denominator)
-    
+
+
+# Analogy scoring rules for  a : a* :: b : ?   (e.g. walk : walked :: jump : ?)
+#   3cosadd  Mikolov et al. (2013), used in the paper: nearest neighbour of b + a* - a
+#   3cosmul  Levy & Goldberg (2014): cos(x, a*) * cos(x, b) / (cos(x, a) + eps),
+#            with each cosine shifted from [-1, 1] to [0, 1]
+ANALOGY_METHODS = ("3cosadd", "3cosmul")
+COSMUL_EPS = 1e-3  # Levy & Goldberg (2014)
+
+
+def analogy_distances(agg, from_base_flat_idx, from_inflected_flat_idx, to_base_flat_idx,
+                      references, method: str = "3cosadd", eps: float = COSMUL_EPS):
+    """
+    Score every reference token as the answer to  a : a* :: b : ?
+
+    `from_base_flat_idx` (a), `from_inflected_flat_idx` (a*) and `to_base_flat_idx` (b) index
+    the n sampled instances of the trial. Returns one value per reference, averaged over the
+    n instances, where LOWER IS BETTER for both methods (so the ranking code is shared):
+
+        3cosadd: cosine distance between the reference and b + a* - a
+        3cosmul: minus the 3CosMul score
+    """
+    if method == "3cosadd":
+        pair_difference = agg[from_inflected_flat_idx] - agg[from_base_flat_idx]
+        pair_base = agg[to_base_flat_idx]
+
+        pair_predicted = pair_base + pair_difference
+        pair_predicted /= torch.norm(pair_predicted, dim=1, keepdim=True)
+
+        with torch.no_grad():
+            dists = 1 - nxn_cos_sim(pair_predicted, references)
+            # mean over instances of pair
+            return dists.mean(0)
+
+    if method == "3cosmul":
+        with torch.no_grad():
+            # (cos + 1) / 2 maps the cosines to [0, 1], as in Levy & Goldberg (2014).
+            # Computed in place, one (n, N) matrix at a time, to keep GPU memory low.
+            score = nxn_cos_sim(agg[from_inflected_flat_idx], references)   # cos(x, a*)
+            score.add_(1).mul_(0.5)
+            sim_b = nxn_cos_sim(agg[to_base_flat_idx], references)          # cos(x, b)
+            score.mul_(sim_b.add_(1).mul_(0.5))
+            del sim_b
+            sim_a = nxn_cos_sim(agg[from_base_flat_idx], references)        # cos(x, a)
+            score.div_(sim_a.add_(1).mul_(0.5).add_(eps))
+            del sim_a
+            # mean over instances of pair; negate so that lower is better
+            return -score.mean(0)
+
+    raise ValueError(f"Unknown analogy method {method!r}; choose from {ANALOGY_METHODS}")
+
+
+def analogy_distances_fast(agg, agg_unit, from_base_flat_idx, from_inflected_flat_idx, to_base_flat_idx,
+                           method: str = "3cosadd", eps: float = COSMUL_EPS):
+    """
+    Same values as `analogy_distances` with references = all of `agg`, computed with less work.
+    `agg_unit` is `agg` with every row scaled to unit length (computed once per experiment).
+
+        3cosadd: mean_i (1 - cos(p_i, x)) = 1 - x_unit . mean_i(p_i / |p_i|), so the n predicted
+                 vectors are averaged first and compared with the references once (not n times).
+        3cosmul: the cosines are products with the unit-length rows; the references are not
+                 re-normalized for every trial. The score is non-linear in the cosines, so the n
+                 instances still need one comparison each.
+    Equal to `analogy_distances` up to floating-point rounding.
+    """
+    with torch.no_grad():
+        if method == "3cosadd":
+            predicted = agg[to_base_flat_idx] + agg[from_inflected_flat_idx] - agg[from_base_flat_idx]
+            predicted = predicted / torch.norm(predicted, dim=1, keepdim=True)
+            return 1 - agg_unit @ predicted.mean(0)
+
+        if method == "3cosmul":
+            score = agg_unit[from_inflected_flat_idx] @ agg_unit.T          # cos(x, a*)
+            score.add_(1).mul_(0.5)
+            sim = agg_unit[to_base_flat_idx] @ agg_unit.T                   # cos(x, b)
+            score.mul_(sim.add_(1).mul_(0.5))
+            torch.matmul(agg_unit[from_base_flat_idx], agg_unit.T, out=sim)  # cos(x, a)
+            score.div_(sim.add_(1).mul_(0.5).add_(eps))
+            del sim
+            return -score.mean(0)
+
+    raise ValueError(f"Unknown analogy method {method!r}; choose from {ANALOGY_METHODS}")
+
 
 def iter_equivalences(
         config, all_cross_instances, agg_src: np.ndarray,
@@ -330,14 +412,29 @@ def run_experiment_equiv_level(
         num_samples=100, max_num_vector_samples=250,
         seed=None,
         exclude_base_from_predictions=True,
-        include_idxs_in_predictions: Optional[dict[int, list[int]]] = None):
-    print(experiment_name)
+        include_idxs_in_predictions: Optional[dict[int, list[int]]] = None,
+        analogy_method: str = "3cosadd",
+        fast: bool = False):
+    """
+    `analogy_method` is "3cosadd" (the paper's vector offset, default) or "3cosmul";
+    see `analogy_distances`. With "3cosmul", `gt_distance` holds minus the 3CosMul score
+    (lower is better); `gt_label_rank` and `correct` mean the same for both methods.
+
+    `fast=True` scores with `analogy_distances_fast` and finds the rank of the correct word by
+    counting the references that score better, instead of sorting all of them. Same results up to
+    floating-point rounding (and the order of exact ties).
+    """
+    if analogy_method not in ANALOGY_METHODS:
+        raise ValueError(f"Unknown analogy method {analogy_method!r}; choose from {ANALOGY_METHODS}")
+    print(experiment_name, f"[{analogy_method}]")
 
     # move data to device. Compute in float32: consumer GPUs run float64 at 1/32-1/64
     # of float32 throughput, which makes 768-dim runs take days.
     agg = torch.tensor(agg, dtype=torch.float32).to(device)
     agg_src = torch.tensor(agg_src).to(device)
-    
+    if fast:
+        agg_unit = agg / torch.norm(agg, dim=1, keepdim=True).clamp_min(1e-8)
+
     results = []
     for sample in iter_equivalences(
             config, all_cross_instances, agg_src,
@@ -349,26 +446,23 @@ def run_experiment_equiv_level(
         from_base_flat_idx = sample["from_base_flat_idx"]
         to_base_flat_idx = sample["to_base_flat_idx"]
 
-        # Critical analogy logic
-        pair_difference = agg[from_inflected_flat_idx] - agg[from_base_flat_idx]
-        pair_base = agg[to_base_flat_idx]
-
-        pair_predicted = pair_base + pair_difference
-        pair_predicted /= torch.norm(pair_predicted, dim=1, keepdim=True)
-
+        # Critical analogy logic (3CosAdd or 3CosMul; lower dists = better answer)
         references, references_src = agg, agg_src
-        with torch.no_grad():
-            dists = 1 - nxn_cos_sim(pair_predicted, references)
-            # mean over instances of pair
-            dists = dists.mean(0)
+        if fast:
+            dists = analogy_distances_fast(agg, agg_unit, from_base_flat_idx, from_inflected_flat_idx,
+                                           to_base_flat_idx, method=analogy_method)
+        else:
+            dists = analogy_distances(agg, from_base_flat_idx, from_inflected_flat_idx,
+                                      to_base_flat_idx, references, method=analogy_method)
 
         if exclude_base_from_predictions:
             base_flat_idxs = torch.where(references_src[:, 0] == sample["base_to_idx"])[0]
             dists[base_flat_idxs] = torch.inf
 
-        sorted_indices = dists.argsort()
-        ranks = torch.zeros_like(sorted_indices)
-        ranks[sorted_indices] = torch.arange(len(sorted_indices)).to(sorted_indices)
+        if not fast:
+            sorted_indices = dists.argsort()
+            ranks = torch.zeros_like(sorted_indices)
+            ranks[sorted_indices] = torch.arange(len(sorted_indices)).to(sorted_indices)
 
         if include_idxs_in_predictions is not None:
             valid_label_idxs = torch.tensor(list(include_idxs_in_predictions[sample["inflected_to_idx"]])).to(device)
@@ -377,8 +471,14 @@ def run_experiment_equiv_level(
         valid_flat_idxs = torch.where(torch.isin(references_src[:, 0], valid_label_idxs))[0]
 
         # get best rank+distance result
-        gt_rank = ranks[valid_flat_idxs].min().item()
-        gt_distance = dists[valid_flat_idxs].min().item()
+        if fast:
+            gt_distance_t = dists[valid_flat_idxs].min()
+            gt_rank = (dists < gt_distance_t).sum().item()   # references that score better
+            gt_distance = gt_distance_t.item()
+            sorted_indices = dists.argmin().reshape(1)       # only the nearest is used below
+        else:
+            gt_rank = ranks[valid_flat_idxs].min().item()
+            gt_distance = dists[valid_flat_idxs].min().item()
 
         if verbose:
             log_k = 100
@@ -387,6 +487,7 @@ def run_experiment_equiv_level(
 
         nearest_neighbor = references_src[sorted_indices[0]]
         results.append({
+            "analogy_method": analogy_method,
             "group": sample["group"],
             "from_equiv_label": sample["from_equiv_label_i"],
             "to_equiv_label": sample["to_equiv_label_i"],

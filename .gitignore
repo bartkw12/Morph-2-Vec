@@ -15,6 +15,7 @@ outputs/*
 !outputs/past_tense/**
 # raw analogy runs (large, duplicated in partial_results/), like outputs/analogy/runs
 outputs/past_tense/runs*/
+!tested_unreported_results/**
 .snakemake
 *.log
 *.pkl
@@ -76,3 +77,6 @@ outputs/false_friends/regular_endings/work/*
 /paper_reminders.md
 # response to the peer reviews: paraphrases the reviews; sent to the professor only, never committed
 /paper/response_to_reviewers.md
+
+# large local data/output folders (macOS .nosync = not synced to iCloud)
+*.nosync/
