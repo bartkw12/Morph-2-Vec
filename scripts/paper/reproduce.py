@@ -17,8 +17,10 @@ Inputs, all committed unless noted:
                                                   NOT committed (41 MB): from the results bundle. Without it, the
                                                   Word no-step baseline and three false-friend tables are taken from
                                                   the committed tables, and the numbers check says so.
+    outputs/feasibility/layers678_3cosadd_vs_3cosmul/raw_results/   Tanya's 3CosMul trials (Table 1's Mul column)
 Tables that need a GPU or the 52 GB hidden states (the Wav2Vec no-step baseline, the seed probes, last-third
-pooling) and the teammates' tables are read as committed; paper/numbers.csv marks every number's origin.
+pooling, Tanya's layer sweep and her 3CosAdd column) and Nigel's table are read as committed; paper/numbers.csv
+marks every number's origin.
 """
 
 from argparse import ArgumentParser
@@ -47,9 +49,13 @@ NUMBERS = REPO / "paper/numbers.csv"
 TOKEN_MEANS = "outputs/false_friends/regular_endings/work/word_token_means.npy"
 BUNDLE_MANIFEST = "outputs/false_friends/regular_endings/work/MANIFEST.json"
 FF_DIR = "outputs/false_friends/regular_endings"
+LAYERS_DIR = "outputs/feasibility/layers"                          # Tanya's layer sweep (layers 0-11)
+L678_DIR = "outputs/feasibility/layers678_3cosadd_vs_3cosmul"       # Tanya's 3CosAdd vs 3CosMul (layers 6-8)
+L678_COND = f"{L678_DIR}/tables/conditions.csv"
+L678_MUL = L678_COND + "#3CosMul"  # numbers.csv key for its 3CosMul rows, which route A recomputes
 TEAMMATES = {
-    "Figure 1 (layer sweep)": ("Tanya", "results/layers/layer_sweep.csv", "scripts/layers/README.md"),
-    "Table 1 (3CosAdd vs 3CosMul)": ("Tanya", "results/scoring/add_vs_mul_layer8.csv", "scripts/scoring/README.md"),
+    "Figure 1 (layer sweep)": ("Tanya", f"{LAYERS_DIR}/tables/layers_conditions.csv", "scripts/layers/README.md"),
+    "Table 1 (3CosAdd vs 3CosMul)": ("Tanya", L678_COND, "scripts/scoring/README.md"),
     "Figure 4 (vowel-change false friends)": ("Nigel", "results/false_friends/ablaut/ff_ablaut_ranks.csv",
                                               "scripts/false_friends/ablaut/README.md"),
 }
@@ -308,6 +314,38 @@ class Reproduction:
                 self.check(f"{FF_DIR}/{n}", self.ff / n, script)
         return True
 
+    # ------------------------------------------------------------------ 5b. Table 1's 3CosMul column (Tanya)
+    def scoring_mul(self, n_boot: int = 2000) -> pd.DataFrame:
+        """The 3CosMul rows of Tanya's conditions.csv (layers 6-8, both spaces), recomputed with her
+        scripts/layers/compare_layers.py from her committed per-trial results (raw_results/). Her 3CosAdd rows come
+        from the cluster layer sweep, whose per-trial files are not committed, so they are read as committed."""
+        sys.path.insert(0, str(REPO / "scripts/layers"))
+        import compare_layers as CL
+        raw = REPO / L678_DIR / "raw_results"
+        paths, results = CL.results_paths, C.RESULTS
+        CL.results_paths = lambda layer: {"Word": raw / f"word/w2v2_{layer}/experiment_results.csv.gz",
+                                          "Wav2Vec": raw / f"wav2vec/w2v2_{layer}/experiment_results.csv.gz"}
+        try:
+            pairs = CL.load_pairs()
+            cond = pd.concat([CL.layer_tables(layer, pairs, n_boot)[1] for layer in (6, 7, 8)], ignore_index=True)
+        finally:
+            CL.results_paths, C.RESULTS = paths, results  # compare_layers sets C.RESULTS; restore it
+        ref = pd.read_csv(REPO / L678_COND)
+        ref = ref[ref.method == "3CosMul"]
+        cond = cond.assign(method="3CosMul")[ref.columns.tolist()]
+        out = self.out / "layers678"
+        out.mkdir(parents=True, exist_ok=True)
+        new, committed = out / "conditions_3cosmul.csv", out / "conditions_3cosmul_committed.csv"
+        cond.to_csv(new, index=False)
+        ref.to_csv(committed, index=False)
+        ok, detail = compare(new, committed)
+        self.rebuilt[L678_MUL] = new
+        self.checks.append({"step": "compare_layers.py (3CosMul rows)", "table": L678_COND, "matches committed": ok,
+                            "detail": detail})
+        if not ok:
+            print(f"MISMATCH: {L678_COND} (3CosMul rows): {detail}")
+        return cond
+
     # ------------------------------------------------------------------ 6. paper figures and Table 2
     def figures(self) -> list[Path]:
         """make_paper_figs.py on the rebuilt tables. Run midpoint, october and no_step_word first."""
@@ -340,6 +378,7 @@ class Reproduction:
     def source(self, path: str) -> tuple[Path, str]:
         if path in self.rebuilt:
             return self.rebuilt[path], "recomputed"
+        path = path.split("#")[0]  # a part of a table (e.g. its 3CosMul rows) that was not rebuilt: the whole table
         return REPO / path, "committed table" if "/tables/" in path or path.startswith(FF_DIR) else "committed file"
 
     @staticmethod
@@ -399,39 +438,46 @@ class Reproduction:
         return pd.DataFrame(out)
 
     # ------------------------------------------------------------------ teammates' sections
+    # Table 1's rows and Figure 1's lines: Tanya's condition names (scripts/layers/compare_layers.py)
+    TABLE1_ROWS = {"regular": "past regular (auto-class regular only)",
+                   "irregular": "past irregular (no modals, be, homographs)",
+                   "plural": "plural NNS regular", "3sg": "3sg VBZ regular", "random": "random pair (→ NNS / VBZ)"}
+
     def figure1(self, path: Path) -> Path:
-        """Paper Figure 1 from Tanya's layer_sweep.csv (format: scripts/layers/README.md)."""
+        """Paper Figure 1 from Tanya's layers_conditions.csv (layers 0-11 = hidden_states[L], as in our pipeline):
+        mean rank per layer with 95% item-bootstrap CIs. Her own version is
+        outputs/feasibility/layers/figures/fig_layers_conditions.png."""
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         sw = pd.read_csv(path)
-        cond = sw.condition.astype(str).str.lower()
-        sw["kind"] = np.where(cond.str.contains("irreg"), "irregular past",
-                              np.where(cond.str.contains("random"), "random pair", "regular past"))
-        fig, ax = plt.subplots(figsize=(3.25, 2.4))
-        for space, color in {"Word": "#0072B2", "Wav2Vec": "#E69F00"}.items():
-            for kind, ls in [("regular past", "-"), ("irregular past", "--"), ("random pair", ":")]:
-                s = sw[(sw.space == space) & (sw.kind == kind)].groupby("layer", as_index=False).mean(numeric_only=True)
-                if s.empty:
-                    continue
-                ax.plot(s.layer, s.mean_rank, ls=ls, color=color, lw=1, label=f"{space}, {kind}")
-                if {"ci_low", "ci_high"} <= set(s.columns) and s[["ci_low", "ci_high"]].notna().all().all():
-                    ax.fill_between(s.layer, s.ci_low, s.ci_high, color=color, alpha=0.15, lw=0)
-        ax.set(yscale="log", xlabel="Layer", ylabel="mean rank (log; lower is better)", xticks=range(1, 13))
-        ax.legend(fontsize=6, frameon=False)
+        fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.6), sharey=True)
+        styles = {"regular": ("#0072B2", "-"), "irregular": ("#D55E00", "-"), "plural": ("#009E73", "--"),
+                  "3sg": ("#CC79A7", "--"), "random": ("#999999", ":")}
+        for ax, space in zip(axes, ["Word", "Wav2Vec"]):
+            for key, cond in self.TABLE1_ROWS.items():
+                s = sw[(sw.model == space) & (sw.condition == cond)].sort_values("layer")
+                color, ls = styles[key]
+                ax.plot(s.layer, s.mean_rank, ls=ls, color=color, lw=1, marker="o", ms=2, label=key)
+                ax.fill_between(s.layer, s.mean_lo, s.mean_hi, color=color, alpha=0.15, lw=0)
+            ax.set(yscale="log", xlabel="wav2vec2-base layer", title=space, xticks=range(0, 12))
+        axes[0].set_ylabel("mean rank (log; lower is better)")
+        axes[1].legend(fontsize=6, frameon=False)
         self.fig_dir.mkdir(parents=True, exist_ok=True)
         out = self.fig_dir / "fig1_layer_sweep.png"
         fig.savefig(out, dpi=200, bbox_inches="tight")
         plt.close(fig)
         return out
 
-    @staticmethod
-    def table1(path: Path) -> pd.DataFrame:
-        """Paper Table 1 from Tanya's add_vs_mul_layer8.csv (format: scripts/scoring/README.md)."""
+    def table1(self, path: Path) -> pd.DataFrame:
+        """Paper Table 1 (layer 8, mean rank): 3CosAdd from Tanya's committed conditions.csv, 3CosMul as recomputed
+        by scoring_mul() (or as committed, if that step has not run)."""
         t = pd.read_csv(path)
-        order = [c for c in ["regular", "irregular", "plural", "3sg", "random"] if c in set(t.condition)]
-        p = t.pivot_table(index="condition", columns=["space", "method"], values="mean_rank")
-        return p.reindex(order + [c for c in p.index if c not in order])
+        mul = pd.read_csv(self.rebuilt[L678_MUL]) if L678_MUL in self.rebuilt else t[t.method == "3CosMul"]
+        t = pd.concat([t[t.method == "3CosAdd"], mul])
+        t = t[t.layer == 8].replace({"condition": {v: k for k, v in self.TABLE1_ROWS.items()}})
+        p = t.pivot_table(index="condition", columns=["model", "method"], values="mean_rank")
+        return p.reindex(list(self.TABLE1_ROWS))[["Wav2Vec", "Word"]].round(1)
 
     def figure4(self, path: Path) -> Path:
         """Paper Figure 4 from Nigel's ff_ablaut_ranks.csv (format: scripts/false_friends/ablaut/README.md)."""
@@ -466,7 +512,7 @@ def main(args):
     start = datetime.now()
     R = Reproduction(args.out)
     print(R.bundle_status())
-    R.midpoint(); R.october(); R.no_step_word(); R.vocab(); R.false_friends()
+    R.midpoint(); R.october(); R.no_step_word(); R.vocab(); R.false_friends(); R.scoring_mul()
     R.figures(); print(R.table2().to_string(index=False))
     checks = R.checks_frame()
     print(checks.to_string(index=False))

@@ -36,6 +36,8 @@ EXPJ, PROBES = "outputs/past_tense/runs/word/experiments.json", "results/probes"
 FI = "outputs/final/tables/"
 T8, T8S, T9, T10 = (FI + f for f in ["t8_vocab_availability.csv", "t8_vocab_availability_summary.csv",
                                      "t9_seed_variability.csv", "t10_final_frames_pooling.csv"])
+LC, LB = "outputs/feasibility/layers/tables/layers_conditions.csv", "outputs/feasibility/layers/tables/layers_best.csv"
+L678 = "outputs/feasibility/layers678_3cosadd_vs_3cosmul/tables/conditions.csv"  # "#3CosMul": rows route A recomputes
 FF = "outputs/false_friends/regular_endings/"
 FFS, FFC, FFA, FFH, FFI = (FF + f for f in ["ff_summary.csv", "ff_cross_endings.csv", "ff_offset_alignment.csv",
                                             "ff_homophones.csv", "ff_items.csv"])
@@ -128,11 +130,27 @@ for m, a, b, v, dec in [("Word", "NNS", "VBZ", 5.4, 1), ("Word", "VBZ", "VBZ", 6
       f'model == "{m}" and src_inflection == "{a}" and tgt_inflection == "{b}"', "one(d.mean_rank)", dec)
 
 S = "Results: Best layer (Figure 1)"
-for i, (t, v) in enumerate([("regular past, Word, layer 8", 1.9), ("regular past, Wav2Vec, layer 8", 4.2),
-                            ("irregular, Word, best layer 9", 1338), ("irregular, Word, layer 8", 1520),
-                            ("irregular, Wav2Vec, best layer 8", 1267), ("irregular, Wav2Vec, layer 9", 1721)]):
-    R(f"layer_text_{i + 1}", S, t, v, decimals=1 if v < 10 else 0, status="waiting: Tanya",
-      note="layer sweep; disagrees with Table 1 and with the main run (docs/layer8_reconciliation.md, D1)")
+REG, IRR = "past regular (auto-class regular only)", "past irregular (no modals, be, homographs)"
+LAYER_NOTE = ("Tanya's layer sweep (committed table). Each value is in her table, at a layer one LOWER than the "
+              "draft says: the draft's text numbers the layers one too high (discrepancies D1)")
+# (text as in the draft, value, space, condition, the sweep layer that holds the value)
+for i, (t, v, m, c, layer) in enumerate([
+        ("regular past, Word, layer 8 (the sweep's layer 7)", 1.9, "Word", REG, 7),
+        ("regular past, Wav2Vec, layer 8 (the sweep's layer 7)", 4.2, "Wav2Vec", REG, 7),
+        ("irregular, Word, best layer 9 (the sweep's layer 8)", 1338, "Word", IRR, 8),
+        # the draft prints 1,520: the table has 1,519.499, rounded twice (1,519.5 -> 1,520); the paper should print 1,519
+        ("irregular, Word, layer 8 (the sweep's layer 7; the draft prints 1,520, the table has 1,519.499)", 1519,
+         "Word", IRR, 7),
+        ("irregular, Wav2Vec, best layer 8 (the sweep's layer 7)", 1267, "Wav2Vec", IRR, 7),
+        ("irregular, Wav2Vec, layer 9 (the sweep's layer 8)", 1721, "Wav2Vec", IRR, 8)]):
+    R(f"layer_text_{i + 1}", S, t, v, LC, f"layer == {layer} and {cond(m, c)}", "one(d.mean_rank)",
+      decimals=1 if v < 10 else 0, status="draft, to change", note=LAYER_NOTE)
+# the best layers, as the final paper should state them (the draft says 8, 8, 9 and 8)
+for m, c, best, draft in [("Word", REG, 7, 8), ("Wav2Vec", REG, 7, 8), ("Word", IRR, 8, 9), ("Wav2Vec", IRR, 7, 8)]:
+    R(f"layer_best_{m}_{'irr' if 'irregular' in c else 'reg'}".lower(), S,
+      f"best layer by mean rank: {m}, {c} (the draft says layer {draft})", best, LB, cond(m, c),
+      "one(d.best_layer_mean_rank)", status="new",
+      note="the corrected layer number for the final paper (discrepancies D1); layers are hidden_states[L], 0-11")
 for m, c, v, dec in [("Word", "past regular (auto-class regular only)", 5.1, 1),
                      ("Word", "past irregular (no modals, be, homographs)", 1480, 0),
                      ("Wav2Vec", "past regular (auto-class regular only)", 7.1, 1),
@@ -177,12 +195,17 @@ R("floor_w2v_vowel", S, "2% for vowel-change targets)", 2, T1, q("Wav2Vec", "ran
 S = "Results: Robustness to the scoring rule (Table 1)"
 for space, vals in [("Wav2Vec", [(4.8, 6.3), (1721, 1828), (1.7, 3.5), (5.0, 3.9), (911, 1424)]),
                     ("Word", [(4.4, 42.6), (1338, 2813), (0.4, 18.0), (1.6, 45.3), (11671, 23093)])]:
-    for c, (add, mul) in zip(["regular", "irregular", "plural", "3sg", "random"], vals):
+    for c, (add, mul), name in zip(["regular", "irregular", "plural", "3sg", "random"], vals,
+                                   [REG, IRR, "plural NNS regular", "3sg VBZ regular", "random pair (→ NNS / VBZ)"]):
         for meth, v in [("add", add), ("mul", mul)]:
-            R(f"table1_{space}_{c}_{meth}".lower(), S, f"Table 1: {space}, {c}, 3Cos{meth.title()}", v,
-              decimals=1 if v < 100 else 0, status="waiting: Tanya",
-              note="results/scoring/add_vs_mul_layer8.csv (scripts/scoring/README.md); layer-8 numbers differ "
-                   "from the main run (D1)")
+            method = f"3Cos{meth.title()}"
+            R(f"table1_{space}_{c}_{meth}".lower(), S, f"Table 1: {space}, {c}, {method}", v,
+              L678 + ("#3CosMul" if meth == "mul" else ""),
+              f'layer == 8 and method == "{method}" and {cond(space, name)}', "one(d.mean_rank)",
+              decimals=1 if v < 100 else 0,
+              note="3CosMul: recomputed from Tanya's per-trial results (raw_results/)" if meth == "mul" else
+                   "3CosAdd: Tanya's layer sweep, layer 8 (committed table; its per-trial files are not committed). "
+                   "Differs from the Figure 2 run's layer 8 (D1)")
 
 S = "Results: The regular step does not reach irregular verbs (Figure 3)"
 ci("fig3_regular", S, "applying the regular past-tense step reached 78% [75, 81]", (78, 75, 81), T1,
