@@ -17,7 +17,7 @@ This repository is a fork of the code for Gauthier, Breiss, Leonard & Chang (202
   - the pipeline's "regular" flag admitted *dealt* and *meant*, which raised the Word space's mean rank for regular verbs from 5.1 to 87.
 - **The past-tense experiments** (`scripts/past_tense/`): automatic verb classes, the regular step applied to each verb class, the random-pair floor, the no-step baseline and an error analysis.
 - **New analyses for the final paper**: whether a regularized past even exists in the corpus; three probe-training seeds; pooling over the last third of each word; false friends for the regular endings (*coal : cold*).
-- **Tanya's layer sweep and 3CosMul comparison** (Figure 1, Table 1). These were run outside this repository; their code and tables go in `scripts/layers/`, `scripts/scoring/` and `results/` (see the READMEs there).
+- **Tanya's layer sweep and 3CosMul comparison** (Figure 1, Table 1): the past-tense analysis on every layer 0–11 (`scripts/layers/compare_layers.py`, `notebooks/layers/`), and 3CosMul as an option of the analogy code (`--analogy-method 3cosmul`). Tables and figures are in `outputs/feasibility/layers/` and `outputs/feasibility/layers678_3cosadd_vs_3cosmul/`.
 - **Nigel's vowel-change false friends** (Figure 4): `notebooks/geometry/ablaut_analogy.ipynb`, with its table in `results/false_friends/ablaut/`.
 - **A CPU notebook that rebuilds the paper**, [`reproduce_paper.ipynb`](reproduce_paper.ipynb), and a list of every number in the paper with its source, [`paper/numbers.csv`](paper/numbers.csv).
 
@@ -36,11 +36,11 @@ jupyter nbconvert --to notebook --execute reproduce_paper.ipynb --output reprodu
 ```
 
 `reproduce_paper.ipynb` is also saved with its outputs, so it can be read on GitHub as is. It does the following:
-1. Reruns the summary scripts on the committed per-trial results, and checks that every rebuilt table equals the committed one. All 23 are byte-identical.
+1. Reruns the summary scripts on the committed per-trial results, and checks that every rebuilt table equals the committed one. All 24 match: 23 byte-identical, and Tanya's 3CosMul rows equal to within 1e-12.
 2. Redraws Figures 2 and 3, and rebuilds Table 2.
 3. Shows the new analyses (availability, regular-ending false friends, seeds, pooling).
-4. Shows Figure 4 from Nigel's table, and Figure 1 and Table 1 once Tanya's tables are in `results/`. Until then, it says what it is waiting for.
-5. Checks all 278 numbers in `paper/numbers.csv` against the rebuilt tables, and **stops with an error if any number differs from the paper beyond rounding**.
+4. Shows Figure 1 and Table 1 from Tanya's tables (Table 1's 3CosMul column recomputed from her per-trial results), and Figure 4 from Nigel's table.
+5. Checks all 282 numbers in `paper/numbers.csv` against the rebuilt tables, and **stops with an error if any number differs from the paper beyond rounding**.
 
 **The results bundle** (`morph2vec_results_bundle_v1.zip`, 40 MB, attached to the `v1.0-final-paper` release) holds one file that is too large for git: the probe's vector for each of the 334,008 word tokens. With it, the notebook also recomputes the Word-space no-step baseline and three false-friend tables. Without it, those come from the committed tables, and the notebook says so. Unzip the bundle in the repository root. `scripts/paper/make_results_bundle.py` makes it, and its `MANIFEST.json` holds the SHA-256 hash that the notebook checks.
 
@@ -50,11 +50,11 @@ The notebook's source is `scripts/paper/build_reproduce_notebook.py`, and the st
 
 | Paper item | Script | Output (committed) | Runtime |
 |---|---|---|---|
-| Figure 1: layer sweep (Tanya) | `scripts/layers/` (to come) | `results/layers/layer_sweep.csv` | GPU, about 3.5 h per layer |
+| Figure 1: layer sweep (Tanya) | `scripts/run_pipeline.py --layers 0-11`, then `scripts/layers/compare_layers.py` or `notebooks/layers/past_tense_layers.ipynb` | `outputs/feasibility/layers/tables/layers_conditions.csv`, `layers_best.csv`; `figures/fig_layers_conditions.*` | GPU cluster for the runs (12 layers, one probe each); about 1 min (CPU) for the analysis |
 | Figure 2: same-class analogies | `scripts/paper/make_paper_figs.py`, from tables built by `scripts/feasibility/build_notebook.py` | `paper/figures/fig2_same_class_top1.*`; `outputs/feasibility/tables/table9_regular_vs_irregular.csv` | seconds (CPU) |
 | Figure 3: regular step to each class | `scripts/past_tense/03_summarize.py`, `07_zero_offset_control.py`, `scripts/paper/make_paper_figs.py` | `paper/figures/fig3_regular_step_to_irregular.*`; `outputs/past_tense/tables/t1_transfer_summary.csv`, `t7_zero_offset.csv` | seconds (CPU) from the runs |
 | Figure 4: vowel-change false friends (Nigel) | `notebooks/geometry/ablaut_analogy.ipynb` (`src/analysis/ablaut.py`; see `scripts/false_friends/ablaut/README.md`) | `results/false_friends/ablaut/ff_ablaut_ranks.csv` (pairs and trials; ranks from Bart's test-clean probe until Nigel's is committed) | under 1 min, from the test-clean pipeline outputs |
-| Table 1: 3CosAdd vs 3CosMul (Tanya) | `scripts/scoring/` (to come) | `results/scoring/add_vs_mul_layer8.csv` | — |
+| Table 1: 3CosAdd vs 3CosMul (Tanya) | `run_pipeline.py --stage analogy --analogy-method 3cosmul` (or `scripts/mac/run_layers_3cosmul.py`), then `notebooks/layers/layers678_3cosadd_vs_3cosmul.ipynb` | `outputs/feasibility/layers678_3cosadd_vs_3cosmul/tables/conditions.csv` (layer 8); 3CosMul per-trial results in `raw_results/` | GPU (or Apple MPS) per layer; seconds (CPU) for the table |
 | Table 2: where the regular step lands | `scripts/paper/reproduce.py` (`table2`) | `outputs/past_tense/tables/t3_nearest_neighbours.csv` | seconds |
 | Reproduction of Gauthier et al. | `scripts/feasibility/build_notebook.py` | `outputs/feasibility/tables/table2_fig3_reproduction.csv`, `table3_*`, `table4_*` | seconds |
 | Errors ending in [t]/[d], base + [t]/[d] | `scripts/past_tense/03_summarize.py`, `08_vocab_availability.py` | `outputs/past_tense/tables/t4_overreg_proxy.csv`, `outputs/final/tables/t8_*` | seconds |
@@ -170,72 +170,3 @@ More in [Project_Feasibility.md §14](CAS784/Project_Feasibility/Project_Feasibi
 - **Data**: LibriSpeech (Panayotov et al., 2015, CC BY 4.0), alignments by Lugosch (2019), `facebook/wav2vec2-base` (Baevski et al., 2020).
 - **Team contributions**: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 - **AI use**: Claude Code (Anthropic) wrote much of the code, the analysis scripts and the documentation, under Bart's direction and review. Every session is logged in [`docs/ai_use_log.md`](docs/ai_use_log.md), and every command it ran is in `outputs/final/run_log.md`. The paper's Acknowledgments describe AI use in full.
-## Setup
-
-You need a conda environment `morph2vec` (Python 3.11) built from `environment.yml` + `requirements.txt`, with a CUDA build of PyTorch. The exact steps and the environment variables to set are in [Project_Feasibility.md §5](CAS784/Project_Feasibility/Project_Feasibility.md#5-setup-environment-vs-code-machine). Run everything from the repo root.
-
-## Running the pipeline
-
-One command downloads LibriSpeech and the alignments, extracts the hidden states, trains the word probe, and runs the analogy experiments. It resumes after a failure:
-
-```powershell
-python scripts/run_pipeline.py --split train-clean-100 --layers 8 --hot-dir F:/morph2vec_hot
-```
-
-About 8–9 h and about 115 GB of disk for one layer; options are in §6 of Project_Feasibility.md. Quick result tables:
-
-```powershell
-python scripts/summarize_analogy_results.py --dataset librispeech-train-clean-100 --layer 8
-```
-
-## Feasibility notebook (Milestone 3)
-
-[`notebooks/feasibility/feasibility_demo.ipynb`](notebooks/feasibility/feasibility_demo.ipynb) is saved with its outputs, so it can be read on GitHub as is. It covers:
-- the reproduction of the paper's Figs. 3–4;
-- the baselines;
-- the past-tense pilot;
-- what we learned.
-
-It reads only the small files in `outputs/feasibility/data/` and runs in under a minute without a GPU. To regenerate everything from the pipeline outputs:
-
-```powershell
-python scripts/feasibility/01_inventory_and_checks.py      # sanity checks  -> outputs/feasibility/checks/
-python scripts/feasibility/02_export_compact_data.py       # compact data   -> outputs/feasibility/data/
-python scripts/feasibility/03_prepare_theory_materials.py  # annotation sheets -> outputs/feasibility/theory/
-python scripts/feasibility/build_notebook.py --execute     # rebuild + run the notebook
-```
-
-`scripts/feasibility/build_notebook.py` is the source of the notebook, so edit cells there rather than in the `.ipynb`.
-
-**Running from the share bundle** (no pipeline outputs needed):
-1. Unpack the bundle; it mirrors the repo layout.
-2. Set `MORPH2VEC_ROOT` to the unpacked folder.
-3. Run the last command above, or open the notebook in Jupyter.
-
-`outputs/` and `data/` are gitignored. Figures and tables are written to `outputs/feasibility/figures/` and `tables/`.
-
-## Past tense across layers
-
-`scripts/layers/compare_layers.py` runs the past-tense analysis of the feasibility notebook (Part 4) on every wav2vec2-base layer. It uses the notebook's own code: Figure 6's [t] / [d] / [ɪd] grid, and Figure 7's regular vs. irregular past against plural -s, 3sg -s and the random-pair control.
-
-It needs the analogy results of the layers: `outputs/analogy/runs*/…/w2v2_<layer>/…/experiment_results.csv`, plus `outputs/analogy/inputs/`. Produce them with `scripts/run_pipeline.py --layers 0-11`.
-
-Then open **`notebooks/layers/past_tense_layers.ipynb`** and run it top to bottom; it takes about a minute, CPU only. Each step has a description: the data checks, a sanity check of our layer 8 against the feasibility run, the main figure, the best layer, the [t]/[d]/[ɪd] transfer, and the verbs that fail. The same analysis also runs without Jupyter: `python scripts/layers/compare_layers.py`.
-
-It needs only pandas, numpy, matplotlib and seaborn. The output in `outputs/feasibility/layers/` is small and meant to be committed:
-- `tables/layers_conditions.csv`, `tables/layers_allomorph_grid.csv`: mean rank and top-1 accuracy, with 95% item-bootstrap CIs, per layer and model.
-- `tables/layers_best.csv`: the best layer per condition.
-- `tables/layers_per_verb.csv.gz`: per-verb ranks.
-- `tables/layer8_vs_feasibility.csv`: this run's layer 8 next to the feasibility demo's layer-8 results.
-- `figures/`: the plots.
-
-## Repository map
-
-- **`scripts/`**: pipeline runner, summary script, and `feasibility/` (the notebook's helpers and export scripts).
-- **`src/`**: probe model, datasets, state-space and analogy code.
-- **`notebooks/`**:
-  - `preprocessing/`, `analogy/`: pipeline stages run by the runner;
-  - `feasibility/`: the Milestone 3 notebook.
-- **`summary_notebooks/`**: the authors' figure notebooks. They are not adapted to our setup; they need 12 layers and WorldLex frequencies.
-- **`conf/`**: Hydra configs (`model/ffff_32.yaml` is the paper's probe).
-- **`CONTRIBUTIONS.md`**: the group's contribution log.
