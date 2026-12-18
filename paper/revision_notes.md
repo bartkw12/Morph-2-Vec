@@ -16,11 +16,11 @@ Bart agreed to recommendations 1-7 on 2026-12-09. Tick each box when the change 
 - [ ] 3. Analogy test: add "both words of a pair needed at least 6 spoken tokens" (§5.3).
 - [ ] 4. "Published hyperparameters" becomes "the hyperparameters released with the original code" (§5.4).
 - [ ] 5. "Every single trail averages up to 250 token-level instances" becomes "Each trial averages over up to 250 pairings of spoken tokens; distances are averaged, not vectors" (typo "trail" too) (§5.3).
-- [ ] 6. Layer 8: take every layer-8 number from one run, or label Table 1 and Figure 1 as coming from the sweep. Keep only one of the two "Best layer" paragraphs (they contradict each other). Waits for Tanya's PR (§5.2, D1).
+- [ ] 6. Layer 8 (updated 2026-12-17 with Tanya's sweep; §5.2, D1): in the "Best layer" paragraph, the regular past is best at **layer 7** (Word 1.9, Wav2Vec 4.2), the irregular past at **layer 8** for Word (1,338 vs 1,519 at layer 7) and at **layer 7** for Wav2Vec (1,267 vs 1,721 at layer 8). The draft numbers each of these one layer too high, and prints 1,519 as 1,520. Label Figure 1 and Table 1 as coming from the sweep (one probe per layer). Keep only one of the two "Best layer" paragraphs.
 - [ ] 7. Delete "Averaging all word frames may weaken short word-final stop consonants" from Diagnosis and use the pooling result instead (§5.5).
 
 **Found by the numbers check (`reproduce_paper.ipynb`, 2026-12-09):**
-- [ ] Methods, Analogy test: homophones change results "by less than 0.8 percentage points" → "by at most 0.8 percentage points". The largest change is exactly 0.8 points (Word, devoicing → regular; `docs/discrepancies.md` D4). All 241 checkable numbers (the draft's and the new ones in these notes) match the rebuilt or committed tables within rounding; 30 wait for Tanya's results (26) and Nigel's probe (4) (updated 2026-12-11).
+- [ ] Methods, Analogy test: homophones change results "by less than 0.8 percentage points" → "by at most 0.8 percentage points". The largest change is exactly 0.8 points (Word, devoicing → regular; `docs/discrepancies.md` D4). All 271 checkable numbers (the draft's and the new ones in these notes) match the rebuilt or committed tables within rounding, with the layer correction of item 6; 4 wait for Nigel's probe (updated 2026-12-17).
 
 ## 5.1 Can a regularization be retrieved at all? (Reviewer 1)
 
@@ -65,6 +65,10 @@ See `docs/layer8_reconciliation.md` (full analysis) and `docs/discrepancies.md` 
 **In short:**
 - Table 1 and the text do not come from our main run. The irregular gaps are within our 95% CIs. The text's Word regular 1.9 is not.
 - The text and Table 1 differ from each other by exactly one layer, so Tanya's layer indexing needs checking.
+
+**Resolved with Tanya's sweep (2026-12-17, PR #3):** Table 1's 3CosAdd column is the sweep's layer 8, and its 3CosMul column matches her 3CosMul runs. The sweep numbers layers as `hidden_states[L]`, like our pipeline. The text's six values are all in the sweep, one layer lower than the text says, so the text is off by one (checklist item 6). The sweep's layer 8 still differs from the Figure 2 run's, because it has its own trials and probes.
+
+**Suggested text:** "Figure 1 repeats the analysis at every layer (one probe trained per layer, separate trials). The regular past is best at layer 7 in both spaces (Word 1.9, Wav2Vec 4.2 mean rank); the irregular past is best at layer 8 in the Word space (1,338 vs 1,519 at layer 7) and at layer 7 in the Wav2Vec space (1,267 vs 1,721 at layer 8). We report layer 8, the layer of the original study, throughout."
 
 **Recommendation:**
 - Quote every layer-8 number in the text from one run. The Figure 2 run gives Word 5.1 and 1,480, and Wav2Vec 7.1 and 1,477.
@@ -253,9 +257,11 @@ Abstract and Discussion: replace "adds at most 4 points" with "adds no reliable 
 Bart forwards these. Each item names the review request it answers (the handoff's Appendix A, #1–16).
 
 **Tanya:**
-- **Layer 8 (#7, #8; §5.2, D1).** Table 1 and the "Best layer" text differ from each other by exactly one layer, and both differ from the main run. Please send the sweep code and `results/layers/layer_sweep.csv` (`scripts/layers/README.md`), and say how your layers are numbered: is "layer 8" `hidden_states[8]`, the output of Transformer block 8? `scripts/layers/compare_with_main_run.py` then compares every layer with our layer 8. Keep only one of the two "Best layer" paragraphs.
-- **Probes per layer (#6).** One sentence and the Figure 1 caption: was a separate probe trained for each layer, and on which split?
-- **Table 1 (#16).** Explain the 3CosMul jump in the Word space (regular 4.4 → 42.6), or shorten the paragraph. The trials, the candidate set and the ε are needed for `results/scoring/add_vs_mul_layer8.csv` (`scripts/scoring/README.md`).
+- **Received in PR #3 (2026-12-17), thank you.** The sweep and the 3CosMul code and tables are on `main`. Every Table 1 number checks against your tables, and route A recomputes the 3CosMul column from your per-trial results.
+- **Layer 8 (#7, #8; §5.2, D1).** Your table shows the "Best layer" paragraph numbers layers one too high: regular best at layer 7 (not 8), irregular Word at 8 (not 9), irregular Wav2Vec at 7 (not 8); and 1,519.499 is printed as 1,520. Please fix the paragraph (suggested text in §5.2) and keep only one of the two "Best layer" paragraphs. If Figure 1's x-axis is labelled 1–12, relabel it 0–11 instead.
+- **Probes per layer (#6).** One sentence and the Figure 1 caption: a separate probe was trained for each layer on train-clean-100 (your `run_pipeline.py --layers 0-11` run); please confirm.
+- **Table 1 (#16).** Explain the 3CosMul jump in the Word space (regular 4.4 → 42.6), or shorten the paragraph.
+- **What we changed:** the README (your merge had brought back four sections of the old README after §8; your "Past tense across layers" text is now in §1, §3, §4 and `scripts/layers/README.md`), and three notebook outputs that printed your home folder (now `<repo>`). `outputs/feasibility/layers/past_tense_layers.pdf` still prints it: replace or remove it if you prefer.
 - **Word probe (#12, #14; §5.4, §6.1).** The architecture, the exact loss, the optimiser and the "0.83 mAP" wording are in §5.4 above, with suggested text. The hyperparameters come from the original code (the authors' first commit), so "the hyperparameters released with the original code". Two more seeds are done (§6.1): replace "We report a single training run". The seed runs took 34 and 37 minutes, so "25–37 minutes".
 
 **Nigel:**

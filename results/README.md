@@ -27,5 +27,6 @@ Load a probe with `src.models.integrator.ContrastiveEmbeddingModel.from_pretrain
 | Reproduction of Gauthier et al. (8/8 and 41/50 cells, ratios 0.94 / 0.89) | `outputs/feasibility/tables/table2_fig3_reproduction.csv`, `table3_fig4_allomorphs.csv`, `table4_reproduction_agreement.csv` |
 | Seed check, last-third pooling | `outputs/final/tables/t9_seed_variability.csv`, `t10_final_frames_pooling.csv` |
 | Regular-ending false friends | `outputs/false_friends/regular_endings/ff_*.csv` |
-| Figure 1, Table 1 (layer sweep, 3CosMul) | waiting for Tanya's code and tables |
+| Figure 1 (layer sweep) | `outputs/feasibility/layers/tables/layers_conditions.csv`, `layers_best.csv` (`scripts/layers/README.md`) |
+| Table 1 (3CosAdd vs 3CosMul, layer 8) | `outputs/feasibility/layers678_3cosadd_vs_3cosmul/tables/conditions.csv`; the 3CosMul per-trial results in `raw_results/` (`scripts/scoring/README.md`) |
 | Figure 4 (vowel-change false friends, test-clean) | `results/false_friends/ablaut/ff_ablaut_ranks.csv` (+ `.json`: which probe embeddings ranked it), written by `notebooks/geometry/ablaut_analogy.ipynb`. Pairs and trial counts match the paper; the ranks come from Bart's test-clean probe until Nigel's probe is committed (`scripts/false_friends/ablaut/README.md`) |
