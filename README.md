@@ -114,6 +114,12 @@ python scripts/false_friends/regular_endings/05_homophones.py
 python scripts/run_pipeline.py --split test-clean --layers 8                        # GPU; estimate: about 50 min after the downloads
 jupyter nbconvert --to notebook --execute --inplace notebooks/geometry/ablaut_analogy.ipynb   # under 1 min
 
+# layer sweep (Figure 1) and 3CosAdd vs 3CosMul (Table 1), Tanya: every layer, one probe per layer
+python scripts/run_pipeline.py --split train-clean-100 --layers 0-11                # GPU; about 115 GB of disk per layer
+python scripts/layers/compare_layers.py                                             # about 1 min (CPU) -> outputs/feasibility/layers/
+python scripts/run_pipeline.py --split train-clean-100 --layers 6-8 --stage analogy --analogy-method 3cosmul   # reuses the probes
+jupyter nbconvert --to notebook --execute --inplace notebooks/layers/layers678_3cosadd_vs_3cosmul.ipynb        # -> outputs/feasibility/layers678_3cosadd_vs_3cosmul/
+
 # optional checks (GPU): two more probe seeds, last-third pooling
 python scripts/past_tense/09_seed_probes.py --seeds 1 2                             # about 1 h 15 min per seed
 python scripts/past_tense/10_final_frames_pooling.py                                # 15 min
@@ -123,7 +129,7 @@ python scripts/paper/make_paper_figs.py
 python scripts/paper/build_reproduce_notebook.py --execute
 ```
 
-The layer sweep (Figure 1, Table 1) comes from Tanya's code; its commands will be in `scripts/layers/README.md` and `scripts/scoring/README.md`. Figure 4 uses a probe trained on test-clean, not the train-clean-100 probe behind the other results, and type-level scoring; `scripts/false_friends/ablaut/README.md` explains both and what reproduces. The sweep needs every layer's hidden states and one probe per layer (`run_pipeline.py --layers` with a range; about 3.5 h per layer).
+Tanya ran the layer sweep on a GPU cluster and the 3CosMul runs on a Mac (`scripts/mac/`, Apple MPS); [`scripts/layers/README.md`](scripts/layers/README.md) and [`scripts/scoring/README.md`](scripts/scoring/README.md) give the details. Layers are numbered as `hidden_states[L]`, 0–11, as everywhere in this repository. The sweep drew its own trials and trained its own probes, so its layer-8 values differ a little from the Figure 2 run's (`docs/discrepancies.md`, D1). Figure 4 uses a probe trained on test-clean, not the train-clean-100 probe behind the other results, and type-level scoring; `scripts/false_friends/ablaut/README.md` explains both and what reproduces.
 
 **Expected results.** Route B overwrites the committed per-trial results and tables in `outputs/`, so `git diff --stat outputs/` shows what your run changed, and `reproduce_paper.ipynb` then checks the paper's numbers against your tables. A retrained probe will differ a little from ours, because the paper's probe was trained before the train/eval split was seeded; `results/probes/seed42/` is the exact probe. Across our three probes, regular-to-regular top-1 is 78–80% and the regular step's gain is 28–32 points.
 
@@ -134,7 +140,7 @@ The layer sweep (Figure 1, Table 1) comes from Tanya's code; its commands will b
 - **The word probe was retrained**, because the original weights were not released. We used the hyperparameters in the original code (`conf/model/ffff_32.yaml`). The paper's probe is `results/probes/seed42/` (step 3,200), and seeds 1 and 2 are the robustness check.
 - **Homophones count as errors** (*new* for *knew*). A lenient score is computed afterwards and changes top-1 by at most 0.8 points.
 - **Judgments in the text**: the six example verbs of Table 2, and the classification of the 52 regularization-like misses ([`docs/discrepancies.md`](docs/discrepancies.md), D2).
-- **Results computed on another machine or split**: Tanya's layer sweep and 3CosMul (her fork and hardware; one probe per layer), and Nigel's vowel-change false friends (a probe trained on `test-clean`; the committed ranks use Bart's test-clean probe until Nigel's is committed, so Figure 4's four median ranks are not yet checked).
+- **Results computed on another machine or split**: Tanya's layer sweep (GPU cluster; one probe per layer) and 3CosMul runs (Mac), whose per-trial files for the sweep are not committed (only her summary tables), and Nigel's vowel-change false friends (a probe trained on `test-clean`; the committed ranks use Bart's test-clean probe until Nigel's is committed, so Figure 4's four median ranks are not yet checked).
 - **Open discrepancies** between the draft and the data are listed in [`docs/discrepancies.md`](docs/discrepancies.md), with how each was resolved.
 
 ## 6. Repository layout
@@ -145,11 +151,12 @@ The layer sweep (Figure 1, Table 1) comes from Tanya's code; its commands will b
 - **`scripts/`**: the pipeline runner and summary script, and
   - `past_tense/` (01–10), `false_friends/regular_endings/` (00–06), `paper/` (figures, notebook, numbers, bundle);
   - `feasibility/` (the Milestone 3 notebook's helpers);
-  - `layers/`, `scoring/`, `false_friends/ablaut/` (for Tanya's and Nigel's code).
-- **`src/`**: the probe model, datasets, state-space and analogy code (from the original repository, with fixes).
-- **`notebooks/`**: pipeline stages run by the runner (`preprocessing/`, `analogy/`), `past_tense/run_past_tense.ipynb`, and the Milestone 3 notebook (`feasibility/`).
+  - `layers/` (Tanya's layer sweep analysis), `scoring/` (notes on Table 1), `mac/` (Tanya's Mac scripts for the 3CosMul runs), `false_friends/ablaut/` (notes on Nigel's Figure 4).
+- **`src/`**: the probe model, datasets, state-space and analogy code (from the original repository, with fixes; 3CosMul added).
+- **`notebooks/`**: pipeline stages run by the runner (`preprocessing/`, `analogy/`), `past_tense/run_past_tense.ipynb`, Tanya's layer notebooks (`layers/`), Nigel's Figure 4 notebook (`geometry/`), and the Milestone 3 notebook (`feasibility/`).
+- **`tested_unreported_results/`**: Tanya's runs with standardized vectors, kept but not in the paper.
 - **`conf/`**: Hydra configs (`model/ffff_32.yaml` is the probe).
-- **`outputs/`**: run outputs. Only the summary tables, the trial-level results and the run logs are committed: `feasibility/` (October runs), `past_tense/` (the past-tense run), `final/` (final-paper analyses and run log), `false_friends/`.
+- **`outputs/`**: run outputs. Only the summary tables, the trial-level results and the run logs are committed: `feasibility/` (October runs; `layers/` and `layers678_3cosadd_vs_3cosmul/` hold Tanya's results), `past_tense/` (the past-tense run), `final/` (final-paper analyses and run log), `false_friends/`.
 - **`docs/`**: the inventory, the layer-8 reconciliation, the discrepancies, the restructuring plan and the AI-use log.
 - **`archive/`**: files the pipeline no longer uses, kept for the record ([`archive/README.md`](archive/README.md)).
 - **`CAS784/Project_Feasibility/Project_Feasibility.md`**: setup, downloads, disk use and every bug fixed.

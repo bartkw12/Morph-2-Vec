@@ -2,6 +2,8 @@
 
 Written 2026-12-08 for Bart and Tanya. Nothing in the paper or in Table 1's source was changed.
 
+> **Update 2026-12-17: resolved with Tanya's sweep (PR #3).** Table 1 is the sweep's layer 8. The text's values are the sweep's, one layer lower than the text says: the off-by-one of §3 is in the text, not in the sweep, which numbers layers as `hidden_states[L]` like our pipeline. The sweep's layer 8 differs from the main run's because it has its own trials and probes (`outputs/feasibility/layers/tables/layer8_vs_feasibility.csv`). Details: `docs/discrepancies.md` D1 and `scripts/layers/README.md`. The analysis below is kept as written.
+
 ## 1. The disagreement
 
 The draft gives two sets of "layer 8" numbers for the same-class past-tense analogies, and our main run gives a third. All are mean ranks (0 = the target is the nearest word).
