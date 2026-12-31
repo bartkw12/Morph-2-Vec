@@ -1,6 +1,58 @@
-# Morph-2-Vec: Rule or Sound Pattern? Probing the English Past Tense in wav2vec 2.0
+# Morph-2-Vec: Rule or Sound Pattern?
 
-**Bart Kowal, Nigel Flower, Tanya Djavaherpour** (CAS 784, Group 3, McMaster University). Final paper: [`paper/final_paper.pdf`](paper/final_paper.pdf).
+**Probing the English past tense in wav2vec 2.0, a speech model trained on raw audio only**
+
+[![Paper](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/final_paper.pdf)
+[![Reproduce on CPU](https://img.shields.io/badge/reproduce-CPU%2C%20~5%20min-2ea44f)](#2-quick-start-rebuild-the-paper-on-a-cpu-route-a-about-5-minutes)
+[![View the notebook](https://img.shields.io/badge/view-notebook-orange)](https://nbviewer.org/github/bartkw12/Morph-2-Vec/blob/main/reproduce_paper.ipynb)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-3776ab)](environment.yml)
+
+Bart Kowal, Nigel Flower, Tanya Djavaherpour · CAS 784, McMaster University, 2026
+
+> **Does a self-supervised speech model learn that *walked* is "walk + past tense", or only that it ends in a [t] sound?**
+>
+> We test this with word analogies (*walk : walked :: play : ?*). We take the step from *walk* to *walked*, add it to *play*, and check whether the closest of 334,008 spoken words is *played*.
+
+<p align="center">
+  <img src="paper/figures/fig3_regular_step_to_irregular.png" width="900"
+       alt="Two bar charts of the regular past-tense step applied to five verb classes. Left: in the word probe it reaches the right past form 78% of the time for regular verbs, but 0 to 43% for irregular classes, about the same as using no step at all. Right: the gain over no step is 28 points for regular verbs and close to zero for irregular ones.">
+</p>
+<p align="center"><sub><b>The regular "add -ed" step helps regular verbs, not irregular ones.</b> (a) How often the right past form is the closest word. Diamonds: the same score with no step at all. (b) What the step adds. Blue: word probe; orange: raw wav2vec 2.0. Hatched bars: fewer than 10 verbs. (Figure 3 of the paper.)</sub></p>
+
+## Key findings
+
+1. **We reproduced the original study.** All 8 cells of Figure 3 in [Gauthier et al. (2025)](https://aclanthology.org/2025.emnlp-main.1425/), and 41 of the 50 cells of their Figure 4, came out within a factor of two of the published values.
+2. **The regular past is one shared step.** It finds the right word 77% of the time in the probe space, nearly as often as plural and verb *-s* (87–90%), and it transfers across the three endings [t], [d] and [ɪd].
+3. **The step does not reach irregular verbs.** It adds 28 points [24, 32] for regular verbs over using the base word alone. No irregular class gains consistently across three probe-training runs.
+4. **Its mistakes are sound-alikes.** When it misses, it usually lands on a word that sounds like the base but ends in [t] or [d]: *think* goes to *thanked*, not *thought*.
+5. **The vowel change matters, not the tense.** In a small test, vowel-change steps carried over between real verbs (*sit : sat*) and unrelated words (*think : thank*) when both had the same vowel change: in the median trial, the right word was the closest one.
+
+**Conclusion:** the model learns a past-tense rule that generalizes widely, but it is a largely phonological rule, not a morphological one.
+
+<!-- TODO (showcase step 5): "How it works" section with docs/figures/how_it_works.png goes here -->
+
+## At a glance
+
+| | |
+|---|---|
+| **Model** | `facebook/wav2vec2-base`, not fine-tuned; layers 0–11 compared, main analyses at layer 8 |
+| **Data** | LibriSpeech `train-clean-100` (100 hours) with word alignments: 334,008 spoken words of 32,046 types |
+| **Method** | Word analogies (3CosAdd) in the raw activations and in a word-identity probe (768 → 32 dimensions) |
+| **Compute** | One desktop PC (RTX 3080 Ti 12 GB, 32 GB RAM); layer sweep on a GPU cluster |
+| **Reproducibility** | A CPU notebook rebuilds the result tables and figures from the saved results and checks 271 reported numbers against them |
+
+## Team
+
+| Who | Did |
+|---|---|
+| **Bart Kowal** | Moved the original cluster pipeline to one desktop PC and reproduced the original study; ran the past-tense experiments (verb classes, the regular step per class, no-step baseline, error analysis), the regular-ending false friends, and the probe-seed and pooling checks; built this repository |
+| **Tanya Djavaherpour** | Layer sweep over layers 0–11 (Figure 1); comparison of two scoring rules, 3CosAdd and 3CosMul (Table 1); tests with standardized vectors (not in the paper) |
+| **Nigel Flower** | Framing and hypotheses; the vowel-change false-friend analysis (Figure 4); the paper's Introduction and Discussion |
+
+Claude Code (Anthropic) wrote much of the code and documentation under Bart's direction and review: see [Credits, license and AI use](#8-credits-license-and-ai-use).
+
+---
 
 We ask whether wav2vec 2.0, a speech model trained on raw audio only, represents the English past tense as a morphological category or as a sound pattern. We use word analogies (*walk : walked :: play : ?*) in raw layer-8 activations and in a word-identity probe, on 100 hours of LibriSpeech. The regular past is a shared step that transfers across [t], [d] and [ɪd] (77–80% top-1, three probe-training runs). Applied to irregular verbs, though, it adds no reliable gain over the base word alone. Its misses land on stop-final words that sound like the base (*think → thanked*), which points to a sound pattern rather than tense.
 
