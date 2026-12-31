@@ -30,7 +30,13 @@ Bart Kowal, Nigel Flower, Tanya Djavaherpour · CAS 784, McMaster University, 20
 
 **Conclusion:** the model learns a past-tense rule that generalizes widely, but it is a largely phonological rule, not a morphological one.
 
-<!-- TODO (showcase step 5): "How it works" section with docs/figures/how_it_works.png goes here -->
+## How it works
+
+<p align="center">
+  <img src="docs/figures/how_it_works.png" width="850"
+       alt="Two panels. Left: LibriSpeech audio goes through wav2vec 2.0, layer 8; its vectors are used either as they are (768 numbers) or after a word probe (32 numbers), then averaged into one vector per spoken word for the analogy test. Right: the step from walk to walked is added to play, and the prediction lands near played, among grey dots for other words.">
+</p>
+<p align="center"><sub><b>From audio to an analogy.</b> If the past tense is one shared step, then walked − walk + play should land on <i>played</i>. We count how often the right word is the closest one (top-1). The right panel is a sketch, not data.</sub></p>
 
 ## At a glance
 
@@ -214,7 +220,7 @@ Tanya ran the layer sweep on a GPU cluster and the 3CosMul runs on a Mac (`scrip
 - **`paper/`**: the paper (`final_paper.pdf`), its figures, `numbers.csv` and `revision_notes.md` (the changes after peer review).
 - **`results/`**: small committed inputs: the probe checkpoints and the reviewed false-friend items.
 - **`scripts/`**: the pipeline runner and summary script, and
-  - `past_tense/` (01–10), `false_friends/regular_endings/` (00–06), `paper/` (figures, notebook, numbers, bundle);
+  - `past_tense/` (01–10), `false_friends/regular_endings/` (00–06), `paper/` (figures, notebook, numbers, bundle), `showcase/` (this page's diagram and the social preview image);
   - `feasibility/` (the reproduction of the original study, first run as a feasibility study);
   - `layers/` (Tanya's layer sweep analysis), `scoring/` (notes on Table 1), `mac/` (Tanya's Mac scripts for the 3CosMul runs), `false_friends/ablaut/` (notes on Nigel's Figure 4).
 - **`src/`**: the probe model, datasets, state-space and analogy code (from the original repository, with fixes; 3CosMul added), and Nigel's `analysis/ablaut.py` and `analysis/offsets.py`.
@@ -222,7 +228,7 @@ Tanya ran the layer sweep on a GPU cluster and the 3CosMul runs on a Mac (`scrip
 - **`tested_unreported_results/`**: Tanya's runs with standardized vectors, kept but not in the paper.
 - **`conf/`**: Hydra configs (`model/ffff_32.yaml` is the probe).
 - **`outputs/`**: run outputs. Only the summary tables, the trial-level results and the run logs are committed: `feasibility/` (the reproduction runs; `layers/` and `layers678_3cosadd_vs_3cosmul/` hold Tanya's results), `past_tense/` (the past-tense run), `final/` (final-paper analyses and run log), `false_friends/`.
-- **`docs/`**: the inventory, the layer-8 reconciliation, the discrepancies, the restructuring plan and the AI-use log.
+- **`docs/`**: the inventory, the layer-8 reconciliation, the discrepancies, the restructuring plan, the AI-use log and this page's figures (`figures/`).
 - **`archive/`**: files the pipeline no longer uses, kept for the record ([`archive/README.md`](archive/README.md)).
 - **`CAS784/Project_Feasibility/Project_Feasibility.md`**: setup, downloads, disk use and every bug fixed.
 
