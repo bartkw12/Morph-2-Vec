@@ -251,7 +251,8 @@ More in [Project_Feasibility.md §14](CAS784/Project_Feasibility/Project_Feasibi
 
 ## 8. Credits, license and AI use
 
-- **Original code**: Gauthier, Breiss, Leonard & Chang (2025) ([paper](https://aclanthology.org/2025.emnlp-main.1425/), [code](https://github.com/hans/nnvb-public)), MIT License ([`LICENSE`](LICENSE), copyright Jon Gauthier). This repository began as a fork of that code and keeps Jon Gauthier's two original commits. Our changes are under the same license.
+- **Original code**: Gauthier, Breiss, Leonard & Chang (2025) ([paper](https://aclanthology.org/2025.emnlp-main.1425/), [code](https://github.com/hans/nnvb-public)), MIT License ([`LICENSE`](LICENSE), copyright Jon Gauthier). This repository began as a fork of that code and keeps Jon Gauthier's two original commits. Our changes are under the same license, with our own copyright line.
+- **Citation**: to cite this work, use GitHub's *Cite this repository* button (from [`CITATION.cff`](CITATION.cff)). Please also cite Gauthier et al. (2025).
 - **Data**: LibriSpeech (Panayotov et al., 2015, CC BY 4.0), alignments by Lugosch (2019), `facebook/wav2vec2-base` (Baevski et al., 2020).
 - **Team contributions**: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 - **AI use**: Claude Code (Anthropic) wrote much of the code, the analysis scripts and the documentation, under Bart's direction and review. The final-paper work is logged in [`docs/ai_use_log.md`](docs/ai_use_log.md), with the commands in [`outputs/final/run_log.md`](outputs/final/run_log.md). The paper's Acknowledgments describe each author's use of AI.
