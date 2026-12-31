@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite the original study by Gauthier et al. (2025), whose code it builds on."
+title: "Morph-2-Vec: Rule or Sound Pattern? Probing the English Past Tense in wav2vec 2.0"
+type: software
+authors:
+  - family-names: Kowal
+    given-names: Bart
+    affiliation: McMaster University
+  - family-names: Flower
+    given-names: Nigel
+    affiliation: McMaster University
+  - family-names: Djavaherpour
+    given-names: Tanya
+    affiliation: McMaster University
+version: v1.0-final-paper
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/bartkw12/Morph-2-Vec"
+references:
+  - type: conference-paper
+    title: "Emergent morpho-phonological representations in self-supervised speech models"
+    authors:
+      - family-names: Gauthier
+        given-names: Jon
+      - family-names: Breiss
+        given-names: Canaan
+      - family-names: Leonard
+        given-names: Matthew K.
+      - family-names: Chang
+        given-names: Edward F.
+    collection-title: "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+    conference:
+      name: "EMNLP 2025"
+    publisher:
+      name: "Association for Computational Linguistics"
+    year: 2025
+    start: 28067
+    end: 28086
+    doi: 10.18653/v1/2025.emnlp-main.1425
+    url: "https://aclanthology.org/2025.emnlp-main.1425/"
