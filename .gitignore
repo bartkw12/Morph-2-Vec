@@ -33,6 +33,7 @@ outputs/past_tense/runs*/
 # guides
 feasibility_demo_plan.md
 /showcase_claude_code_handoff.md
+/final_paper_claude_code_handoff.md
 
 # ---- final paper (Milestone 9). Keep these lines last: they must override *.csv, *.png, *.parquet above.
 # The handoff package holds the peer reviews and the reviewed draft, and the repo is public.
