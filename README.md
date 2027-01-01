@@ -217,7 +217,7 @@ Tanya ran the layer sweep on a GPU cluster and the 3CosMul runs on a Mac (`scrip
 <summary><b>What each folder holds</b></summary>
 
 - **`reproduce_paper.ipynb`**: the quick start, from the committed results to the figures, tables and numbers.
-- **`paper/`**: the paper (`final_paper.pdf`), its figures, `numbers.csv` and `revision_notes.md` (the changes after peer review).
+- **`paper/`**: the paper (`final_paper.pdf`), its figures, `numbers.csv` and `revision_notes.md` (notes from the peer-review round).
 - **`results/`**: small committed inputs: the probe checkpoints and the reviewed false-friend items.
 - **`scripts/`**: the pipeline runner and summary script, and
   - `past_tense/` (01–10), `false_friends/regular_endings/` (00–06), `paper/` (figures, notebook, numbers, bundle), `showcase/` (this page's diagram and the social preview image);
@@ -228,7 +228,7 @@ Tanya ran the layer sweep on a GPU cluster and the 3CosMul runs on a Mac (`scrip
 - **`tested_unreported_results/`**: Tanya's runs with standardized vectors, kept but not in the paper.
 - **`conf/`**: Hydra configs (`model/ffff_32.yaml` is the probe).
 - **`outputs/`**: run outputs. Only the summary tables, the trial-level results and the run logs are committed: `feasibility/` (the reproduction runs; `layers/` and `layers678_3cosadd_vs_3cosmul/` hold Tanya's results), `past_tense/` (the past-tense run), `final/` (final-paper analyses and run log), `false_friends/`.
-- **`docs/`**: the inventory, the layer-8 reconciliation, the discrepancies, the restructuring plan, the AI-use log and this page's figures (`figures/`).
+- **`docs/`**: working notes, the AI-use log and this page's figures ([`docs/README.md`](docs/README.md) lists each file).
 - **`archive/`**: files the pipeline no longer uses, kept for the record ([`archive/README.md`](archive/README.md)).
 - **`CAS784/Project_Feasibility/Project_Feasibility.md`**: setup, downloads, disk use and every bug fixed.
 
@@ -256,3 +256,12 @@ More in [Project_Feasibility.md §14](CAS784/Project_Feasibility/Project_Feasibi
 - **Data**: LibriSpeech (Panayotov et al., 2015, CC BY 4.0), alignments by Lugosch (2019), `facebook/wav2vec2-base` (Baevski et al., 2020).
 - **Team contributions**: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 - **AI use**: Claude Code (Anthropic) wrote much of the code, the analysis scripts and the documentation, under Bart's direction and review. The final-paper work is logged in [`docs/ai_use_log.md`](docs/ai_use_log.md), with the commands in [`outputs/final/run_log.md`](outputs/final/run_log.md). The paper's Acknowledgments describe each author's use of AI.
+
+## 9. What's next
+
+These ideas follow from the paper's Discussion and Limitations:
+
+- **Repeat the vowel-change test on more speech.** It rests on 12 real-verb pairs and 8 false-friend pairs, with a probe trained on five hours of speech. The next step is `train-clean-100`, the 100-hour set behind our other results.
+- **Try models that learn from words or whole utterances**, such as Whisper's text decoder. wav2vec 2.0 learns by filling in about 25 ms of speech at a time, which nearby sound largely determines.
+- **Measure directly whether past-tense steps point the same way.** Analogy scores also depend on how crowded the space around a word is. We began this for the regular endings.
+- **Use more verbs and more kinds of speech.** Two irregular classes have only 5 and 2 verbs, the classes were not checked by hand, and all the speech is read aloud from one corpus.
