@@ -1,5 +1,7 @@
 # Revision notes for the final paper
 
+> Notes written during the course's peer-review round, kept for the record. The finished paper is [`final_paper.pdf`](final_paper.pdf). The checkboxes below were never ticked, so they do not show which changes were made.
+
 For Bart and Tanya. Each section gives the numbers with their source and a suggested sentence or two. The paper's LaTeX is not edited here. Sections follow `final_paper_claude_code_handoff.md` §5. Added 2026-12-08.
 
 ## To change in the LaTeX before submission (Bart, agreed 2026-12-09)
