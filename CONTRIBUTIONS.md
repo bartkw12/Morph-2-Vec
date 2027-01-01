@@ -9,7 +9,7 @@ As the course requires, this log records our meetings, who was present, and what
 | Date | Present | Agenda / decisions | Action items (who) |
 |---|---|---|---|
 | 2026-11-02 (Mon) | Not recorded | Preparing the midpoint lab meeting of 2026-11-06 (Milestone 5). Decision: split the presentation between the three members | Bart: current evidence (past-tense results), obstacles and one question for advice; Tanya: alternative probe loss functions; Nigel: not recorded |
-| 2026-12-07 (Mon) | Not recorded | The final paper: what to update, who updates what, and the last changes | Code added to the repository after the meeting: Nigel, the vowel-change false friends ([PR #1](https://github.com/bartkw12/Morph-2-Vec/pull/1)); Tanya, the layer sweep and 3CosMul ([PR #3](https://github.com/bartkw12/Morph-2-Vec/pull/3)) |
+| 2026-12-07 (Mon) | Bart, Tanya, Nigel | The final paper: what to update, who updates what, and the last changes | Code added to the repository after the meeting: Nigel, the vowel-change false friends ([PR #1](https://github.com/bartkw12/Morph-2-Vec/pull/1)); Tanya, the layer sweep and 3CosMul ([PR #3](https://github.com/bartkw12/Morph-2-Vec/pull/3)) |
 
 ## Work between meetings
 
